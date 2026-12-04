@@ -14,8 +14,7 @@
     "build": "tsdown",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "test": "vitest run",
-    "postinstall": "npx simple-git-hooks"
+    "test": "vitest run"
   },
   "dependencies": {
     "@actions/core": "catalog:",

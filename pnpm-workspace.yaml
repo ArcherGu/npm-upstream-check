@@ -5,7 +5,7 @@ catalog:
   '@actions/github': ^9.1.1
   '@lightwing/eslint-config': ^1.0.160
   '@types/node': ^26.6.11
-  '@typescript/native': npm:typescript@7.0.2
+  '@typescript/native': npm:typescript@7.1.2
   eslint: ^10.16.0
   lint-staged: ^17.6.3
   npm-check-updates: ^23.1.1

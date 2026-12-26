@@ -200,7 +200,6 @@ var require_tunnel$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	require("https");
 	var events = require("events");
 	require("assert");
-	var util = require("util");
 	function TunnelingAgent(options) {
 		var self = this;
 		self.options = options || {};
@@ -222,7 +221,7 @@ var require_tunnel$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			self.removeSocket(socket);
 		});
 	}
-	util.inherits(TunnelingAgent, events.EventEmitter);
+	require("util").inherits(TunnelingAgent, events.EventEmitter);
 	TunnelingAgent.prototype.addRequest = function addRequest(req, host, port, localAddress) {
 		var self = this;
 		var options = mergeOptions({ request: req }, self.options, toOptions(host, port, localAddress));
@@ -1239,7 +1238,7 @@ var require_constants$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/**
 	* @see https://developer.mozilla.org/docs/Web/HTTP/Headers
 	*/
-	const wellknownHeaderNames = [
+	const wellknownHeaderNames = /** @type {const} */ ([
 		"Accept",
 		"Accept-Encoding",
 		"Accept-Language",
@@ -1335,7 +1334,7 @@ var require_constants$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"X-Powered-By",
 		"X-Requested-With",
 		"X-XSS-Protection"
-	];
+	]);
 	/** @type {Record<typeof wellknownHeaderNames[number]|Lowercase<typeof wellknownHeaderNames[number]>, string>} */
 	const headerNameLowerCasedRecord = {};
 	Object.setPrototypeOf(headerNameLowerCasedRecord, null);
@@ -2564,30 +2563,30 @@ var require_diagnostics = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/.pnpm/undici@8.14.0/node_modules/undici/lib/web/fetch/constants.js
 var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const corsSafeListedMethods = [
+	const corsSafeListedMethods = /** @type {const} */ ([
 		"GET",
 		"HEAD",
 		"POST"
-	];
+	]);
 	const corsSafeListedMethodsSet = new Set(corsSafeListedMethods);
-	const nullBodyStatus = [
+	const nullBodyStatus = /** @type {const} */ ([
 		101,
 		204,
 		205,
 		304
-	];
-	const redirectStatus = [
+	]);
+	const redirectStatus = /** @type {const} */ ([
 		301,
 		302,
 		303,
 		307,
 		308
-	];
+	]);
 	const redirectStatusSet = new Set(redirectStatus);
 	/**
 	* @see https://fetch.spec.whatwg.org/#block-bad-port
 	*/
-	const badPorts = [
+	const badPorts = /** @type {const} */ ([
 		"1",
 		"7",
 		"9",
@@ -2670,12 +2669,12 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"6679",
 		"6697",
 		"10080"
-	];
+	]);
 	const badPortsSet = new Set(badPorts);
 	/**
 	* @see https://w3c.github.io/webappsec-referrer-policy/#referrer-policy-header
 	*/
-	const referrerPolicyTokens = [
+	const referrerPolicyTokens = /** @type {const} */ ([
 		"no-referrer",
 		"no-referrer-when-downgrade",
 		"same-origin",
@@ -2684,68 +2683,68 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"origin-when-cross-origin",
 		"strict-origin-when-cross-origin",
 		"unsafe-url"
-	];
+	]);
 	/**
 	* @see https://w3c.github.io/webappsec-referrer-policy/#referrer-policies
 	*/
-	const referrerPolicy = ["", ...referrerPolicyTokens];
+	const referrerPolicy = /** @type {const} */ (["", ...referrerPolicyTokens]);
 	const referrerPolicyTokensSet = new Set(referrerPolicyTokens);
-	const requestRedirect = [
+	const requestRedirect = /** @type {const} */ ([
 		"follow",
 		"manual",
 		"error"
-	];
-	const safeMethods = [
+	]);
+	const safeMethods = /** @type {const} */ ([
 		"GET",
 		"HEAD",
 		"OPTIONS",
 		"TRACE",
 		"QUERY"
-	];
+	]);
 	const safeMethodsSet = new Set(safeMethods);
-	const requestMode = [
+	const requestMode = /** @type {const} */ ([
 		"navigate",
 		"same-origin",
 		"no-cors",
 		"cors"
-	];
-	const requestCredentials = [
+	]);
+	const requestCredentials = /** @type {const} */ ([
 		"omit",
 		"same-origin",
 		"include"
-	];
-	const requestCache = [
+	]);
+	const requestCache = /** @type {const} */ ([
 		"default",
 		"no-store",
 		"reload",
 		"no-cache",
 		"force-cache",
 		"only-if-cached"
-	];
+	]);
 	/**
 	* @see https://fetch.spec.whatwg.org/#request-body-header-name
 	*/
-	const requestBodyHeader = [
+	const requestBodyHeader = /** @type {const} */ ([
 		"content-encoding",
 		"content-language",
 		"content-location",
 		"content-type",
 		"content-length"
-	];
+	]);
 	/**
 	* @see https://fetch.spec.whatwg.org/#enumdef-requestduplex
 	*/
-	const requestDuplex = ["half"];
+	const requestDuplex = /** @type {const} */ (["half"]);
 	/**
 	* @see http://fetch.spec.whatwg.org/#forbidden-method
 	*/
-	const forbiddenMethods = [
+	const forbiddenMethods = /** @type {const} */ ([
 		"CONNECT",
 		"TRACE",
 		"TRACK"
-	];
+	]);
 	const forbiddenMethodsSet = new Set(forbiddenMethods);
-	const subresource = [
+	const subresource = /** @type {const} */ ([
 		"audio",
 		"audioworklet",
 		"font",
@@ -2758,7 +2757,7 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"video",
 		"xslt",
 		""
-	];
+	]);
 	module.exports = {
 		subresource,
 		forbiddenMethods,
@@ -4527,7 +4526,7 @@ var require_runtime_features = /* @__PURE__ */ __commonJSMin(((exports, module) 
 			return false;
 		}
 	}
-	const runtimeFeaturesAsNodeModule = ["crypto", "sqlite"];
+	const runtimeFeaturesAsNodeModule = /** @type {const} */ (["crypto", "sqlite"]);
 	/** @typedef {typeof runtimeFeaturesAsNodeModule[number]} RuntimeFeatureByNodeModule */
 	/** @typedef {RuntimeFeatureByNodeModule} Feature */
 	/**
@@ -4535,7 +4534,10 @@ var require_runtime_features = /* @__PURE__ */ __commonJSMin(((exports, module) 
 	* @returns {boolean}
 	*/
 	function detectRuntimeFeature(feature) {
-		if (runtimeFeaturesAsNodeModule.includes(feature)) return detectRuntimeFeatureByNodeModule(`node:${feature}`);
+		if (runtimeFeaturesAsNodeModule.includes(
+			feature
+			/** @type {RuntimeFeatureByNodeModule} */
+		)) return detectRuntimeFeatureByNodeModule(`node:${feature}`);
 		throw new TypeError(`unknown feature: ${feature}`);
 	}
 	/**
@@ -4588,9 +4590,7 @@ var require_formdata = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const nodeUtil = require("node:util");
 	const { runtimeFeatures } = require_runtime_features();
 	const random = runtimeFeatures.has("crypto") ? require("node:crypto").randomInt : (max) => Math.floor(Math.random() * max);
-	let getFormDataState;
-	let setFormDataState;
-	let getFormDataBoundary;
+	let getFormDataState, setFormDataState, getFormDataBoundary;
 	var FormData = class {
 		#state = [];
 		#boundary = null;
@@ -8699,10 +8699,6 @@ var require_body = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { ReadableStreamTee } = require("node:stream/web");
 	const textEncoder = new TextEncoder();
 	function noop() {}
-	const streamRegistry = new FinalizationRegistry((weakRef) => {
-		const stream = weakRef.deref();
-		if (stream && !stream.locked && !isDisturbed(stream) && !isErrored(stream)) stream.cancel("Response object has been garbage collected").catch(noop);
-	});
 	/**
 	* Extract a body with type from a byte sequence or BodyInit object
 	*
@@ -8989,7 +8985,10 @@ Content-Type: ${value.type || "application/octet-stream"}\r\n\r\n`);
 		safelyExtractBody,
 		cloneBody,
 		mixinBody,
-		streamRegistry,
+		streamRegistry: new FinalizationRegistry((weakRef) => {
+			const stream = weakRef.deref();
+			if (stream && !stream.locked && !isDisturbed(stream) && !isErrored(stream)) stream.cancel("Response object has been garbage collected").catch(noop);
+		}),
 		bodyUnusable
 	};
 }));
@@ -13717,7 +13716,27 @@ var require_retry_handler = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 			if (this.#target) this.#target.rawTrailers = value;
 		}
 	};
-	var RetryHandler = class RetryHandler {
+	function isReplacedHeader(key, etag) {
+		const name = key.toLowerCase();
+		return name === "range" || etag != null && name === "if-match";
+	}
+	function buildResumeHeaders(headers, range, etag) {
+		if (Array.isArray(headers) || headers && typeof headers === "object" && hasSafeIterator(headers)) {
+			const ret = [];
+			if (Array.isArray(headers)) {
+				for (let i = 0; i < headers.length; i += 2) if (!isReplacedHeader(headers[i], etag)) ret.push(headers[i], headers[i + 1]);
+			} else for (const [key, value] of headers) if (!isReplacedHeader(key, etag)) ret.push(key, value);
+			ret.push("range", range);
+			if (etag != null) ret.push("if-match", etag);
+			return ret;
+		}
+		const ret = {};
+		for (const key in headers) if (Object.hasOwn(headers, key) && !isReplacedHeader(key, etag)) ret[key] = headers[key];
+		ret.range = range;
+		if (etag != null) ret["if-match"] = etag;
+		return ret;
+	}
+	module.exports = class RetryHandler {
 		#queuedCancel = null;
 		#tracksQueuedRetry = false;
 		constructor(opts, { dispatch, handler }) {
@@ -14056,27 +14075,6 @@ var require_retry_handler = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 			this.handler.onResponseError?.(this.controllerProxy, reason ?? new RequestAbortedError());
 		}
 	};
-	function isReplacedHeader(key, etag) {
-		const name = key.toLowerCase();
-		return name === "range" || etag != null && name === "if-match";
-	}
-	function buildResumeHeaders(headers, range, etag) {
-		if (Array.isArray(headers) || headers && typeof headers === "object" && hasSafeIterator(headers)) {
-			const ret = [];
-			if (Array.isArray(headers)) {
-				for (let i = 0; i < headers.length; i += 2) if (!isReplacedHeader(headers[i], etag)) ret.push(headers[i], headers[i + 1]);
-			} else for (const [key, value] of headers) if (!isReplacedHeader(key, etag)) ret.push(key, value);
-			ret.push("range", range);
-			if (etag != null) ret.push("if-match", etag);
-			return ret;
-		}
-		const ret = {};
-		for (const key in headers) if (Object.hasOwn(headers, key) && !isReplacedHeader(key, etag)) ret[key] = headers[key];
-		ret.range = range;
-		if (etag != null) ret["if-match"] = etag;
-		return ret;
-	}
-	module.exports = RetryHandler;
 }));
 // node_modules/.pnpm/undici@8.14.0/node_modules/undici/lib/dispatcher/retry-agent.js
 var require_retry_agent = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -16497,11 +16495,11 @@ var require_snapshot_utils = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 		}
 		return normalizedHeaders;
 	}
-	const validSnapshotModes = [
+	const validSnapshotModes = /** @type {const} */ ([
 		"record",
 		"playback",
 		"update"
-	];
+	]);
 	/** @typedef {typeof validSnapshotModes[number]} SnapshotMode */
 	/**
 	* @param {*} mode - The snapshot mode to validate
@@ -17366,7 +17364,37 @@ var require_redirect_handler = /* @__PURE__ */ __commonJSMin(((exports, module) 
 		308
 	];
 	const noop = () => {};
-	var RedirectHandler = class RedirectHandler {
+	function shouldRemoveHeader(header, removeContent, unknownOrigin, stripHeaders, stripHeadersOnCrossOrigin) {
+		const name = util.headerNameToString(header);
+		if (name === "host") return true;
+		if (stripHeaders?.has(name) || unknownOrigin && stripHeadersOnCrossOrigin?.has(name)) return true;
+		if (removeContent && name.startsWith("content-")) return true;
+		if (unknownOrigin) return name === "authorization" || name === "cookie" || name === "proxy-authorization";
+		return false;
+	}
+	function normalizeStripHeaders(headers, optionName) {
+		if (headers == null) return null;
+		if (!Array.isArray(headers)) throw new InvalidArgumentError(`${optionName} must be an array`);
+		const normalized = /* @__PURE__ */ new Set();
+		for (const header of headers) {
+			if (typeof header !== "string") throw new InvalidArgumentError(`${optionName} must contain header names`);
+			normalized.add(util.headerNameToString(header));
+		}
+		return normalized;
+	}
+	function cleanRequestHeaders(headers, removeContent, unknownOrigin, stripHeaders, stripHeadersOnCrossOrigin) {
+		const ret = [];
+		if (Array.isArray(headers)) {
+			if (headers.length > 0 && Array.isArray(headers[0])) {
+				for (const [key, value] of headers) if (!shouldRemoveHeader(key, removeContent, unknownOrigin, stripHeaders, stripHeadersOnCrossOrigin)) ret.push(key, value);
+			} else for (let i = 0; i < headers.length; i += 2) if (!shouldRemoveHeader(headers[i], removeContent, unknownOrigin, stripHeaders, stripHeadersOnCrossOrigin)) ret.push(headers[i], headers[i + 1]);
+		} else if (headers && typeof headers === "object") {
+			const entries = util.hasSafeIterator(headers) ? headers : Object.entries(headers);
+			for (const [key, value] of entries) if (!shouldRemoveHeader(key, removeContent, unknownOrigin, stripHeaders, stripHeadersOnCrossOrigin)) ret.push(key, value);
+		} else assert(headers == null, "headers must be an object or an array");
+		return ret;
+	}
+	module.exports = class RedirectHandler {
 		static buildDispatch(dispatcher, maxRedirections) {
 			if (maxRedirections != null && (!Number.isInteger(maxRedirections) || maxRedirections < 0)) throw new InvalidArgumentError("maxRedirections must be a positive number");
 			const dispatch = dispatcher.dispatch.bind(dispatcher);
@@ -17460,37 +17488,6 @@ var require_redirect_handler = /* @__PURE__ */ __commonJSMin(((exports, module) 
 			this.handler.onResponseError?.(controller, error);
 		}
 	};
-	function shouldRemoveHeader(header, removeContent, unknownOrigin, stripHeaders, stripHeadersOnCrossOrigin) {
-		const name = util.headerNameToString(header);
-		if (name === "host") return true;
-		if (stripHeaders?.has(name) || unknownOrigin && stripHeadersOnCrossOrigin?.has(name)) return true;
-		if (removeContent && name.startsWith("content-")) return true;
-		if (unknownOrigin) return name === "authorization" || name === "cookie" || name === "proxy-authorization";
-		return false;
-	}
-	function normalizeStripHeaders(headers, optionName) {
-		if (headers == null) return null;
-		if (!Array.isArray(headers)) throw new InvalidArgumentError(`${optionName} must be an array`);
-		const normalized = /* @__PURE__ */ new Set();
-		for (const header of headers) {
-			if (typeof header !== "string") throw new InvalidArgumentError(`${optionName} must contain header names`);
-			normalized.add(util.headerNameToString(header));
-		}
-		return normalized;
-	}
-	function cleanRequestHeaders(headers, removeContent, unknownOrigin, stripHeaders, stripHeadersOnCrossOrigin) {
-		const ret = [];
-		if (Array.isArray(headers)) {
-			if (headers.length > 0 && Array.isArray(headers[0])) {
-				for (const [key, value] of headers) if (!shouldRemoveHeader(key, removeContent, unknownOrigin, stripHeaders, stripHeadersOnCrossOrigin)) ret.push(key, value);
-			} else for (let i = 0; i < headers.length; i += 2) if (!shouldRemoveHeader(headers[i], removeContent, unknownOrigin, stripHeaders, stripHeadersOnCrossOrigin)) ret.push(headers[i], headers[i + 1]);
-		} else if (headers && typeof headers === "object") {
-			const entries = util.hasSafeIterator(headers) ? headers : Object.entries(headers);
-			for (const [key, value] of entries) if (!shouldRemoveHeader(key, removeContent, unknownOrigin, stripHeaders, stripHeadersOnCrossOrigin)) ret.push(key, value);
-		} else assert(headers == null, "headers must be an object or an array");
-		return ret;
-	}
-	module.exports = RedirectHandler;
 }));
 // node_modules/.pnpm/undici@8.14.0/node_modules/undici/lib/interceptor/redirect.js
 var require_redirect = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -18413,7 +18410,7 @@ var require_cache$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	*/
 	function parseVaryHeader(varyHeader, headers) {
 		if (hasVaryStar(varyHeader)) return headers;
-		const output = {};
+		const output = /** @type {Record<string, string | string[] | null>} */ ({});
 		const varyingHeaders = splitVaryHeader(varyHeader);
 		for (const header of varyingHeaders) {
 			const trimmedHeader = trimOWS(header).toLowerCase();
@@ -20314,7 +20311,7 @@ var require_decompress = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		deflate: createInflate,
 		zstd: createZstdDecompress.bind(null, { params: { [constants.ZSTD_d_windowLogMax]: 23 } })
 	};
-	const defaultSkipStatusCodes = [204, 304];
+	const defaultSkipStatusCodes = /** @type {const} */ ([204, 304]);
 	const defaultMaxSize = 0;
 	/**
 	* Limits the output of one stage in a decompression chain.
@@ -21752,10 +21749,7 @@ var require_headers = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			}
 		}
 	};
-	let getHeadersGuard;
-	let setHeadersGuard;
-	let getHeadersList;
-	let setHeadersList;
+	let getHeadersGuard, setHeadersGuard, getHeadersList, setHeadersList;
 	var Headers = class {
 		#guard;
 		/**
@@ -21932,10 +21926,7 @@ var require_response = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const assert = require("node:assert");
 	const { isomorphicEncode, serializeJavascriptValueToJSONString } = require_infra();
 	const textEncoder = new TextEncoder("utf-8");
-	let getResponseHeaders;
-	let setResponseHeaders;
-	let getResponseState;
-	let setResponseState;
+	let getResponseHeaders, setResponseHeaders, getResponseState, setResponseState;
 	var Response = class {
 		/** @type {Headers} */
 		#headers;
@@ -22359,13 +22350,7 @@ var require_request = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return ac.signal;
 	}
 	let patchMethodWarning = false;
-	let setRequestSignal;
-	let getRequestDispatcher;
-	let setRequestDispatcher;
-	let setRequestHeaders;
-	let getRequestState;
-	let setRequestState;
-	let removeRequestAbortListener;
+	let setRequestSignal, getRequestDispatcher, setRequestDispatcher, setRequestHeaders, getRequestState, setRequestState, removeRequestAbortListener;
 	var Request = class {
 		/** @type {AbortSignal} */
 		#signal;
@@ -22938,7 +22923,7 @@ var require_subresource_integrity = /* @__PURE__ */ __commonJSMin(((exports, mod
 	* @returns {number} The index of the algorithm in the valid SRI hash algorithm
 	* token set.
 	*/
-	const getSRIHashAlgorithmIndex = Map.prototype.get.bind(validSRIHashAlgorithmTokenSet);
+	const getSRIHashAlgorithmIndex = /** @type {GetSRIHashAlgorithmIndex} */ (Map.prototype.get.bind(validSRIHashAlgorithmTokenSet));
 	/**
 	* @typedef IsValidSRIHashAlgorithm
 	* @see https://w3c.github.io/webappsec-subresource-integrity/#valid-sri-hash-algorithm-token
@@ -22980,7 +22965,7 @@ var require_subresource_integrity = /* @__PURE__ */ __commonJSMin(((exports, mod
 				strongest = item;
 				continue;
 			}
-			const currentAlgorithm = strongest.alg;
+			const currentAlgorithm = /** @type {Metadata} */ strongest.alg;
 			const currentAlgorithmIndex = getSRIHashAlgorithmIndex(currentAlgorithm);
 			const newAlgorithm = item.alg;
 			const newAlgorithmIndex = getSRIHashAlgorithmIndex(newAlgorithm);
@@ -23237,8 +23222,8 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 		if (!request.headersList.contains("accept", true)) request.headersList.append("accept", "*/*", true);
 		if (!request.headersList.contains("accept-language", true)) request.headersList.append("accept-language", "*", true);
-		if (request.priority === null) {}
-		if (subresourceSet.has(request.destination)) {}
+		request.priority;
+		subresourceSet.has(request.destination);
 		mainFetch(fetchParams, false);
 		return fetchParams.controller;
 	}
@@ -23271,7 +23256,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			}
 			if (recursive) return response;
 			if (response.status !== 0 && !response.internalResponse) {
-				if (request.responseTainting === "cors") {}
+				request.responseTainting;
 				if (request.responseTainting === "basic") response = filterResponse(response, "basic");
 				else if (request.responseTainting === "cors") response = filterResponse(response, "cors");
 				else if (request.responseTainting === "opaque") response = filterResponse(response, "opaque");
@@ -23426,7 +23411,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		let response = null;
 		let actualResponse = null;
 		const timingInfo = fetchParams.timingInfo;
-		if (request.serviceWorkers === "all") {}
+		request.serviceWorkers;
 		if (response === null) {
 			if (request.redirect === "follow") request.serviceWorkers = "none";
 			actualResponse = response = await httpNetworkOrCacheFetch(fetchParams);
@@ -23508,7 +23493,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (httpRequest.body == null && ["POST", "PUT"].includes(httpRequest.method)) contentLengthHeaderValue = "0";
 		if (contentLength != null) contentLengthHeaderValue = isomorphicEncode(`${contentLength}`);
 		if (contentLengthHeaderValue != null && !httpRequest.headersList.contains("content-length", true)) httpRequest.headersList.append("content-length", contentLengthHeaderValue, true);
-		if (contentLength != null && httpRequest.keepalive) {}
+		contentLength != null && httpRequest.keepalive;
 		if (webidl.is.URL(httpRequest.referrer)) httpRequest.headersList.append("referer", isomorphicEncode(httpRequest.referrer.href), true);
 		appendRequestOriginHeader(httpRequest);
 		appendFetchMetadata(httpRequest);
@@ -23536,11 +23521,11 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			}
 		}
 		httpRequest.cache = "no-store";
-		if (httpRequest.cache !== "no-store" && httpRequest.cache !== "reload") {}
+		httpRequest.cache !== "no-store" && httpRequest.cache;
 		if (response == null) {
 			if (httpRequest.cache === "only-if-cached") return makeNetworkError("only if cached");
 			const forwardResponse = await httpNetworkFetch(httpFetchParams, includeCredentials, isNewConnectionFetch);
-			if (!safeMethodsSet.has(httpRequest.method) && forwardResponse.status >= 200 && forwardResponse.status <= 399) {}
+			!safeMethodsSet.has(httpRequest.method) && forwardResponse.status >= 200 && forwardResponse.status;
 			if (response == null) response = forwardResponse;
 		}
 		response.urlList = [...httpRequest.urlList];
@@ -23568,7 +23553,6 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			fetchParams.controller.connection.destroy();
 			response = await httpNetworkOrCacheFetch(fetchParams, isAuthenticationFetch, true);
 		}
-		if (isAuthenticationFetch) {}
 		return response;
 	}
 	async function httpNetworkFetch(fetchParams, includeCredentials = false, forceNewConnection = false) {
@@ -23587,7 +23571,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		let response = null;
 		const timingInfo = fetchParams.timingInfo;
 		request.cache = "no-store";
-		if (request.mode === "websocket") {}
+		request.mode;
 		let requestBody = null;
 		if (request.body == null && fetchParams.processRequestEndOfBody) queueMicrotask(() => fetchParams.processRequestEndOfBody());
 		else if (request.body != null) {
@@ -27970,7 +27954,7 @@ var MediaTypes;
 HttpCodes.MovedPermanently, HttpCodes.ResourceMoved, HttpCodes.SeeOther, HttpCodes.TemporaryRedirect, HttpCodes.PermanentRedirect;
 HttpCodes.BadGateway, HttpCodes.ServiceUnavailable, HttpCodes.GatewayTimeout;
 // node_modules/.pnpm/@actions+core@3.0.1/node_modules/@actions/core/lib/summary.js
-var __awaiter$6 = function(thisArg, _arguments, P, generator) {
+var __awaiter$6 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -27996,7 +27980,7 @@ var __awaiter$6 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 const { access, appendFile, writeFile } = fs.promises;
 const SUMMARY_ENV_VAR = "GITHUB_STEP_SUMMARY";
 var Summary = class {
@@ -28326,42 +28310,30 @@ function error(message, properties = {}) {
 // node_modules/.pnpm/npm-check-updates@23.1.1/node_modules/npm-check-updates/build/chunks/rolldown-runtime-CJfroGDQ.js
 var t$1, n, r, i, a$1, o$1, s$1, c$1, l$2, u$2, d$2, f$1, p$1;
 var init_rolldown_runtime_CJfroGDQ = __esmMin((() => {
-	t$1 = Object.create;
-	n = Object.defineProperty;
-	r = Object.getOwnPropertyDescriptor;
-	i = Object.getOwnPropertyNames;
-	a$1 = Object.getPrototypeOf;
-	o$1 = Object.prototype.hasOwnProperty;
-	s$1 = (e, t, n) => () => {
+	t$1 = Object.create, n = Object.defineProperty, r = Object.getOwnPropertyDescriptor, i = Object.getOwnPropertyNames, a$1 = Object.getPrototypeOf, o$1 = Object.prototype.hasOwnProperty, s$1 = (e, t, n) => () => {
 		if (n) throw n[0];
 		try {
 			return e && (t = e(e = 0)), t;
 		} catch (e) {
 			throw n = [e], e;
 		}
-	};
-	c$1 = (e, t) => () => (t || (e((t = { exports: {} }).exports, t), e = null), t.exports);
-	l$2 = (e, t) => {
+	}, c$1 = (e, t) => () => (t || (e((t = { exports: {} }).exports, t), e = null), t.exports), l$2 = (e, t) => {
 		let r = {};
 		for (var i in e) n(r, i, {
 			get: e[i],
 			enumerable: !0
 		});
 		return t || n(r, Symbol.toStringTag, { value: "Module" }), r;
-	};
-	u$2 = (e, t, a, s) => {
+	}, u$2 = (e, t, a, s) => {
 		if (t && typeof t == "object" || typeof t == "function") for (var c = i(t), l = 0, u = c.length, d; l < u; l++) d = c[l], !o$1.call(e, d) && d !== a && n(e, d, {
 			get: ((e) => t[e]).bind(null, d),
 			enumerable: !(s = r(t, d)) || s.enumerable
 		});
 		return e;
-	};
-	d$2 = (e, r, i) => (i = e == null ? {} : t$1(a$1(e)), u$2(r || !e || !e.__esModule || !o$1.call(e, "default") ? n(i, "default", {
+	}, d$2 = (e, r, i) => (i = e == null ? {} : t$1(a$1(e)), u$2(r || !e || !e.__esModule || !o$1.call(e, "default") ? n(i, "default", {
 		value: e,
 		enumerable: !0
-	}) : i, e));
-	f$1 = (e) => o$1.call(e, "module.exports") ? e["module.exports"] : u$2(n({}, "__esModule", { value: !0 }), e);
-	p$1 = /* @__PURE__ */ (0, node_module.createRequire)(require("url").pathToFileURL(__filename).href);
+	}) : i, e)), f$1 = (e) => o$1.call(e, "module.exports") ? e["module.exports"] : u$2(n({}, "__esModule", { value: !0 }), e), p$1 = /* @__PURE__ */ (0, node_module.createRequire)(require("url").pathToFileURL(__filename).href);
 }));
 // node_modules/.pnpm/npm-check-updates@23.1.1/node_modules/npm-check-updates/build/chunks/__vite-optional-peer-dep_kerberos_proxy-agent-negotiate-B5nVn_MB.js
 var __vite_optional_peer_dep_kerberos_proxy_agent_negotiate_B5nVn_MB_exports = /* @__PURE__ */ __exportAll({ default: () => t });
@@ -28559,8 +28531,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 				}
 			}
 		};
-	}));
-	y$1 = /* @__PURE__ */ c$1(((e) => {
+	})), y$1 = /* @__PURE__ */ c$1(((e) => {
 		var n = e && e.__importDefault || function(e) {
 			return e && e.__esModule ? e : { default: e };
 		};
@@ -28665,7 +28636,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 					else if (V(e)) e = Buffer.from(e);
 					else if (typeof e != "string") throw Error("Non-contiguous data written to non-objectMode stream");
 				}
-				return this[E] ? (this[v] && this[C] !== 0 && this[m](!0), this[v] ? this.emit("data", e) : this[w](e), this[C] !== 0 && this.emit("readable"), n && r(n), this[v]) : e.length ? (typeof e == "string" && (t !== this[g] || this[_]?.lastNeed) && (e = Buffer.from(e, t)), Buffer.isBuffer(e) && this[g] && (e = this[_].write(e)), this[v] && this[C] !== 0 && this[m](!0), this[v] ? this.emit("data", e) : this[w](e), this[C] !== 0 && this.emit("readable"), n && r(n), this[v]) : (this[C] !== 0 && this.emit("readable"), n && r(n), this[v]);
+				return this[E] ? (this[v] && this[C] !== 0 && this[m](!0), this[v] ? this.emit("data", e) : this[w](e), this[C] !== 0 && this.emit("readable"), n && r(n), this[v]) /* c8 ignore start */ : e.length ? (typeof e == "string" && (t !== this[g] || this[_]?.lastNeed) && (e = Buffer.from(e, t)), Buffer.isBuffer(e) && this[g] && (e = this[_].write(e)), this[v] && this[C] !== 0 && this[m](!0), this[v] ? this.emit("data", e) : this[w](e), this[C] !== 0 && this.emit("readable"), n && r(n), this[v]) : (this[C] !== 0 && this.emit("readable"), n && r(n), this[v]);
 			}
 			read(e) {
 				if (this[D]) return null;
@@ -28896,8 +28867,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			}
 		};
 		e.Minipass = q;
-	}));
-	b$1 = /* @__PURE__ */ c$1(((e) => {
+	})), b$1 = /* @__PURE__ */ c$1(((e) => {
 		var n = e && e.__importDefault || function(e) {
 			return e && e.__esModule ? e : { default: e };
 		};
@@ -29013,8 +28983,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			BROTLI_DECODER_ERROR_ALLOC_BLOCK_TYPE_TREES: -30,
 			BROTLI_DECODER_ERROR_UNREACHABLE: -31
 		}, r));
-	}));
-	x$1 = /* @__PURE__ */ c$1(((e) => {
+	})), x$1 = /* @__PURE__ */ c$1(((e) => {
 		var n = e && e.__createBinding || (Object.create ? (function(e, t, n, r) {
 			r === void 0 && (r = n);
 			var i = Object.getOwnPropertyDescriptor(t, n);
@@ -29238,8 +29207,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 				super(e, "ZstdDecompress");
 			}
 		};
-	}));
-	S$1 = /* @__PURE__ */ c$1(((e) => {
+	})), S$1 = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.MinipassSized = e.SizeError = void 0;
 		var t = y$1(), n = (e) => typeof e == "string", r = class extends Error {
 			expect;
@@ -29269,8 +29237,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 				return e === "end" && this.found !== this.expect && this.emit("error", new r(this.found, this.expect, this.emit)), super.emit(e, ...t);
 			}
 		};
-	}));
-	C$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), C$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var { Minipass: n } = y$1(), r = Symbol("type"), i = Symbol("buffer"), a = class e {
 			constructor(t, n) {
 				this[r] = "";
@@ -29317,8 +29284,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			size: { enumerable: !0 },
 			type: { enumerable: !0 }
 		}), t.exports = a;
-	}));
-	w$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), w$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = class extends Error {
 			constructor(e, t, n) {
 				super(e), this.code = "FETCH_ERROR", n && Object.assign(this, n), this.errno = this.code, this.type = this.code === "EBADSIZE" && this.found > this.expect ? "max-size" : t, this.message = e, Error.captureStackTrace(this, this.constructor);
@@ -29331,12 +29297,9 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 				return "FetchError";
 			}
 		};
-	}));
-	T$1 = /* @__PURE__ */ l$2({ default: () => E$1 });
-	D$1 = s$1((() => {
+	})), T$1 = /* @__PURE__ */ l$2({ default: () => E$1 }), D$1 = s$1((() => {
 		E$1 = {};
-	}));
-	O$1 = /* @__PURE__ */ c$1(((t, n) => {
+	})), O$1 = /* @__PURE__ */ c$1(((t, n) => {
 		var { Minipass: r } = y$1(), { MinipassSized: i } = S$1(), a = C$1(), { BUFFER: o } = a, s = w$1(), c;
 		try {
 			c = (D$1(), f$1(T$1)).decode;
@@ -29448,8 +29411,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			}
 		};
 		n.exports = d;
-	}));
-	k$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), k$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = /[^^_`a-zA-Z\-0-9!#$%&'*+.|~]/, r = /[^\t\x20-\x7e\x80-\xff]/, i = (e) => {
 			if (e = `${e}`, n.test(e) || e === "") throw TypeError(`${e} is not a legal HTTP header name`);
 		}, a = (e) => {
@@ -29578,8 +29540,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			}
 		};
 		Object.setPrototypeOf(d.prototype, Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]()))), t.exports = c;
-	}));
-	A$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), A$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { STATUS_CODES: r } = p$1("http"), i = k$1(), a = O$1(), { clone: o, extractContentType: s } = a, c = Symbol("Response internals"), l = class e extends a {
 			constructor(e = null, t = {}) {
 				super(e, t);
@@ -29642,8 +29603,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			headers: { enumerable: !0 },
 			clone: { enumerable: !0 }
 		});
-	}));
-	j$1 = /* @__PURE__ */ l$2({
+	})), j$1 = /* @__PURE__ */ l$2({
 		author: () => G$1,
 		default: () => q$1,
 		dependencies: () => z$1,
@@ -29661,8 +29621,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 		tap: () => L$1,
 		templateOSS: () => K$1,
 		version: () => N$1
-	});
-	ee$1 = s$1((() => {
+	}), ee$1 = s$1((() => {
 		M$1 = "minipass-fetch", N$1 = "6.0.0", P$1 = "An implementation of window.fetch in Node.js using Minipass streams", F$1 = "lib/index.js", I$1 = {
 			"test:tls-fixtures": "./test/fixtures/tls/setup.sh",
 			test: "tap",
@@ -29723,8 +29682,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			author: G$1,
 			templateOSS: K$1
 		};
-	}));
-	J$1 = /* @__PURE__ */ c$1(((n, r) => {
+	})), J$1 = /* @__PURE__ */ c$1(((n, r) => {
 		var { URL: i } = p$1("url"), { Minipass: a } = y$1(), o = k$1(), { exportNodeCompatibleHeaders: s } = o, c = O$1(), { clone: l, extractContentType: u, getTotalBytes: d } = c, f = `minipass-fetch/${(ee$1(), f$1(j$1).default).version} (+https://github.com/isaacs/minipass-fetch)`, p = Symbol("Request internals"), m = (e) => typeof e == "object" && typeof e[p] == "object", h = (e) => {
 			let t = e && typeof e == "object" && Object.getPrototypeOf(e);
 			return !!(t && t.constructor.name === "AbortSignal");
@@ -29844,8 +29802,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			clone: { enumerable: !0 },
 			signal: { enumerable: !0 }
 		});
-	}));
-	te$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), te$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = class extends Error {
 			constructor(e) {
 				super(e), this.code = "FETCH_ABORTED", this.type = "aborted", Error.captureStackTrace(this, this.constructor);
@@ -29855,8 +29812,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			}
 			set name(e) {}
 		};
-	}));
-	Y$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Y$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { URL: r } = p$1("url"), i = p$1("http"), a = p$1("https"), o = x$1(), { Minipass: s } = y$1(), { writeToStream: c, getTotalBytes: l } = O$1(), u = A$1(), d = k$1(), { createHeadersLenient: f } = d, p = J$1(), { getNodeRequestOptions: m } = p, h = w$1(), g = te$1(), _ = async (e, t) => {
 			if (/^data:/.test(e)) {
 				let n = new p(e, t);
@@ -30019,8 +29975,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			});
 		};
 		n.exports = _, _.isRedirect = (e) => e === 301 || e === 302 || e === 303 || e === 307 || e === 308, _.Headers = d, _.Request = p, _.Response = u, _.FetchError = h, _.AbortError = g;
-	}));
-	ne$1 = /* @__PURE__ */ l$2({
+	})), ne$1 = /* @__PURE__ */ l$2({
 		author: () => le$1,
 		default: () => he$1,
 		dependencies: () => ue$1,
@@ -30037,8 +29992,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 		tap: () => fe$1,
 		templateOSS: () => me$1,
 		version: () => ie$1
-	});
-	ge$1 = s$1((() => {
+	}), ge$1 = s$1((() => {
 		re$1 = "npm-registry-fetch", ie$1 = "20.0.1", ae$1 = "Fetch-based http client for use with npm registry APIs", oe$1 = ["bin/", "lib/"], X$1 = {
 			eslint: "eslint \"**/*.{js,cjs,ts,mjs,jsx,tsx}\"",
 			lint: "npm run eslint",
@@ -30099,8 +30053,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			engines: pe$1,
 			templateOSS: me$1
 		};
-	}));
-	_e$1 = /* @__PURE__ */ c$1(((t, n) => {
+	})), _e$1 = /* @__PURE__ */ c$1(((t, n) => {
 		var r = (ge$1(), f$1(ne$1).default);
 		n.exports = {
 			maxSockets: 12,
@@ -30111,8 +30064,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			noProxy: process.env.NOPROXY,
 			userAgent: `${r.name}@${r.version}/node@${process.version}+${process.arch} (${process.platform})`
 		};
-	}));
-	ve$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), ve$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = {
 			META: Symbol("proc-log.meta"),
 			output: {
@@ -30252,8 +30204,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 				}
 			}
 		};
-	}));
-	ye$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), ye$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = "regex", r = "url", i = "path";
 		t.exports = {
 			TYPE_REGEX: n,
@@ -30319,8 +30270,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 				})
 			}
 		};
-	}));
-	be$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), be$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var { URL_MATCHER: n, TYPE_URL: r, TYPE_REGEX: i, TYPE_PATH: a } = ye$1(), o = (e = 0) => (e = typeof e == "string" ? e.length : e, e < 8 ? "*".repeat(8) : "*".repeat(e)), s = (e) => e.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&"), c = (e) => [.../* @__PURE__ */ new Set([
 			encodeURIComponent(e),
 			decodeURIComponent(e),
@@ -30391,8 +30341,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			redactMatchers: _,
 			redactUrlPassword: (e, t) => _(f({ replacement: t }))(e)
 		};
-	}));
-	xe$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), xe$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = ye$1(), { redactUrlPassword: r } = be$1(), i = "***", a = (e) => typeof e != "string" || !e ? e : r(e, i).replace(n.NPM_SECRET.pattern, `npm_${i}`).replace(n.UUID.pattern, i), o = (e) => {
 			let t = /[\s=]/g, n = null, r = "", i = 0;
 			for (; n = t.exec(e);) r += a(e.slice(i, n.index)) + n[0], i = t.lastIndex;
@@ -30402,8 +30351,7 @@ var init_lib_DQyQ2Yp2 = __esmMin((() => {
 			redact: a,
 			redactLog: (e) => typeof e == "string" ? o(e) : Array.isArray(e) ? e.map((e) => typeof e == "string" ? o(e) : e) : e
 		};
-	}));
-	Se$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Se$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = v$1(), { Response: r } = Y$1(), i = _e$1(), { log: a } = ve$1(), { redact: o } = xe$1(), s = "https://github.com/npm/cli/wiki/No-auth-for-URI,-but-auth-present-for-scoped-registry";
 		t.exports = async ({ method: e, uri: t, res: n, startTime: o, auth: u, opts: d }) => (d = {
 			...i,
@@ -30431,12 +30379,9 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				throw t.status === 401 && r != null && /one-time pass/.test(r.toString("utf8")) ? new n.HttpErrorAuthOTP(e, t, a, i.spec) : new n.HttpErrorGeneral(e, t, a, i.spec);
 			});
 		}
-	}));
-	Ce$1 = /* @__PURE__ */ l$2({ default: () => we$1 });
-	Te$1 = s$1((() => {
+	})), Ce$1 = /* @__PURE__ */ l$2({ default: () => we$1 }), Te$1 = s$1((() => {
 		we$1 = /* @__PURE__ */ "_http_agent._http_client._http_common._http_incoming._http_outgoing._http_server._stream_duplex._stream_passthrough._stream_readable._stream_transform._stream_wrap._stream_writable._tls_common._tls_wrap.assert.assert/strict.async_hooks.buffer.child_process.cluster.console.constants.crypto.dgram.diagnostics_channel.dns.dns/promises.domain.events.fs.fs/promises.http.http2.https.inspector.inspector/promises.module.net.os.path.path/posix.path/win32.perf_hooks.process.punycode.querystring.readline.readline/promises.repl.stream.stream/consumers.stream/promises.stream/web.string_decoder.sys.timers.timers/promises.tls.trace_events.tty.url.util.util/types.v8.vm.wasi.worker_threads.zlib.node:sea.node:sqlite.node:test.node:test/reporters".split(".");
-	}));
-	Ee$1 = /* @__PURE__ */ c$1(((t, n) => {
+	})), Ee$1 = /* @__PURE__ */ c$1(((t, n) => {
 		var r = (Te$1(), f$1(Ce$1).default), i = /* @__PURE__ */ RegExp("^(?:@([^/]+?)[/])?([^/]+?)$"), a = ["node_modules", "favicon.ico"];
 		function o(e) {
 			var t = [], n = [];
@@ -30465,8 +30410,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			return n.warnings.length || delete n.warnings, n.errors.length || delete n.errors, n;
 		};
 		n.exports = o;
-	}));
-	De$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), De$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = process.platform === "win32", { URL: i } = p$1("node:url"), a = p$1(r ? "node:path/win32" : "node:path"), { homedir: s } = p$1("node:os"), l = on(), u = Wt(), d = Ee$1(), { log: f } = ve$1(), p = r ? /\\|[/]/ : /[/]/, m = /^(?:git[+])?[a-z]+:/i, h = /^[^@]+@[^:.]+\.[^:]+:.+$/i, g = /[.](?:tgz|tar\.gz|tar)$/i, _ = /:[0-9]+(\/|$)/i, v = /^(?:[.]|~[/]|[/\\]|[a-zA-Z]:)/, y = /^(?:[.]|~[/]|[/]|[a-zA-Z]:)/, b = "https://registry.npmjs.org";
 		function x(e, t) {
 			let n, r;
@@ -30656,8 +30600,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			return e;
 		}
 		n.exports = x, n.exports.resolve = w, n.exports.toPurl = T, n.exports.Result = k;
-	}));
-	Oe$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Oe$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = p$1("fs"), i = De$1(), { URL: a } = p$1("url"), o = (e, t) => {
 			let n = new a(e), r = `//${n.host}${n.pathname}`;
 			for (; r.length > 2;) {
@@ -30739,8 +30682,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			}
 		};
 		n.exports = d;
-	}));
-	ke$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), ke$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = p$1("dns"), i = [
 			"if-modified-since",
 			"if-none-match",
@@ -30764,8 +30706,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				...n.dns
 			}, n.cache = n.cache || "default", n.cache === "default" && Object.keys(n.headers || {}).some((e) => i.includes(e.toLowerCase())) && (n.cache = "no-store"), n.cacheAdditionalHeaders = n.cacheAdditionalHeaders || [], n.cacheManager && !n.cachePath && (n.cachePath = n.cacheManager), n;
 		};
-	}));
-	Ae$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ae$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = /* @__PURE__ */ new Set([
 			200,
 			203,
@@ -31032,8 +30973,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				};
 			}
 		};
-	}));
-	je$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), je$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = s, t.exports.preferredCharsets = s;
 		var n = /^\s*([^\s;]+)\s*(?:;(.*))?$/;
 		function r(e) {
@@ -31101,8 +31041,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		function u(e) {
 			return e.q > 0;
 		}
-	}));
-	Me$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Me$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = s, t.exports.preferredEncodings = s;
 		var n = /^\s*([^\s;]+)\s*(?:;(.*))?$/;
 		function r(e) {
@@ -31180,8 +31119,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		function u(e) {
 			return e.q > 0;
 		}
-	}));
-	Ne$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ne$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = s, t.exports.preferredLanguages = s;
 		var n = /^\s*([^\s\-;]+)(?:-([^\s;]+))?\s*(?:;(.*))?$/;
 		function r(e) {
@@ -31254,8 +31192,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		function u(e) {
 			return e.q > 0;
 		}
-	}));
-	Pe$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Pe$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = s, t.exports.preferredMediaTypes = s;
 		var n = /^\s*([^\s\/;]+)\/([^;\s]+)\s*(?:;(.*))?$/;
 		function r(e) {
@@ -31354,8 +31291,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			for (var n = 0; n < t.length; n++) t[n] = t[n].trim();
 			return t;
 		}
-	}));
-	Fe$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Fe$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = je$1(), r = Me$1(), i = Ne$1(), a = Pe$1();
 		t.exports = o, t.exports.Negotiator = o;
 		function o(e) {
@@ -31384,8 +31320,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		}, o.prototype.mediaTypes = function(e) {
 			return a(this.request.headers.accept, e);
 		}, o.prototype.preferredCharset = o.prototype.charset, o.prototype.preferredCharsets = o.prototype.charsets, o.prototype.preferredEncoding = o.prototype.encoding, o.prototype.preferredEncodings = o.prototype.encodings, o.prototype.preferredLanguage = o.prototype.language, o.prototype.preferredLanguages = o.prototype.languages, o.prototype.preferredMediaType = o.prototype.mediaType, o.prototype.preferredMediaTypes = o.prototype.mediaTypes;
-	}));
-	Z$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Z$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = p$1("crypto"), { Minipass: i } = y$1(), a = [
 			"sha512",
 			"sha384",
@@ -31627,8 +31562,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		function k(e, t) {
 			return f.indexOf(e.toLowerCase()) >= f.indexOf(t.toLowerCase()) ? e : t;
 		}
-	}));
-	Ie$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ie$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Ae$1(), r = Fe$1(), i = Z$1(), a = {
 			shared: !1,
 			ignoreCargoCult: !0
@@ -31689,15 +31623,13 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				return !this.policy.revalidatedPolicy(n, r).modified;
 			}
 		};
-	}));
-	Le$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Le$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = { NotCachedError: class extends Error {
 			constructor(e) {
 				super(`request to ${e} failed: cache mode is 'only-if-cached' but no cached response is available.`), this.code = "ENOTCACHED";
 			}
 		} };
-	}));
-	Re$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Re$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = typeof process == "object" && process ? process : {
 			stdout: null,
 			stderr: null
@@ -31756,7 +31688,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				if (this[T]) return this.emit("error", Object.assign(/* @__PURE__ */ Error("Cannot call write after a stream was destroyed"), { code: "ERR_STREAM_DESTROYED" })), !0;
 				typeof t == "function" && (n = t, t = "utf8"), t ||= "utf8";
 				let r = this[k] ? A : (e) => e();
-				return !this[w] && !Buffer.isBuffer(e) && (I(e) ? e = Buffer.from(e.buffer, e.byteOffset, e.byteLength) : F(e) ? e = Buffer.from(e) : typeof e != "string" && (this.objectMode = !0)), this[w] ? (this.flowing && this[x] !== 0 && this[m](!0), this.flowing ? this.emit("data", e) : this[S](e), this[x] !== 0 && this.emit("readable"), n && r(n), this.flowing) : e.length ? (typeof e == "string" && (t !== this[g] || this[_].lastNeed) && (e = Buffer.from(e, t)), Buffer.isBuffer(e) && this[g] && (e = this[_].write(e)), this.flowing && this[x] !== 0 && this[m](!0), this.flowing ? this.emit("data", e) : this[S](e), this[x] !== 0 && this.emit("readable"), n && r(n), this.flowing) : (this[x] !== 0 && this.emit("readable"), n && r(n), this.flowing);
+				return !this[w] && !Buffer.isBuffer(e) && (I(e) ? e = Buffer.from(e.buffer, e.byteOffset, e.byteLength) : F(e) ? e = Buffer.from(e) : typeof e != "string" && (this.objectMode = !0)), this[w] ? (this.flowing && this[x] !== 0 && this[m](!0), this.flowing ? this.emit("data", e) : this[S](e), this[x] !== 0 && this.emit("readable"), n && r(n), this.flowing) /* istanbul ignore if - maybe impossible? */ : e.length ? (typeof e == "string" && (t !== this[g] || this[_].lastNeed) && (e = Buffer.from(e, t)), Buffer.isBuffer(e) && this[g] && (e = this[_].write(e)), this.flowing && this[x] !== 0 && this[m](!0), this.flowing ? this.emit("data", e) : this[S](e), this[x] !== 0 && this.emit("readable"), n && r(n), this.flowing) : (this[x] !== 0 && this.emit("readable"), n && r(n), this.flowing);
 			}
 			read(e) {
 				if (this[T]) return null;
@@ -31925,8 +31857,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				return !!t && (t instanceof e || t instanceof a || t instanceof i && (typeof t.pipe == "function" || typeof t.write == "function" && typeof t.end == "function"));
 			}
 		};
-	}));
-	ze$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), ze$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Re$1(), r = Symbol("_flush"), i = Symbol("_flushed"), a = Symbol("_flushing");
 		t.exports = class extends n {
 			constructor(e = {}) {
@@ -31943,8 +31874,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				o && o.then && o.then(() => n(), (e) => n(e));
 			}
 		};
-	}));
-	Be$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Be$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var { Minipass: n } = y$1(), r = Symbol("_data"), i = Symbol("_length");
 		t.exports = class extends n {
 			constructor(e) {
@@ -31977,8 +31907,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			}
 		};
 		t.exports.PassThrough = a;
-	}));
-	Ve$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Ve$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = typeof process == "object" && process ? process : {
 			stdout: null,
 			stderr: null
@@ -32037,7 +31966,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				if (this[T]) return this.emit("error", Object.assign(/* @__PURE__ */ Error("Cannot call write after a stream was destroyed"), { code: "ERR_STREAM_DESTROYED" })), !0;
 				typeof t == "function" && (n = t, t = "utf8"), t ||= "utf8";
 				let r = this[k] ? A : (e) => e();
-				return !this[w] && !Buffer.isBuffer(e) && (I(e) ? e = Buffer.from(e.buffer, e.byteOffset, e.byteLength) : F(e) ? e = Buffer.from(e) : typeof e != "string" && (this.objectMode = !0)), this[w] ? (this.flowing && this[x] !== 0 && this[m](!0), this.flowing ? this.emit("data", e) : this[S](e), this[x] !== 0 && this.emit("readable"), n && r(n), this.flowing) : e.length ? (typeof e == "string" && (t !== this[g] || this[_].lastNeed) && (e = Buffer.from(e, t)), Buffer.isBuffer(e) && this[g] && (e = this[_].write(e)), this.flowing && this[x] !== 0 && this[m](!0), this.flowing ? this.emit("data", e) : this[S](e), this[x] !== 0 && this.emit("readable"), n && r(n), this.flowing) : (this[x] !== 0 && this.emit("readable"), n && r(n), this.flowing);
+				return !this[w] && !Buffer.isBuffer(e) && (I(e) ? e = Buffer.from(e.buffer, e.byteOffset, e.byteLength) : F(e) ? e = Buffer.from(e) : typeof e != "string" && (this.objectMode = !0)), this[w] ? (this.flowing && this[x] !== 0 && this[m](!0), this.flowing ? this.emit("data", e) : this[S](e), this[x] !== 0 && this.emit("readable"), n && r(n), this.flowing) /* istanbul ignore if - maybe impossible? */ : e.length ? (typeof e == "string" && (t !== this[g] || this[_].lastNeed) && (e = Buffer.from(e, t)), Buffer.isBuffer(e) && this[g] && (e = this[_].write(e)), this.flowing && this[x] !== 0 && this[m](!0), this.flowing ? this.emit("data", e) : this[S](e), this[x] !== 0 && this.emit("readable"), n && r(n), this.flowing) : (this[x] !== 0 && this.emit("readable"), n && r(n), this.flowing);
 			}
 			read(e) {
 				if (this[T]) return null;
@@ -32206,8 +32135,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				return !!t && (t instanceof e || t instanceof a || t instanceof i && (typeof t.pipe == "function" || typeof t.write == "function" && typeof t.end == "function"));
 			}
 		};
-	}));
-	He$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), He$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = Ve$1(), i = p$1("events"), a = (e) => e && e instanceof i && (typeof e.pipe == "function" || typeof e.write == "function" && typeof e.end == "function"), o = Symbol("_head"), s = Symbol("_tail"), c = Symbol("_linkStreams"), l = Symbol("_setHead"), u = Symbol("_setTail"), d = Symbol("_onError"), f = Symbol("_onData"), p = Symbol("_onEnd"), m = Symbol("_onDrain"), h = Symbol("_streams");
 		n.exports = class extends r {
 			constructor(e, ...t) {
@@ -32260,20 +32188,17 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				return this[o].end(e, t, n), this;
 			}
 		};
-	}));
-	Ue$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ue$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = (e, { copy: t, wrap: n }) => {
 			let r = {};
 			if (e && typeof e == "object") for (let n of t) e[n] !== void 0 && (r[n] = e[n]);
 			else r[n] = e;
 			return r;
 		};
-	}));
-	We$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), We$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Wt();
 		t.exports = { satisfies: (e) => n.satisfies(process.version, e, { includePrerelease: !0 }) };
-	}));
-	Ge$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Ge$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { inspect: r } = p$1("util"), i = class {
 			constructor(e, t, n) {
 				let r = `${t}: ${n.syscall} returned ${n.code} (${n.message})`;
@@ -32359,8 +32284,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				super(), this.code = "ERR_INVALID_ARG_TYPE", this.message = `The ${e} argument must be ${t}. Received ${typeof n}`;
 			}
 		};
-	}));
-	Ke$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Ke$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { ERR_FS_CP_DIR_TO_NON_DIR: r, ERR_FS_CP_EEXIST: i, ERR_FS_CP_EINVAL: a, ERR_FS_CP_FIFO_PIPE: o, ERR_FS_CP_NON_DIR_TO_DIR: s, ERR_FS_CP_SOCKET: c, ERR_FS_CP_SYMLINK_TO_SUBDIRECTORY: l, ERR_FS_CP_UNKNOWN: u, ERR_FS_EISDIR: d, ERR_INVALID_ARG_TYPE: f } = Ge$1(), { constants: { errno: { EEXIST: p, EISDIR: m, EINVAL: h, ENOTDIR: g } } } = p$1("os"), { chmod: _, copyFile: v, lstat: y, mkdir: b, readdir: x, readlink: S, stat: C, symlink: w, unlink: T, utimes: E } = p$1("fs/promises"), { dirname: D, isAbsolute: O, join: k, parse: A, resolve: j, sep: M, toNamespacedPath: N } = p$1("path"), { fileURLToPath: P } = p$1("url"), F = {
 			dereference: !1,
 			errorOnExist: !1,
@@ -32579,8 +32503,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			return await T(t), w(e, t);
 		}
 		n.exports = I;
-	}));
-	qe$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), qe$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = p$1("fs/promises"), i = Ue$1(), a = We$1(), o = Ke$1(), s = a.satisfies(">=16.7.0");
 		n.exports = async (e, t, n) => {
 			let a = i(n, { copy: [
@@ -32594,8 +32517,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			// istanbul ignore next
 			return s ? r.cp(e, t, a) : o(e, t, a);
 		};
-	}));
-	Je$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Je$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { join: r, sep: i } = p$1("path"), a = Ue$1(), { mkdir: o, mkdtemp: s, rm: c } = p$1("fs/promises");
 		n.exports = async (e, t, n) => {
 			let l = a(n, { copy: ["tmpPrefix"] });
@@ -32615,8 +32537,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			if (d) throw d;
 			return f;
 		};
-	}));
-	Ye$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Ye$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { readdir: r } = p$1("fs/promises"), { join: i } = p$1("path");
 		n.exports = async (e) => {
 			let t = [];
@@ -32624,8 +32545,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			else t.push(n);
 			return t;
 		};
-	}));
-	Xe$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Xe$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { dirname: r, join: i, resolve: a, relative: o, isAbsolute: s } = p$1("path"), c = p$1("fs/promises"), l = async (e) => {
 			try {
 				return await c.access(e), !0;
@@ -32667,16 +32587,14 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			}));
 		};
 		n.exports = u;
-	}));
-	Ze$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ze$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = {
 			cp: qe$1(),
 			withTempDir: Je$1(),
 			readdirScoped: Ye$1(),
 			moveFile: Xe$1()
 		};
-	}));
-	Qe$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Qe$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = p$1("fs/promises"), i = p$1("path"), a = "Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cacache.\n# For information about cache directory tags, see https://bford.info/cachedir/\n";
 		async function o(e) {
 			await r.mkdir(e, {
@@ -32695,8 +32613,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			mkdir: o,
 			tagContent: a
 		};
-	}));
-	$e$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), $e$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = p$1("crypto"), { withTempDir: i } = Ze$1(), a = p$1("fs/promises"), o = p$1("path"), s = Qe$1();
 		n.exports.mkdir = c, n.exports.tmpName = function(e, t) {
 			let n = r.randomUUID();
@@ -32715,8 +32632,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		function l(e, t, n) {
 			return n || (n = t, t = {}), s.mkdir(e).then(() => i(o.join(e, "tmp"), n, t));
 		}
-	}));
-	et$1 = /* @__PURE__ */ l$2({
+	})), et$1 = /* @__PURE__ */ l$2({
 		author: () => pt$1,
 		default: () => ht$1,
 		dependencies: () => lt$1,
@@ -32733,8 +32649,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		tap: () => mt$1,
 		templateOSS: () => ft$1,
 		version: () => nt$1
-	});
-	gt$1 = s$1((() => {
+	}), gt$1 = s$1((() => {
 		tt$1 = "cacache", nt$1 = "21.0.1", rt$1 = "Fast, fault-tolerant, cross-platform, disk-based, data-agnostic, content-addressable cache.", it$1 = "lib/index.js", at$1 = ["bin/", "lib/"], ot$1 = {
 			test: "tap",
 			snap: "tap",
@@ -32806,8 +32721,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			author: pt$1,
 			tap: mt$1
 		};
-	}));
-	_t$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), _t$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = n;
 		function n(e) {
 			return [
@@ -32816,8 +32730,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				e.slice(4)
 			];
 		}
-	}));
-	vt$1 = /* @__PURE__ */ c$1(((n, r) => {
+	})), vt$1 = /* @__PURE__ */ c$1(((n, r) => {
 		var i = (gt$1(), f$1(et$1).default)["cache-version"].content, a = _t$1(), o = p$1("path"), s = Z$1();
 		r.exports = c;
 		function c(e, t) {
@@ -32828,8 +32741,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		function l(e) {
 			return o.join(e, `content-v${i}`);
 		}
-	}));
-	yt$1 = /* @__PURE__ */ c$1(((n, r) => {
+	})), yt$1 = /* @__PURE__ */ c$1(((n, r) => {
 		var i = p$1("crypto"), { appendFile: a, mkdir: o, readFile: s, readdir: c, rm: l, writeFile: u } = p$1("fs/promises"), { Minipass: d } = y$1(), f = p$1("path"), p = Z$1(), { tmpName: m } = $e$1(), h = Qe$1(), g = vt$1(), _ = _t$1(), v = (gt$1(), f$1(et$1).default)["cache-version"].index, { moveFile: b } = Ze$1(), x = 5;
 		r.exports.NotFoundError = class extends Error {
 			constructor(e, t) {
@@ -32987,8 +32899,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				throw e;
 			});
 		}
-	}));
-	bt$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), bt$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var { LRUCache: n } = tn(), r = new n({
 			max: 500,
 			maxSize: 52428800,
@@ -33035,8 +32946,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		function d(e) {
 			return !e || !e.memoize ? r : e.memoize.get && e.memoize.set ? e.memoize : typeof e.memoize == "object" ? new u(e.memoize) : r;
 		}
-	}));
-	xt$1 = /* @__PURE__ */ c$1(((e) => {
+	})), xt$1 = /* @__PURE__ */ c$1(((e) => {
 		var { Minipass: n } = y$1(), r = p$1("events").EventEmitter, i = p$1("fs"), a = i.writev, o = Symbol("_autoClose"), s = Symbol("_close"), c = Symbol("_ended"), l = Symbol("_fd"), u = Symbol("_finished"), d = Symbol("_flags"), f = Symbol("_flush"), p = Symbol("_handleChunk"), m = Symbol("_makeBuf"), h = Symbol("_mode"), g = Symbol("_needDrain"), _ = Symbol("_onerror"), v = Symbol("_onopen"), b = Symbol("_onread"), x = Symbol("_onwrite"), S = Symbol("_open"), C = Symbol("_path"), w = Symbol("_pos"), T = Symbol("_queue"), E = Symbol("_read"), D = Symbol("_readSize"), O = Symbol("_reading"), k = Symbol("_remain"), A = Symbol("_size"), j = Symbol("_write"), M = Symbol("_writing"), N = Symbol("_defaultFlag"), P = Symbol("_errored"), F = class extends n {
 			constructor(e, t) {
 				if (t ||= {}, super(t), this.readable = !0, this.writable = !1, typeof e != "string") throw TypeError("path must be a string");
@@ -33214,8 +33124,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			}
 		};
 		e.ReadStream = F, e.ReadStreamSync = I, e.WriteStream = L, e.WriteStreamSync = R;
-	}));
-	St$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), St$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = p$1("fs/promises"), i = xt$1(), a = Z$1(), o = vt$1(), s = He$1();
 		n.exports = l;
 		var c = 67108864;
@@ -33298,8 +33207,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			let n = /* @__PURE__ */ Error(`Integrity verification failed for ${e} (${t})`);
 			return n.code = "EINTEGRITY", n.sri = e, n.path = t, n;
 		}
-	}));
-	Ct$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ct$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Be$1(), { Minipass: r } = y$1(), i = He$1(), a = yt$1(), o = bt$1(), s = St$1();
 		async function c(e, t, n = {}) {
 			let { integrity: r, memoize: i, size: c } = n, l = o.get(e, t, n);
@@ -33394,8 +33302,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			return await s.copy(e, t, n, r), t;
 		}
 		t.exports.copy.byDigest = h, t.exports.hasContent = s.hasContent;
-	}));
-	wt$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), wt$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = p$1("events"), i = vt$1(), a = p$1("fs/promises"), { moveFile: o } = Ze$1(), { Minipass: s } = y$1(), c = He$1(), l = ze$1(), u = p$1("path"), d = Z$1(), f = Qe$1(), { tmpName: p } = $e$1(), m = xt$1();
 		n.exports = g;
 		var h = /* @__PURE__ */ new Map();
@@ -33507,8 +33414,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
    Found: ${t}`);
 			return n.code = "EINTEGRITY", n.expected = e, n.found = t, n;
 		}
-	}));
-	Tt$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Tt$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = yt$1(), r = bt$1(), i = wt$1(), a = ze$1(), { PassThrough: o } = Be$1(), s = He$1(), c = (e) => ({
 			algorithms: ["sha512"],
 			...e
@@ -33551,8 +33457,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				}
 			} })), h;
 		}
-	}));
-	Et$1 = /* @__PURE__ */ c$1(((e) => {
+	})), Et$1 = /* @__PURE__ */ c$1(((e) => {
 		var n = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), r = n((e) => {
 			Object.defineProperty(e, "__esModule", { value: !0 }), e.range = e.balanced = void 0, e.balanced = (n, r, i) => {
 				let a = n instanceof RegExp ? t(n, i) : n, o = r instanceof RegExp ? t(r, i) : r, s = a !== null && o != null && (0, e.range)(a, o, i);
@@ -36818,12 +36723,10 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			escape: b.escape,
 			unescape: b.unescape
 		}), e.glob.glob = e.glob;
-	}));
-	Dt$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Dt$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { glob: r } = Et$1(), i = p$1("path"), a = (e) => e.split(i.win32.sep).join(i.posix.sep);
 		n.exports = (e, t) => r(a(e), t);
-	}));
-	Ot$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Ot$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = p$1("fs/promises"), i = vt$1(), { hasContent: a } = St$1();
 		n.exports = o;
 		async function o(e, t) {
@@ -36833,8 +36736,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				force: !0
 			}), !0) : !1;
 		}
-	}));
-	kt$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), kt$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { rm: r } = p$1("fs/promises"), i = Dt$1(), a = yt$1(), o = bt$1(), s = p$1("path"), c = Ot$1();
 		n.exports = l, n.exports.entry = l;
 		function l(e, t, n) {
@@ -36856,8 +36758,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				force: !0
 			})));
 		}
-	}));
-	At$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), At$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { readFile: r, rm: i, stat: a, truncate: o, writeFile: s } = p$1("fs/promises"), c = vt$1(), l = xt$1(), u = Dt$1(), d = yt$1(), f = Qe$1(), p = p$1("path"), m = Z$1(), h = (e, t) => Object.prototype.hasOwnProperty.call(e, t), g = (e) => ({
 			concurrency: 20,
 			log: { silly() {} },
@@ -36995,12 +36896,10 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			let t = await r(p.join(e, "_lastverified"), { encoding: "utf8" });
 			return /* @__PURE__ */ new Date(+t);
 		}
-	}));
-	jt$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), jt$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Ct$1(), r = Tt$1(), i = kt$1(), a = At$1(), { clearMemoized: o } = bt$1(), s = $e$1(), c = yt$1();
 		t.exports.index = {}, t.exports.index.compact = c.compact, t.exports.index.insert = c.insert, t.exports.ls = c.ls, t.exports.ls.stream = c.lsStream, t.exports.get = n, t.exports.get.byDigest = n.byDigest, t.exports.get.stream = n.stream, t.exports.get.stream.byDigest = n.stream.byDigest, t.exports.get.copy = n.copy, t.exports.get.copy.byDigest = n.copy.byDigest, t.exports.get.info = n.info, t.exports.get.hasContent = n.hasContent, t.exports.put = r, t.exports.put.stream = r.stream, t.exports.rm = i.entry, t.exports.rm.all = i.all, t.exports.rm.entry = t.exports.rm, t.exports.rm.content = i.content, t.exports.clearMemoized = o, t.exports.tmp = {}, t.exports.tmp.mkdir = s.mkdir, t.exports.tmp.withTmp = s.withTmp, t.exports.verify = a, t.exports.verify.lastRun = a.lastRun;
-	}));
-	Mt$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Mt$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = He$1();
 		t.exports = class extends n {
 			#e = [];
@@ -37016,8 +36915,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				return this.#e.includes(e) && this.#t.set(e, t), super.emit(e, ...t);
 			}
 		};
-	}));
-	Nt$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Nt$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { URL: r, format: i } = p$1("url"), a = {
 			auth: !1,
 			fragment: !1,
@@ -37025,8 +36923,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			unicode: !1
 		};
 		n.exports = (e) => `make-fetch-happen:request-cache:${i(new r(e.url), a)}`;
-	}));
-	Pt$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Pt$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = { RetryOperation: class {
 			#e = 1;
 			#t = null;
@@ -37082,8 +36979,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				this.#r = e, this.#a = (/* @__PURE__ */ new Date()).getTime(), this.#r(this.#e);
 			}
 		} };
-	}));
-	Ft$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ft$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var { RetryOperation: n } = Pt$1(), r = (e, t) => Math.min(Math.round((1 + (t.randomize ? Math.random() : 0)) * Math.max(t.minTimeout, 1) * t.factor ** +e), t.maxTimeout), i = (e) => e?.code === "EPROMISERETRY" && Object.hasOwn(e, "retried");
 		t.exports = { promiseRetry: async (e, t = {}) => {
 			let a = [];
@@ -37125,8 +37021,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				});
 			});
 		} };
-	}));
-	It$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), It$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { LRUCache: r } = tn(), i = p$1("dns"), a = new r({ max: 50 });
 		n.exports = {
 			cache: a,
@@ -37151,8 +37046,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				}
 			})
 		};
-	}));
-	Lt$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Lt$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = It$1(), r = (e) => {
 			let t = parseInt(e.family ?? "0", 10), r = e.keepAlive ?? !0, i = {
 				keepAliveMsecs: r ? 1e3 : void 0,
@@ -37202,8 +37096,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				proxy: t.proxy
 			})
 		};
-	}));
-	Rt$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Rt$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = 1e3, r = n * 60, i = r * 60, a = i * 24, o = a * 7, s = a * 365.25;
 		t.exports = function(e, t) {
 			t ||= {};
@@ -37266,8 +37159,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			var i = t >= n * 1.5;
 			return Math.round(e / n) + " " + r + (i ? "s" : "");
 		}
-	}));
-	zt$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), zt$1 = /* @__PURE__ */ c$1(((e, t) => {
 		function n(e) {
 			n.debug = n, n.default = n, n.coerce = c, n.disable = o, n.enable = i, n.enabled = s, n.humanize = Rt$1(), n.destroy = l, Object.keys(e).forEach((t) => {
 				n[t] = e[t];
@@ -37340,8 +37232,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			return n.enable(n.load()), n;
 		}
 		t.exports = n;
-	}));
-	Bt$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Bt$1 = /* @__PURE__ */ c$1(((e, t) => {
 		e.formatArgs = r, e.save = i, e.load = a, e.useColors = n, e.storage = o(), e.destroy = (() => {
 			let e = !1;
 			return () => {
@@ -37390,14 +37281,12 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				return "[UnexpectedJSONParseError]: " + e.message;
 			}
 		};
-	}));
-	Vt$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Vt$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = (e, t = process.argv) => {
 			let n = e.startsWith("-") ? "" : e.length === 1 ? "-" : "--", r = t.indexOf(n + e), i = t.indexOf("--");
 			return r !== -1 && (i === -1 || r < i);
 		};
-	}));
-	Ht$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Ht$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = p$1("os"), i = p$1("tty"), a = Vt$1(), { env: o } = process, s;
 		a("no-color") || a("no-colors") || a("color=false") || a("color=never") ? s = 0 : (a("color") || a("colors") || a("color=true") || a("color=always")) && (s = 1);
 		function c() {
@@ -37458,8 +37347,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			stdout: d({ isTTY: i.isatty(1) }),
 			stderr: d({ isTTY: i.isatty(2) })
 		};
-	}));
-	Ut$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), Ut$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var r = p$1("tty"), i = p$1("util");
 		e.init = d, e.log = c, e.formatArgs = o, e.save = l, e.load = u, e.useColors = a, e.destroy = i.deprecate(() => {}, "Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`."), e.colors = [
 			6,
@@ -37588,18 +37476,15 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		}, f.O = function(e) {
 			return this.inspectOpts.colors = this.useColors, i.inspect(e, this.inspectOpts);
 		};
-	}));
-	Wt$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Wt$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = typeof process > "u" || process.type === "renderer" || process.browser === !0 || process.__nwjs ? Bt$1() : Ut$1();
 	}));
-	Jt$1 = s$1((() => {}));
-	Yt$1 = /* @__PURE__ */ l$2({
+	Jt$1 = s$1((() => {})), Yt$1 = /* @__PURE__ */ l$2({
 		Agent: () => Xt$1,
 		json: () => Kt$1,
 		req: () => qt$1,
 		toBuffer: () => Gt$1
-	});
-	Zt$1 = s$1((() => {
+	}), Zt$1 = s$1((() => {
 		Jt$1(), Q$1 = Symbol("AgentBaseInternalState"), Xt$1 = class extends http.Agent {
 			constructor(e) {
 				super(e), this[Q$1] = {};
@@ -37661,8 +37546,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			}
 		};
 	}));
-	$t$1 = s$1((() => {}));
-	en$1 = /* @__PURE__ */ l$2({ HttpProxyAgent: () => an$1 });
+	$t$1 = s$1((() => {})), en$1 = /* @__PURE__ */ l$2({ HttpProxyAgent: () => an$1 });
 	on$1 = s$1((() => {
 		nn$1 = /* @__PURE__ */ d$2(Wt$1(), 1), Zt$1(), $t$1(), rn$1 = (0, nn$1.default)("http-proxy-agent"), an$1 = class extends Xt$1 {
 			constructor(e, t) {
@@ -37707,8 +37591,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 	}));
 	un$1 = s$1((() => {
 		cn$1 = /* @__PURE__ */ d$2(Wt$1(), 1), ln$1 = (0, cn$1.default)("https-proxy-agent:parse-proxy-response");
-	}));
-	dn$1 = /* @__PURE__ */ l$2({ HttpsProxyAgent: () => gn$1 });
+	})), dn$1 = /* @__PURE__ */ l$2({ HttpsProxyAgent: () => gn$1 });
 	_n$1 = s$1((() => {
 		mn$1 = /* @__PURE__ */ d$2(Wt$1(), 1), Zt$1(), un$1(), $t$1(), $$1 = (0, mn$1.default)("https-proxy-agent"), hn$1 = (e) => e.servername === void 0 && e.host && !net.isIP(e.host) ? {
 			...e,
@@ -37780,8 +37663,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				throw i.destroy(), Error(`Proxy authentication failed with status ${l.statusCode} after retry`);
 			}
 		}, gn$1.protocols = ["http", "https"];
-	}));
-	vn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), vn$1 = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var n = p$1("buffer"), r = {
 			INVALID_ENCODING: "Invalid encoding provided. Please specify a valid encoding the internal Node.js Buffer supports.",
@@ -37831,8 +37713,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			if (n.Buffer.prototype[e] === void 0) throw Error(`Platform does not support Buffer.prototype.${e}.`);
 		}
 		e.bigIntAndBufferInt64Check = d;
-	}));
-	yn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), yn$1 = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = vn$1(), n = 4096, r = "utf8";
 		e.SmartBuffer = class e {
@@ -38167,8 +38048,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				return this._ensureWriteable(n, a), e.call(this._buff, r, a), typeof i == "number" ? this._writeOffset = Math.max(this._writeOffset, a + n) : this._writeOffset += n, this;
 			}
 		};
-	}));
-	bn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), bn$1 = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.SOCKS5_NO_ACCEPTABLE_AUTH = e.SOCKS5_CUSTOM_AUTH_END = e.SOCKS5_CUSTOM_AUTH_START = e.SOCKS_INCOMING_PACKET_SIZES = e.SocksClientState = e.Socks5Response = e.Socks5HostType = e.Socks5Auth = e.Socks4Response = e.SocksCommand = e.ERRORS = e.DEFAULT_TIMEOUT = void 0, e.DEFAULT_TIMEOUT = 3e4, e.ERRORS = {
 			InvalidSocksCommand: "An invalid SOCKS command was provided. Valid options are connect, bind, and associate.",
 			InvalidSocksCommandForOperation: "An invalid SOCKS command was provided. Only a subset of commands are supported for this operation.",
@@ -38230,8 +38110,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		(function(e) {
 			e[e.Created = 0] = "Created", e[e.Connecting = 1] = "Connecting", e[e.Connected = 2] = "Connected", e[e.SentInitialHandshake = 3] = "SentInitialHandshake", e[e.ReceivedInitialHandshakeResponse = 4] = "ReceivedInitialHandshakeResponse", e[e.SentAuthentication = 5] = "SentAuthentication", e[e.ReceivedAuthenticationResponse = 6] = "ReceivedAuthenticationResponse", e[e.SentFinalHandshake = 7] = "SentFinalHandshake", e[e.ReceivedFinalResponse = 8] = "ReceivedFinalResponse", e[e.BoundWaitingForConnection = 9] = "BoundWaitingForConnection", e[e.Established = 10] = "Established", e[e.Disconnected = 11] = "Disconnected", e[e.Error = 99] = "Error";
 		})(o || (e.SocksClientState = o = {}));
-	}));
-	xn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), xn$1 = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.shuffleArray = e.SocksClientError = void 0, e.SocksClientError = class extends Error {
 			constructor(e, t) {
 				super(e), this.options = t;
@@ -38244,15 +38123,13 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			}
 		}
 		e.shuffleArray = t;
-	}));
-	Sn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), Sn$1 = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.AddressError = void 0, e.AddressError = class extends Error {
 			constructor(e, t) {
 				super(e), this.name = "AddressError", this.parseMessage = t;
 			}
 		};
-	}));
-	Cn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), Cn$1 = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.isInSubnet = n, e.isHostInSubnet = r, e.isCorrect = i, e.prefixLengthFromMask = a, e.assertByteArray = o, e.numberToPaddedHex = s, e.stringToPaddedHex = c, e.testBit = l;
 		var t = Sn$1();
 		function n(e) {
@@ -38290,11 +38167,9 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			let r = n - t;
 			return e.substring(r, r + 1) === "1";
 		}
-	}));
-	wn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), wn$1 = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.RE_SUBNET_STRING = e.RE_ADDRESS = e.GROUPS = e.BITS = void 0, e.BITS = 32, e.GROUPS = 4, e.RE_ADDRESS = /^(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$/g, e.RE_SUBNET_STRING = /\/\d{1,2}$/;
-	}));
-	Tn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), Tn$1 = /* @__PURE__ */ c$1(((e) => {
 		var t = e && e.__createBinding || (Object.create ? (function(e, t, n, r) {
 			r === void 0 && (r = n);
 			var i = Object.getOwnPropertyDescriptor(t, n);
@@ -38479,8 +38354,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			new c("172.16.0.0/12"),
 			new c("192.168.0.0/16")
 		], d = new c("127.0.0.0/8"), f = new c("169.254.0.0/16"), p = new c("0.0.0.0/32"), m = new c("255.255.255.255/32"), h = new c("100.64.0.0/10");
-	}));
-	En$1 = /* @__PURE__ */ c$1(((e) => {
+	})), En$1 = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.RE_URL_WITH_PORT = e.RE_URL = e.RE_ZONE_STRING = e.RE_SUBNET_STRING = e.RE_BAD_ADDRESS = e.RE_BAD_CHARACTERS = e.TYPES = e.SCOPES = e.GROUPS = e.BITS = void 0, e.BITS = 128, e.GROUPS = 8, e.SCOPES = {
 			0: "Reserved",
 			1: "Interface local",
@@ -38520,8 +38394,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			"64:ff9b::/96": "NAT64 (well-known)",
 			"64:ff9b:1::/48": "NAT64 (local-use)"
 		}, e.RE_BAD_CHARACTERS = /([^0-9a-f:/%])/gi, e.RE_BAD_ADDRESS = /([0-9a-f]{5,}|:{3,}|[^:]:$|^:[^:]|\/$)/gi, e.RE_SUBNET_STRING = /\/\d{1,3}(?=%|$)/, e.RE_ZONE_STRING = /%.*$/, e.RE_URL = /^(?:\[([0-9a-f:.]+)\]|([0-9a-f:.]+))(?:[/?#].*)?$/i, e.RE_URL_WITH_PORT = /^\[([0-9a-f:.]+)\]:([0-9]{1,5})(?:[/?#].*)?$/i;
-	}));
-	Dn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), Dn$1 = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.escapeHtml = t, e.spanAllZeroes = n, e.spanAll = r, e.spanLeadingZeroes = a, e.simpleGroup = o;
 		function t(e) {
 			return e.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -38541,8 +38414,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		function o(e, t = 0) {
 			return e.split(":").map((e, n) => /group-v4/.test(e) ? e : `<span class="hover-group group-${n + t}">${i(e)}</span>`);
 		}
-	}));
-	On$1 = /* @__PURE__ */ c$1(((e) => {
+	})), On$1 = /* @__PURE__ */ c$1(((e) => {
 		var t = e && e.__createBinding || (Object.create ? (function(e, t, n, r) {
 			r === void 0 && (r = n);
 			var i = Object.getOwnPropertyDescriptor(t, n);
@@ -38596,8 +38468,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			for (let t = 1; t < e - 1; t++) for (let n = 1; n < e - t; n++) o.push(`(0{1,4}:){${n}}:(0{1,4}:){${e - n - t - 1}}0{1,4}`);
 			return a(o);
 		}
-	}));
-	kn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), kn$1 = /* @__PURE__ */ c$1(((e) => {
 		var t = e && e.__createBinding || (Object.create ? (function(e, t, n, r) {
 			r === void 0 && (r = n);
 			var i = Object.getOwnPropertyDescriptor(t, n);
@@ -39074,8 +38945,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		};
 		e.Address6 = y;
 		var b = Object.keys(o.TYPES).map((e) => [new y(e), o.TYPES[e]]), x = new y("2001::/32"), S = new y("2002::/16"), C = new y("fc00::/7"), w = new y("2001:db8::/32"), T = new y("::ffff:0:0/96"), E = new y("64:ff9b::/96");
-	}));
-	An$1 = /* @__PURE__ */ c$1(((e) => {
+	})), An$1 = /* @__PURE__ */ c$1(((e) => {
 		var t = e && e.__createBinding || (Object.create ? (function(e, t, n, r) {
 			r === void 0 && (r = n);
 			var i = Object.getOwnPropertyDescriptor(t, n);
@@ -39122,8 +38992,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				return o.AddressError;
 			}
 		}), e.v6 = { helpers: r(Dn$1()) };
-	}));
-	jn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), jn$1 = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.ipToBuffer = e.int32ToIpv4 = e.ipv4ToInt32 = e.validateSocksClientChainOptions = e.validateSocksClientOptions = void 0;
 		var n = xn$1(), r = bn$1(), i = p$1("stream"), a = An$1(), o = p$1("net");
 		function s(e, t = [
@@ -39189,8 +39058,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			throw Error("Invalid IP address format");
 		}
 		e.ipToBuffer = h;
-	}));
-	Mn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), Mn$1 = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.ReceiveBuffer = void 0, e.ReceiveBuffer = class {
 			constructor(e = 4096) {
 				this.buffer = Buffer.allocUnsafe(e), this.offset = 0, this.originalSize = e;
@@ -39216,8 +39084,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				return this.buffer.slice(0, e).copy(t), this.buffer.copyWithin(0, e, e + this.offset - e), this.offset -= e, t;
 			}
 		};
-	}));
-	Nn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), Nn$1 = /* @__PURE__ */ c$1(((e) => {
 		var n = e && e.__awaiter || function(e, t, n, r) {
 			function i(e) {
 				return e instanceof n ? e : new n(function(t) {
@@ -39548,8 +39415,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				return Object.assign({}, this.options);
 			}
 		};
-	}));
-	Pn$1 = /* @__PURE__ */ c$1(((e) => {
+	})), Pn$1 = /* @__PURE__ */ c$1(((e) => {
 		var t = e && e.__createBinding || (Object.create ? (function(e, t, n, r) {
 			r === void 0 && (r = n);
 			var i = Object.getOwnPropertyDescriptor(t, n);
@@ -39565,8 +39431,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			for (var r in e) r !== "default" && !Object.prototype.hasOwnProperty.call(n, r) && t(n, e, r);
 		};
 		Object.defineProperty(e, "__esModule", { value: !0 }), n(Nn$1(), e);
-	}));
-	Fn$1 = /* @__PURE__ */ l$2({ SocksProxyAgent: () => Hn$1 });
+	})), Fn$1 = /* @__PURE__ */ l$2({ SocksProxyAgent: () => Hn$1 });
 	Un$1 = s$1((() => {
 		Rn$1 = Pn$1(), Zt$1(), zn$1 = /* @__PURE__ */ d$2(Wt$1(), 1), Bn$1 = (0, zn$1.default)("socks-proxy-agent"), Vn$1 = (e) => e.servername === void 0 && e.host && !net.isIP(e.host) ? {
 			...e,
@@ -39622,8 +39487,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			"socks5",
 			"socks5h"
 		];
-	}));
-	Wn$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), Wn$1 = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = {
 			InvalidProxyProtocolError: class extends Error {
 				constructor(e) {
@@ -39653,8 +39517,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				}
 			}
 		};
-	}));
-	Gn$1 = /* @__PURE__ */ c$1(((t, n) => {
+	})), Gn$1 = /* @__PURE__ */ c$1(((t, n) => {
 		var { HttpProxyAgent: r } = (on$1(), f$1(en$1)), { HttpsProxyAgent: i } = (_n$1(), f$1(dn$1)), { SocksProxyAgent: a } = (Un$1(), f$1(Fn$1)), { LRUCache: o } = tn(), { InvalidProxyProtocolError: c } = Wn$1(), l = new o({ max: 20 }), u = new Set(a.protocols), d = /* @__PURE__ */ new Set([
 			"https_proxy",
 			"http_proxy",
@@ -39681,8 +39544,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			getProxy: (e, { proxy: t, noProxy: n }) => (e = new URL(e), t ||= e.protocol === "https:" ? f.https_proxy : f.https_proxy || f.http_proxy || f.proxy, n ||= f.no_proxy, !t || m(e, n) ? null : new URL(t)),
 			proxyCache: l
 		};
-	}));
-	Kn$1 = /* @__PURE__ */ c$1(((n, r) => {
+	})), Kn$1 = /* @__PURE__ */ c$1(((n, r) => {
 		var i = p$1("net"), a = p$1("tls"), { once: o } = p$1("events"), s = p$1("timers/promises"), { normalizeOptions: c, cacheOptions: l } = Lt$1(), { getProxy: u, getProxyAgent: d, proxyCache: f } = Gn$1(), p = Wn$1(), { Agent: m } = (Zt$1(), f$1(Yt$1));
 		r.exports = class extends m {
 			#e;
@@ -39807,8 +39669,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				});
 			}
 		};
-	}));
-	qn$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), qn$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var { LRUCache: n } = tn(), { normalizeOptions: r, cacheOptions: i } = Lt$1(), { getProxy: a, proxyCache: o } = Gn$1(), c = It$1(), l = Kn$1(), u = new n({ max: 20 });
 		t.exports = {
 			getAgent: (e, { agent: t, proxy: n, noProxy: o, ...s } = {}) => {
@@ -39840,8 +39701,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				}
 			}
 		};
-	}));
-	Jn$1 = /* @__PURE__ */ l$2({
+	})), Jn$1 = /* @__PURE__ */ l$2({
 		author: () => rr$1,
 		default: () => lr$1,
 		dependencies: () => ir$1,
@@ -39858,8 +39718,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		tap: () => sr$1,
 		templateOSS: () => cr$1,
 		version: () => Xn$1
-	});
-	ur$1 = s$1((() => {
+	}), ur$1 = s$1((() => {
 		Yn$1 = "make-fetch-happen", Xn$1 = "16.0.1", Zn$1 = "Opinionated, caching, retrying fetch client", Qn$1 = "lib/index.js", $n$1 = ["bin/", "lib/"], er$1 = {
 			test: "tap",
 			posttest: "npm run lint",
@@ -39927,8 +39786,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			tap: sr$1,
 			templateOSS: cr$1
 		};
-	}));
-	dr$1 = /* @__PURE__ */ c$1(((t, n) => {
+	})), dr$1 = /* @__PURE__ */ c$1(((t, n) => {
 		var { Minipass: r } = y$1(), i = Y$1(), { promiseRetry: a } = Ft$1(), o = Z$1(), { log: s } = ve$1(), { redact: c } = xe$1(), l = Mt$1(), { getAgent: u } = qn$1(), d = (ur$1(), f$1(Jn$1).default), f = `${d.name}/${d.version} (+https://npm.im/${d.name})`, p = [
 			"ECONNRESET",
 			"ECONNREFUSED",
@@ -39979,8 +39837,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				throw e;
 			});
 		};
-	}));
-	fr$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), fr$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { Request: r, Response: i } = Y$1(), { Minipass: a } = y$1(), o = ze$1(), s = jt$1(), c = p$1("url"), l = Mt$1(), u = Ie$1(), d = Nt$1(), f = dr$1(), p = (e, t) => Object.prototype.hasOwnProperty.call(e, t), m = [
 			"accept-charset",
 			"accept-encoding",
@@ -40174,8 +40031,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				}).store("updated");
 			}
 		};
-	}));
-	pr$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), pr$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var { NotCachedError: n } = Le$1(), r = fr$1(), i = dr$1(), a = async (e, t) => {
 			let a = await r.find(e, t);
 			if (!a) {
@@ -40193,8 +40049,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 		a.invalidate = async (e, t) => {
 			if (t.cachePath) return r.invalidate(e, t);
 		}, t.exports = a;
-	}));
-	mr$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), mr$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { FetchError: r, Request: i, isRedirect: a } = Y$1(), o = p$1("url"), s = Ie$1(), c = pr$1(), l = dr$1(), u = (e, t, n) => {
 			if (!a(t.status) || n.redirect === "manual") return !1;
 			if (n.redirect === "error") throw new r(`redirect mode is set to error: ${e.url}`, "no-redirect", { code: "ENOREDIRECT" });
@@ -40216,8 +40071,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			return f(r.request, r.options);
 		};
 		n.exports = f;
-	}));
-	hr$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), hr$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var { FetchError: n, Headers: r, Request: i, Response: a } = Y$1(), o = ke$1(), s = mr$1(), c = (e, t) => {
 			let n = o(t);
 			return s(new i(e, n), n);
@@ -40234,8 +40088,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 			});
 			return r.defaults = (e, t = {}) => c.defaults(e, t, r), r;
 		}, t.exports = c, t.exports.FetchError = n, t.exports.Headers = r, t.exports.Request = i, t.exports.Response = a;
-	}));
-	gr$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), gr$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = {}, r = n.LEFT_BRACE = 1, i = n.RIGHT_BRACE = 2, a = n.LEFT_BRACKET = 3, o = n.RIGHT_BRACKET = 4, s = n.COLON = 5, c = n.COMMA = 6, l = n.TRUE = 7, u = n.FALSE = 8, d = n.NULL = 9, f = n.STRING = 10, p = n.NUMBER = 11, m = n.START = 17, h = n.STOP = 18, g = n.TRUE1 = 33, _ = n.TRUE2 = 34, v = n.TRUE3 = 35, y = n.FALSE1 = 49, b = n.FALSE2 = 50, x = n.FALSE3 = 51, S = n.FALSE4 = 52, C = n.NULL1 = 65, w = n.NULL2 = 66, T = n.NULL3 = 67, E = n.NUMBER1 = 81, D = n.NUMBER3 = 83, O = n.STRING1 = 97, k = n.STRING2 = 98, A = n.STRING3 = 99, j = n.STRING4 = 100, M = n.STRING5 = 101, N = n.STRING6 = 102, P = n.VALUE = 113, F = n.KEY = 114, I = n.OBJECT = 129, L = n.ARRAY = 130, R = 92, z = 47, B = 8, V = 12, H = 10, U = 13, W = 9, G = 65536;
 		function K() {
 			this.tState = m, this.value = void 0, this.string = void 0, this.stringBuffer = Buffer.alloc ? Buffer.alloc(G) : new Buffer(G), this.stringBufferOffset = 0, this.unicode = void 0, this.highSurrogate = void 0, this.key = void 0, this.mode = void 0, this.stack = [], this.state = P, this.bytes_remaining = 0, this.bytes_in_sequence = 0, this.temp_buffs = {
@@ -40402,8 +40255,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				else return this.parseError(e, t);
 			} else return this.parseError(e, t);
 		}, K.C = n, t.exports = K;
-	}));
-	_r$1 = /* @__PURE__ */ c$1(((e, t) => {
+	})), _r$1 = /* @__PURE__ */ c$1(((e, t) => {
 		var n = gr$1(), { Minipass: r } = y$1(), i = class extends Error {
 			constructor(e, t) {
 				super(e.message), Error.captureStackTrace(this, t || this.constructor);
@@ -40512,8 +40364,7 @@ More info here: ${s}`), l(e, n, o, d)) : (n.body.on("end", () => c(e, n, o, d)),
 				});
 			}
 		};
-	}));
-	vr$1 = /* @__PURE__ */ c$1(((e, n) => {
+	})), vr$1 = /* @__PURE__ */ c$1(((e, n) => {
 		var { HttpErrorAuthOTP: r } = v$1(), i = Se$1(), a = Oe$1(), o = hr$1(), s = _r$1(), c = De$1(), l = p$1("querystring"), u = p$1("url"), d = x$1(), { Minipass: f } = y$1(), p = _e$1(), m = (e) => {
 			try {
 				return !!new u.URL(e);
@@ -41501,7 +41352,7 @@ async function ul(e) {
 }
 /* @__NO_SIDE_EFFECTS__ */
 function jl(e) {
-	return !e && true ? Al : {
+	return !e ? Al : {
 		lang: e?.lang ?? void 0,
 		message: e?.message,
 		abortEarly: e?.abortEarly ?? void 0,
@@ -43459,8 +43310,7 @@ var init_build = __esmMin((() => {
 			};
 		}
 		t.exports = s;
-	}));
-	C = /* @__PURE__ */ c$1(((e, t) => {
+	})), C = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = (e, t) => {
 			if (!(e.meta && e.name !== "escape")) {
 				if (e.ctrl) {
@@ -43477,14 +43327,12 @@ var init_build = __esmMin((() => {
 				return e.name === "return" || e.name === "enter" ? "submit" : e.name === "backspace" ? "delete" : e.name === "delete" ? "deleteForward" : e.name === "abort" ? "abort" : e.name === "escape" ? "exit" : e.name === "tab" ? "next" : e.name === "pagedown" ? "nextPage" : e.name === "pageup" ? "prevPage" : e.name === "home" ? "home" : e.name === "end" ? "end" : e.name === "up" ? "up" : e.name === "down" ? "down" : e.name === "right" ? "right" : e.name === "left" && "left";
 			}
 		};
-	}));
-	w = /* @__PURE__ */ c$1(((e, t) => {
+	})), w = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = (e) => {
 			let t = ["[\\u001B\\u009B][[\\]()#;?]*(?:(?:(?:(?:;[-a-zA-Z\\d\\/#&.:=?%@~_]+)*|[a-zA-Z\\d]+(?:;[-a-zA-Z\\d\\/#&.:=?%@~_]*)*)?\\u0007)", "(?:(?:\\d{1,4}(?:;\\d{0,4})*)?[\\dA-PRZcf-ntqry=><~]))"].join("|"), n = new RegExp(t, "g");
 			return typeof e == "string" ? e.replace(n, "") : e;
 		};
-	}));
-	T = /* @__PURE__ */ c$1(((e, t) => {
+	})), T = /* @__PURE__ */ c$1(((e, t) => {
 		var n = "\x1B", r = `${n}[`, i = "\x07", a = {
 			to(e, t) {
 				return t ? `${r}${t + 1};${e + 1}H` : `${r}${e + 1}G`;
@@ -43526,8 +43374,7 @@ var init_build = __esmMin((() => {
 			},
 			beep: i
 		};
-	}));
-	E = /* @__PURE__ */ c$1(((e, t) => {
+	})), E = /* @__PURE__ */ c$1(((e, t) => {
 		var n = w(), { erase: r, cursor: i } = T(), a = (e) => [...n(e)].length;
 		t.exports = function(e, t) {
 			if (!t) return r.line + i.to(0);
@@ -43535,8 +43382,7 @@ var init_build = __esmMin((() => {
 			for (let e of o) n += 1 + Math.floor(Math.max(a(e) - 1, 0) / t);
 			return r.lines(n);
 		};
-	}));
-	D = /* @__PURE__ */ c$1(((e, t) => {
+	})), D = /* @__PURE__ */ c$1(((e, t) => {
 		var n = {
 			arrowUp: "↑",
 			arrowDown: "↓",
@@ -43565,8 +43411,7 @@ var init_build = __esmMin((() => {
 			pointer: ">"
 		};
 		t.exports = process.platform === "win32" ? r : n;
-	}));
-	O = /* @__PURE__ */ c$1(((e, t) => {
+	})), O = /* @__PURE__ */ c$1(((e, t) => {
 		var n = S(), r = D(), i = Object.freeze({
 			password: {
 				scale: 1,
@@ -43598,21 +43443,18 @@ var init_build = __esmMin((() => {
 			delimiter: (e) => n.gray(e ? r.ellipsis : r.pointerSmall),
 			item: (e, t) => n.gray(e ? t ? r.pointerSmall : "+" : r.line)
 		};
-	}));
-	k = /* @__PURE__ */ c$1(((e, t) => {
+	})), k = /* @__PURE__ */ c$1(((e, t) => {
 		var n = w();
 		t.exports = function(e, t) {
 			let r = String(n(e) || "").split(/\r?\n/);
 			return t ? r.map((e) => Math.ceil(e.length / t)).reduce((e, t) => e + t) : r.length;
 		};
-	}));
-	A = /* @__PURE__ */ c$1(((e, t) => {
+	})), A = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = (e, t = {}) => {
 			let n = Number.isSafeInteger(parseInt(t.margin)) ? Array(parseInt(t.margin)).fill(" ").join("") : t.margin || "", r = t.width;
 			return (e || "").split(/\r?\n/g).map((e) => e.split(/\s+/g).reduce((e, t) => (t.length + n.length >= r || e[e.length - 1].length + t.length + 1 < r ? e[e.length - 1] += ` ${t}` : e.push(`${n}${t}`), e), [n]).join("\n")).join("\n");
 		};
-	}));
-	ee = /* @__PURE__ */ c$1(((e, t) => {
+	})), ee = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = (e, t, n) => {
 			n ||= t;
 			let r = Math.min(t - n, e - Math.floor(n / 2));
@@ -43623,8 +43465,7 @@ var init_build = __esmMin((() => {
 				endIndex: i
 			};
 		};
-	}));
-	j = /* @__PURE__ */ c$1(((e, t) => {
+	})), j = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = {
 			action: C(),
 			clear: E(),
@@ -43635,8 +43476,7 @@ var init_build = __esmMin((() => {
 			wrap: A(),
 			entriesToDisplay: ee()
 		};
-	}));
-	M = /* @__PURE__ */ c$1(((t, n) => {
+	})), M = /* @__PURE__ */ c$1(((t, n) => {
 		var r = p$1("readline"), { action: i } = j(), a = p$1("events"), { beep: o, cursor: s } = T(), c = S();
 		n.exports = class extends a {
 			constructor(e = {}) {
@@ -43668,8 +43508,7 @@ var init_build = __esmMin((() => {
 				this.onRender(c), this.firstRender &&= !1;
 			}
 		};
-	}));
-	te = /* @__PURE__ */ c$1(((e, t) => {
+	})), te = /* @__PURE__ */ c$1(((e, t) => {
 		var n = S(), r = M(), { erase: i, cursor: a } = T(), { style: o, clear: s, lines: c, figures: l } = j();
 		t.exports = class extends r {
 			constructor(e = {}) {
@@ -43751,8 +43590,7 @@ var init_build = __esmMin((() => {
 				].join(" "), this.error && (this.outputError += this.errorMsg.split("\n").reduce((e, t, r) => e + `\n${r ? " " : l.pointerSmall} ${n.red().italic(t)}`, "")), this.out.write(i.line + a.to(0) + this.outputText + a.save + this.outputError + a.restore + a.move(this.cursorOffset, 0)));
 			}
 		};
-	}));
-	ne = /* @__PURE__ */ c$1(((e, t) => {
+	})), ne = /* @__PURE__ */ c$1(((e, t) => {
 		var n = S(), r = M(), { style: i, clear: a, figures: o, wrap: s, entriesToDisplay: c } = j(), { cursor: l } = T();
 		t.exports = class extends r {
 			constructor(e = {}) {
@@ -43825,8 +43663,7 @@ var init_build = __esmMin((() => {
 				this.out.write(this.outputText);
 			}
 		};
-	}));
-	N = /* @__PURE__ */ c$1(((e, t) => {
+	})), N = /* @__PURE__ */ c$1(((e, t) => {
 		var n = S(), r = M(), { style: i, clear: a } = j(), { cursor: o, erase: s } = T();
 		t.exports = class extends r {
 			constructor(e = {}) {
@@ -43888,8 +43725,7 @@ var init_build = __esmMin((() => {
 				].join(" "), this.out.write(s.line + o.to(0) + this.outputText));
 			}
 		};
-	}));
-	P = /* @__PURE__ */ c$1(((e, t) => {
+	})), P = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = class e {
 			constructor({ token: e, date: t, parts: n, locales: r }) {
 				this.token = e, this.date = t || /* @__PURE__ */ new Date(), this.parts = n || [this], this.locales = r || {};
@@ -43909,8 +43745,7 @@ var init_build = __esmMin((() => {
 				return String(this.date);
 			}
 		};
-	}));
-	F = /* @__PURE__ */ c$1(((e, t) => {
+	})), F = /* @__PURE__ */ c$1(((e, t) => {
 		var n = P();
 		t.exports = class extends n {
 			constructor(e = {}) {
@@ -43927,8 +43762,7 @@ var init_build = __esmMin((() => {
 				return /\A/.test(this.token) ? e.toUpperCase() : e;
 			}
 		};
-	}));
-	I = /* @__PURE__ */ c$1(((e, t) => {
+	})), I = /* @__PURE__ */ c$1(((e, t) => {
 		var n = P(), r = (e) => (e %= 10, e === 1 ? "st" : e === 2 ? "nd" : e === 3 ? "rd" : "th");
 		t.exports = class extends n {
 			constructor(e = {}) {
@@ -43948,8 +43782,7 @@ var init_build = __esmMin((() => {
 				return this.token === "DD" ? String(e).padStart(2, "0") : this.token === "Do" ? e + r(e) : this.token === "d" ? t + 1 : this.token === "ddd" ? this.locales.weekdaysShort[t] : this.token === "dddd" ? this.locales.weekdays[t] : e;
 			}
 		};
-	}));
-	re = /* @__PURE__ */ c$1(((e, t) => {
+	})), re = /* @__PURE__ */ c$1(((e, t) => {
 		var n = P();
 		t.exports = class extends n {
 			constructor(e = {}) {
@@ -43969,8 +43802,7 @@ var init_build = __esmMin((() => {
 				return /h/.test(this.token) && (e = e % 12 || 12), this.token.length > 1 ? String(e).padStart(2, "0") : e;
 			}
 		};
-	}));
-	L = /* @__PURE__ */ c$1(((e, t) => {
+	})), L = /* @__PURE__ */ c$1(((e, t) => {
 		var n = P();
 		t.exports = class extends n {
 			constructor(e = {}) {
@@ -43989,8 +43821,7 @@ var init_build = __esmMin((() => {
 				return String(this.date.getMilliseconds()).padStart(4, "0").substr(0, this.token.length);
 			}
 		};
-	}));
-	R = /* @__PURE__ */ c$1(((e, t) => {
+	})), R = /* @__PURE__ */ c$1(((e, t) => {
 		var n = P();
 		t.exports = class extends n {
 			constructor(e = {}) {
@@ -44010,8 +43841,7 @@ var init_build = __esmMin((() => {
 				return this.token.length > 1 ? String(e).padStart(2, "0") : e;
 			}
 		};
-	}));
-	z = /* @__PURE__ */ c$1(((e, t) => {
+	})), z = /* @__PURE__ */ c$1(((e, t) => {
 		var n = P();
 		t.exports = class extends n {
 			constructor(e = {}) {
@@ -44031,8 +43861,7 @@ var init_build = __esmMin((() => {
 				return t === 2 ? String(e + 1).padStart(2, "0") : t === 3 ? this.locales.monthsShort[e] : t === 4 ? this.locales.months[e] : String(e + 1);
 			}
 		};
-	}));
-	B = /* @__PURE__ */ c$1(((e, t) => {
+	})), B = /* @__PURE__ */ c$1(((e, t) => {
 		var n = P();
 		t.exports = class extends n {
 			constructor(e = {}) {
@@ -44052,8 +43881,7 @@ var init_build = __esmMin((() => {
 				return this.token.length > 1 ? String(e).padStart(2, "0") : e;
 			}
 		};
-	}));
-	V = /* @__PURE__ */ c$1(((e, t) => {
+	})), V = /* @__PURE__ */ c$1(((e, t) => {
 		var n = P();
 		t.exports = class extends n {
 			constructor(e = {}) {
@@ -44073,8 +43901,7 @@ var init_build = __esmMin((() => {
 				return this.token.length === 2 ? e.substr(-2) : e;
 			}
 		};
-	}));
-	H = /* @__PURE__ */ c$1(((e, t) => {
+	})), H = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = {
 			DatePart: P(),
 			Meridiem: F(),
@@ -44086,8 +43913,7 @@ var init_build = __esmMin((() => {
 			Seconds: B(),
 			Year: V()
 		};
-	}));
-	U = /* @__PURE__ */ c$1(((e, t) => {
+	})), U = /* @__PURE__ */ c$1(((e, t) => {
 		var n = S(), r = M(), { style: i, clear: a, figures: o } = j(), { erase: s, cursor: c } = T(), { DatePart: l, Meridiem: u, Day: d, Hours: f, Milliseconds: p, Minutes: m, Month: h, Seconds: g, Year: _ } = H(), v = /\\(.)|"((?:\\["\\]|[^"])+)"|(D[Do]?|d{3,4}|d)|(M{1,4})|(YY(?:YY)?)|([aA])|([Hh]{1,2})|(m{1,2})|(s{1,2})|(S{1,4})|./g, y = {
 			1: ({ token: e }) => e.replace(/\\(.)/g, "$1"),
 			2: (e) => new d(e),
@@ -44186,8 +44012,7 @@ var init_build = __esmMin((() => {
 				].join(" "), this.error && (this.outputText += this.errorMsg.split("\n").reduce((e, t, r) => e + `\n${r ? " " : o.pointerSmall} ${n.red().italic(t)}`, "")), this.out.write(s.line + c.to(0) + this.outputText));
 			}
 		};
-	}));
-	ie = /* @__PURE__ */ c$1(((e, t) => {
+	})), ie = /* @__PURE__ */ c$1(((e, t) => {
 		var n = S(), r = M(), { cursor: i, erase: a } = T(), { style: o, figures: s, clear: c, lines: l } = j(), u = /[0-9]/, d = (e) => e !== void 0, f = (e, t) => {
 			let n = 10 ** t;
 			return Math.round(e * n) / n;
@@ -44261,8 +44086,7 @@ var init_build = __esmMin((() => {
 				].join(" "), this.error && (this.outputError += this.errorMsg.split("\n").reduce((e, t, r) => e + `\n${r ? " " : s.pointerSmall} ${n.red().italic(t)}`, "")), this.out.write(a.line + i.to(0) + this.outputText + i.save + this.outputError + i.restore));
 			}
 		};
-	}));
-	ae = /* @__PURE__ */ c$1(((e, t) => {
+	})), ae = /* @__PURE__ */ c$1(((e, t) => {
 		var n = S(), { cursor: r } = T(), i = M(), { clear: a, figures: o, style: s, wrap: c, entriesToDisplay: l } = j();
 		t.exports = class extends i {
 			constructor(e = {}) {
@@ -44373,8 +44197,7 @@ Instructions:
 				this.showMinError &&= (e += n.red(`You must select a minimum of ${this.minSelected} choices.`), !1), e += this.renderOptions(this.value), this.out.write(this.clear + e), this.clear = a(e, this.out.columns);
 			}
 		};
-	}));
-	oe = /* @__PURE__ */ c$1(((e, t) => {
+	})), oe = /* @__PURE__ */ c$1(((e, t) => {
 		var n = S(), r = M(), { erase: i, cursor: a } = T(), { style: o, clear: s, figures: c, wrap: l, entriesToDisplay: u } = j(), d = (e, t) => e[t] && (e[t].value || e[t].title || e[t]), f = (e, t) => e[t] && (e[t].title || e[t].value || e[t]), p = (e, t) => {
 			let n = e.findIndex((e) => e.value === t || e.title === t);
 			return n > -1 ? n : void 0;
@@ -44484,8 +44307,7 @@ Instructions:
 				this.out.write(i.line + a.to(0) + this.outputText);
 			}
 		};
-	}));
-	se = /* @__PURE__ */ c$1(((e, t) => {
+	})), se = /* @__PURE__ */ c$1(((e, t) => {
 		var n = S(), { cursor: r } = T(), i = ae(), { clear: a, style: o, figures: s } = j();
 		t.exports = class extends i {
 			constructor(e = {}) {
@@ -44569,8 +44391,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				this.showMinError &&= (e += n.red(`You must select a minimum of ${this.minSelected} choices.`), !1), e += this.renderOptions(this.filteredOptions), this.out.write(this.clear + e), this.clear = a(e, this.out.columns);
 			}
 		};
-	}));
-	W = /* @__PURE__ */ c$1(((e, t) => {
+	})), W = /* @__PURE__ */ c$1(((e, t) => {
 		var n = S(), r = M(), { style: i, clear: a } = j(), { erase: o, cursor: s } = T();
 		t.exports = class extends r {
 			constructor(e = {}) {
@@ -44603,8 +44424,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				].join(" "), this.out.write(o.line + s.to(0) + this.outputText);
 			}
 		};
-	}));
-	G = /* @__PURE__ */ c$1(((e, t) => {
+	})), G = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = {
 			TextPrompt: te(),
 			SelectPrompt: ne(),
@@ -44616,8 +44436,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			AutocompleteMultiselectPrompt: se(),
 			ConfirmPrompt: W()
 		};
-	}));
-	ce = /* @__PURE__ */ c$1(((e) => {
+	})), ce = /* @__PURE__ */ c$1(((e) => {
 		var t = e, n = G(), r = (e) => e;
 		function i(e, t, i = {}) {
 			return new Promise((a, o) => {
@@ -44645,8 +44464,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 		};
 		var a = (e, t) => Promise.resolve(t.filter((t) => t.title.slice(0, e.length).toLowerCase() === e.toLowerCase()));
 		t.autocomplete = (e) => (e.suggest = e.suggest || a, e.choices = [].concat(e.choices || []), i("AutocompletePrompt", e));
-	}));
-	le = /* @__PURE__ */ c$1(((e, t) => {
+	})), le = /* @__PURE__ */ c$1(((e, t) => {
 		var n = ce(), r = [
 			"suggest",
 			"format",
@@ -44699,11 +44517,9 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			inject: s,
 			override: c
 		});
-	}));
-	ue = /* @__PURE__ */ c$1(((e, t) => {
+	})), ue = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = le();
-	}));
-	de = /* @__PURE__ */ c$1(((t, n) => {
+	})), de = /* @__PURE__ */ c$1(((t, n) => {
 		n.exports = o, o.sync = s;
 		var r = p$1("fs");
 		function i(e, t) {
@@ -44726,8 +44542,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 		function s(e, t) {
 			return a(r.statSync(e), e, t);
 		}
-	}));
-	fe = /* @__PURE__ */ c$1(((t, n) => {
+	})), fe = /* @__PURE__ */ c$1(((t, n) => {
 		n.exports = i, i.sync = a;
 		var r = p$1("fs");
 		function i(e, t, n) {
@@ -44742,11 +44557,10 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			return e.isFile() && s(e, t);
 		}
 		function s(e, t) {
-			var n = e.mode, r = e.uid, i = e.gid, a = t.uid === void 0 ? process.getuid && process.getuid() : t.uid, o = t.gid === void 0 ? process.getgid && process.getgid() : t.gid, s = 64, c = 8, l = 1, u = s | c;
-			return n & l || n & c && i === o || n & s && r === a || n & u && a === 0;
+			var n = e.mode, r = e.uid, i = e.gid, a = t.uid === void 0 ? process.getuid && process.getuid() : t.uid, o = t.gid === void 0 ? process.getgid && process.getgid() : t.gid;
+			return n & 1 || n & 8 && i === o || n & 64 && r === a || n & 72 && a === 0;
 		}
-	}));
-	pe = /* @__PURE__ */ c$1(((t, n) => {
+	})), pe = /* @__PURE__ */ c$1(((t, n) => {
 		p$1("fs");
 		var r = process.platform === "win32" || global.TESTING_WINDOWS ? de() : fe();
 		n.exports = i, i.sync = a;
@@ -44771,8 +44585,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				throw e;
 			}
 		}
-	}));
-	me = /* @__PURE__ */ c$1(((t, n) => {
+	})), me = /* @__PURE__ */ c$1(((t, n) => {
 		var r = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys", i = p$1("path"), a = r ? ";" : ":", o = pe(), s = (e) => Object.assign(/* @__PURE__ */ Error(`not found: ${e}`), { code: "ENOENT" }), c = (e, t) => {
 			let n = t.colon || a, i = e.match(/\//) || r && e.match(/\\/) ? [""] : [...r ? [process.cwd()] : [], ...(t.path || process.env.PATH || 
 			/* istanbul ignore next: very unusual */ "").split(n)], o = r ? t.pathExt || process.env.PATHEXT || ".EXE;.CMD;.BAT;.COM" : "", s = r ? o.split(n) : [""];
@@ -44819,15 +44632,13 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			if (t.nothrow) return null;
 			throw s(e);
 		};
-	}));
-	he = /* @__PURE__ */ c$1(((e, t) => {
+	})), he = /* @__PURE__ */ c$1(((e, t) => {
 		var n = (e = {}) => {
 			let t = e.env || process.env;
 			return (e.platform || process.platform) === "win32" ? Object.keys(t).reverse().find((e) => e.toUpperCase() === "PATH") || "Path" : "PATH";
 		};
 		t.exports = n, t.exports.default = n;
-	}));
-	ge = /* @__PURE__ */ c$1(((t, n) => {
+	})), ge = /* @__PURE__ */ c$1(((t, n) => {
 		var r = p$1("path"), i = me(), a = he();
 		function o(e, t) {
 			let n = e.options.env || process.env, o = process.cwd(), s = e.options.cwd != null, c = s && process.chdir !== void 0 && !process.chdir.disabled;
@@ -44849,8 +44660,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			return o(e) || o(e, !0);
 		}
 		n.exports = s;
-	}));
-	_e = /* @__PURE__ */ c$1(((e, t) => {
+	})), _e = /* @__PURE__ */ c$1(((e, t) => {
 		var n = /([()\][%!^"`<>&|;, *?])/g;
 		function r(e) {
 			return e = e.replace(n, "^$1"), e;
@@ -44859,11 +44669,9 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			return e = `${e}`, e = e.replace(/(?=(\\+?)?)\1"/g, "$1$1\\\""), e = e.replace(/(?=(\\+?)?)\1$/, "$1$1"), e = `"${e}"`, e = e.replace(n, "^$1"), t && (e = e.replace(n, "^$1")), e;
 		}
 		t.exports.command = r, t.exports.argument = i;
-	}));
-	ve = /* @__PURE__ */ c$1(((e, t) => {
+	})), ve = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = /^#!(.*)/;
-	}));
-	ye = /* @__PURE__ */ c$1(((e, t) => {
+	})), ye = /* @__PURE__ */ c$1(((e, t) => {
 		var n = ve();
 		t.exports = (e = "") => {
 			let t = e.match(n);
@@ -44871,8 +44679,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			let [r, i] = t[0].replace(/#! ?/, "").split(" "), a = r.split("/").pop();
 			return a === "env" ? i : i ? `${a} ${i}` : a;
 		};
-	}));
-	be = /* @__PURE__ */ c$1(((t, n) => {
+	})), be = /* @__PURE__ */ c$1(((t, n) => {
 		var r = p$1("fs"), i = ye();
 		function a(e) {
 			let t = Buffer.alloc(150), n;
@@ -44882,8 +44689,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			return i(t.toString());
 		}
 		n.exports = a;
-	}));
-	xe = /* @__PURE__ */ c$1(((t, n) => {
+	})), xe = /* @__PURE__ */ c$1(((t, n) => {
 		var r = p$1("path"), i = ge(), a = _e(), o = be(), s = process.platform === "win32", c = /\.(?:com|exe)$/i, l = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
 		function u(e) {
 			e.file = i(e);
@@ -44919,8 +44725,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			return n.shell ? r : d(r);
 		}
 		n.exports = f;
-	}));
-	Se = /* @__PURE__ */ c$1(((e, t) => {
+	})), Se = /* @__PURE__ */ c$1(((e, t) => {
 		var n = process.platform === "win32";
 		function r(e, t) {
 			return Object.assign(/* @__PURE__ */ Error(`${t} ${e.command} ENOENT`), {
@@ -44954,8 +44759,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			verifyENOENTSync: o,
 			notFoundError: r
 		};
-	}));
-	Ce = /* @__PURE__ */ c$1(((t, n) => {
+	})), Ce = /* @__PURE__ */ c$1(((t, n) => {
 		var r = p$1("child_process"), i = xe(), a = Se();
 		function o(e, t, n) {
 			let o = i(e, t, n), s = r.spawn(o.command, o.args, o.options);
@@ -44966,8 +44770,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			return s.error = s.error || a.verifyENOENTSync(s.status, o), s;
 		}
 		n.exports = o, n.exports.spawn = o, n.exports.sync = s, n.exports._parse = i, n.exports._enoent = a;
-	}));
-	we = /* @__PURE__ */ c$1(((e, t) => {
+	})), we = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Ce();
 		t.exports = (e, t, r = {}, i = {}) => {
 			r.rejectOnError === void 0 && (r.rejectOnError = !0);
@@ -44985,10 +44788,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				});
 			});
 		};
-	}));
-	Te = /* @__PURE__ */ d$2(ue(), 1);
-	Ee = /* @__PURE__ */ d$2(we(), 1);
-	De = {
+	})), Te = /* @__PURE__ */ d$2(ue(), 1), Ee = /* @__PURE__ */ d$2(we(), 1), De = {
 		name: "npm-check-updates",
 		version: "23.1.1",
 		author: "Tomas Junnonen <tomas1@gmail.com>",
@@ -45127,8 +44927,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			"unrs-resolver@1.12.2": !0,
 			"fsevents@2.3.3": !0
 		}
-	};
-	Oe = /* @__PURE__ */ d$2((/* @__PURE__ */ c$1(((e, t) => {
+	}, Oe = /* @__PURE__ */ d$2((/* @__PURE__ */ c$1(((e, t) => {
 		(function() {
 			var e = /^v?((\d+)\.(\d+)\.(\d+))(?:-([\dA-Za-z\-]+(?:\.[\dA-Za-z\-]+)*))?(?:\+([\dA-Za-z\-]+(?:\.[\dA-Za-z\-]+)*))?$/, n = /\s*((\|\||\-)|(((?:(?:~?[<>]?)|\^?)=?)\s*(v)?([0-9]+)(\.(x|\*|[0-9]+))?(\.(x|\*|[0-9]+))?(([\-+])([a-zA-Z0-9\.-]+))?))\s*/g;
 			function r(e) {
@@ -45182,8 +44981,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			}
 			t.exports.parse = s, t.exports.stringify = i, t.exports.parseRange = c, t.exports.stringifyRange = a;
 		})();
-	})))(), 1);
-	ke = /* @__PURE__ */ c$1(((e, t) => {
+	})))(), 1), ke = /* @__PURE__ */ c$1(((e, t) => {
 		var n = [], r = 0, i = (e, t) => {
 			r >= t && n.push(e);
 		};
@@ -45192,27 +44990,22 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 		}, i.setDebugLevel = (e) => {
 			r = e;
 		}, i.warn = (e) => i(e, i.WARN), i.info = (e) => i(e, i.INFO), i.debug = (e) => i(e, i.DEBUG), i.debugMessages = () => n, t.exports = i;
-	}));
-	Ae = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ae = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = ({ onlyFirst: e = !1 } = {}) => {
 			let t = ["[\\u001B\\u009B][[\\]()#;?]*(?:(?:(?:(?:;[-a-zA-Z\\d\\/#&.:=?%@~_]+)*|[a-zA-Z\\d]+(?:;[-a-zA-Z\\d\\/#&.:=?%@~_]*)*)?\\u0007)", "(?:(?:\\d{1,4}(?:;\\d{0,4})*)?[\\dA-PR-TZcf-ntqry=><~]))"].join("|");
 			return new RegExp(t, e ? void 0 : "g");
 		};
-	}));
-	je = /* @__PURE__ */ c$1(((e, t) => {
+	})), je = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Ae();
 		t.exports = (e) => typeof e == "string" ? e.replace(n(), "") : e;
-	}));
-	Me = /* @__PURE__ */ c$1(((e, t) => {
+	})), Me = /* @__PURE__ */ c$1(((e, t) => {
 		var n = (e) => !Number.isNaN(e) && e >= 4352 && (e <= 4447 || e === 9001 || e === 9002 || 11904 <= e && e <= 12871 && e !== 12351 || 12880 <= e && e <= 19903 || 19968 <= e && e <= 42182 || 43360 <= e && e <= 43388 || 44032 <= e && e <= 55203 || 63744 <= e && e <= 64255 || 65040 <= e && e <= 65049 || 65072 <= e && e <= 65131 || 65281 <= e && e <= 65376 || 65504 <= e && e <= 65510 || 110592 <= e && e <= 110593 || 127488 <= e && e <= 127569 || 131072 <= e && e <= 262141);
 		t.exports = n, t.exports.default = n;
-	}));
-	Ne = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ne = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = function() {
 			return /\uD83C\uDFF4\uDB40\uDC67\uDB40\uDC62(?:\uDB40\uDC65\uDB40\uDC6E\uDB40\uDC67|\uDB40\uDC73\uDB40\uDC63\uDB40\uDC74|\uDB40\uDC77\uDB40\uDC6C\uDB40\uDC73)\uDB40\uDC7F|\uD83D\uDC68(?:\uD83C\uDFFC\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68\uD83C\uDFFB|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFF\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB-\uDFFE])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFE\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB-\uDFFD])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFD\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB\uDFFC])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\u200D(?:\u2764\uFE0F\u200D(?:\uD83D\uDC8B\u200D)?\uD83D\uDC68|(?:\uD83D[\uDC68\uDC69])\u200D(?:\uD83D\uDC66\u200D\uD83D\uDC66|\uD83D\uDC67\u200D(?:\uD83D[\uDC66\uDC67]))|\uD83D\uDC66\u200D\uD83D\uDC66|\uD83D\uDC67\u200D(?:\uD83D[\uDC66\uDC67])|(?:\uD83D[\uDC68\uDC69])\u200D(?:\uD83D[\uDC66\uDC67])|[\u2695\u2696\u2708]\uFE0F|\uD83D[\uDC66\uDC67]|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|(?:\uD83C\uDFFB\u200D[\u2695\u2696\u2708]|\uD83C\uDFFF\u200D[\u2695\u2696\u2708]|\uD83C\uDFFE\u200D[\u2695\u2696\u2708]|\uD83C\uDFFD\u200D[\u2695\u2696\u2708]|\uD83C\uDFFC\u200D[\u2695\u2696\u2708])\uFE0F|\uD83C\uDFFB\u200D(?:\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C[\uDFFB-\uDFFF])|(?:\uD83E\uDDD1\uD83C\uDFFB\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1|\uD83D\uDC69\uD83C\uDFFC\u200D\uD83E\uDD1D\u200D\uD83D\uDC69)\uD83C\uDFFB|\uD83E\uDDD1(?:\uD83C\uDFFF\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1(?:\uD83C[\uDFFB-\uDFFF])|\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1)|(?:\uD83E\uDDD1\uD83C\uDFFE\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1|\uD83D\uDC69\uD83C\uDFFF\u200D\uD83E\uDD1D\u200D(?:\uD83D[\uDC68\uDC69]))(?:\uD83C[\uDFFB-\uDFFE])|(?:\uD83E\uDDD1\uD83C\uDFFC\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1|\uD83D\uDC69\uD83C\uDFFD\u200D\uD83E\uDD1D\u200D\uD83D\uDC69)(?:\uD83C[\uDFFB\uDFFC])|\uD83D\uDC69(?:\uD83C\uDFFE\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB-\uDFFD\uDFFF])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFC\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB\uDFFD-\uDFFF])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFB\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFC-\uDFFF])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFD\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\u200D(?:\u2764\uFE0F\u200D(?:\uD83D\uDC8B\u200D(?:\uD83D[\uDC68\uDC69])|\uD83D[\uDC68\uDC69])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFF\u200D(?:\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD]))|\uD83D\uDC69\u200D\uD83D\uDC69\u200D(?:\uD83D\uDC66\u200D\uD83D\uDC66|\uD83D\uDC67\u200D(?:\uD83D[\uDC66\uDC67]))|(?:\uD83E\uDDD1\uD83C\uDFFD\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1|\uD83D\uDC69\uD83C\uDFFE\u200D\uD83E\uDD1D\u200D\uD83D\uDC69)(?:\uD83C[\uDFFB-\uDFFD])|\uD83D\uDC69\u200D\uD83D\uDC66\u200D\uD83D\uDC66|\uD83D\uDC69\u200D\uD83D\uDC69\u200D(?:\uD83D[\uDC66\uDC67])|(?:\uD83D\uDC41\uFE0F\u200D\uD83D\uDDE8|\uD83D\uDC69(?:\uD83C\uDFFF\u200D[\u2695\u2696\u2708]|\uD83C\uDFFE\u200D[\u2695\u2696\u2708]|\uD83C\uDFFC\u200D[\u2695\u2696\u2708]|\uD83C\uDFFB\u200D[\u2695\u2696\u2708]|\uD83C\uDFFD\u200D[\u2695\u2696\u2708]|\u200D[\u2695\u2696\u2708])|(?:(?:\u26F9|\uD83C[\uDFCB\uDFCC]|\uD83D\uDD75)\uFE0F|\uD83D\uDC6F|\uD83E[\uDD3C\uDDDE\uDDDF])\u200D[\u2640\u2642]|(?:\u26F9|\uD83C[\uDFCB\uDFCC]|\uD83D\uDD75)(?:\uD83C[\uDFFB-\uDFFF])\u200D[\u2640\u2642]|(?:\uD83C[\uDFC3\uDFC4\uDFCA]|\uD83D[\uDC6E\uDC71\uDC73\uDC77\uDC81\uDC82\uDC86\uDC87\uDE45-\uDE47\uDE4B\uDE4D\uDE4E\uDEA3\uDEB4-\uDEB6]|\uD83E[\uDD26\uDD37-\uDD39\uDD3D\uDD3E\uDDB8\uDDB9\uDDCD-\uDDCF\uDDD6-\uDDDD])(?:(?:\uD83C[\uDFFB-\uDFFF])\u200D[\u2640\u2642]|\u200D[\u2640\u2642])|\uD83C\uDFF4\u200D\u2620)\uFE0F|\uD83D\uDC69\u200D\uD83D\uDC67\u200D(?:\uD83D[\uDC66\uDC67])|\uD83C\uDFF3\uFE0F\u200D\uD83C\uDF08|\uD83D\uDC15\u200D\uD83E\uDDBA|\uD83D\uDC69\u200D\uD83D\uDC66|\uD83D\uDC69\u200D\uD83D\uDC67|\uD83C\uDDFD\uD83C\uDDF0|\uD83C\uDDF4\uD83C\uDDF2|\uD83C\uDDF6\uD83C\uDDE6|[#\*0-9]\uFE0F\u20E3|\uD83C\uDDE7(?:\uD83C[\uDDE6\uDDE7\uDDE9-\uDDEF\uDDF1-\uDDF4\uDDF6-\uDDF9\uDDFB\uDDFC\uDDFE\uDDFF])|\uD83C\uDDF9(?:\uD83C[\uDDE6\uDDE8\uDDE9\uDDEB-\uDDED\uDDEF-\uDDF4\uDDF7\uDDF9\uDDFB\uDDFC\uDDFF])|\uD83C\uDDEA(?:\uD83C[\uDDE6\uDDE8\uDDEA\uDDEC\uDDED\uDDF7-\uDDFA])|\uD83E\uDDD1(?:\uD83C[\uDFFB-\uDFFF])|\uD83C\uDDF7(?:\uD83C[\uDDEA\uDDF4\uDDF8\uDDFA\uDDFC])|\uD83D\uDC69(?:\uD83C[\uDFFB-\uDFFF])|\uD83C\uDDF2(?:\uD83C[\uDDE6\uDDE8-\uDDED\uDDF0-\uDDFF])|\uD83C\uDDE6(?:\uD83C[\uDDE8-\uDDEC\uDDEE\uDDF1\uDDF2\uDDF4\uDDF6-\uDDFA\uDDFC\uDDFD\uDDFF])|\uD83C\uDDF0(?:\uD83C[\uDDEA\uDDEC-\uDDEE\uDDF2\uDDF3\uDDF5\uDDF7\uDDFC\uDDFE\uDDFF])|\uD83C\uDDED(?:\uD83C[\uDDF0\uDDF2\uDDF3\uDDF7\uDDF9\uDDFA])|\uD83C\uDDE9(?:\uD83C[\uDDEA\uDDEC\uDDEF\uDDF0\uDDF2\uDDF4\uDDFF])|\uD83C\uDDFE(?:\uD83C[\uDDEA\uDDF9])|\uD83C\uDDEC(?:\uD83C[\uDDE6\uDDE7\uDDE9-\uDDEE\uDDF1-\uDDF3\uDDF5-\uDDFA\uDDFC\uDDFE])|\uD83C\uDDF8(?:\uD83C[\uDDE6-\uDDEA\uDDEC-\uDDF4\uDDF7-\uDDF9\uDDFB\uDDFD-\uDDFF])|\uD83C\uDDEB(?:\uD83C[\uDDEE-\uDDF0\uDDF2\uDDF4\uDDF7])|\uD83C\uDDF5(?:\uD83C[\uDDE6\uDDEA-\uDDED\uDDF0-\uDDF3\uDDF7-\uDDF9\uDDFC\uDDFE])|\uD83C\uDDFB(?:\uD83C[\uDDE6\uDDE8\uDDEA\uDDEC\uDDEE\uDDF3\uDDFA])|\uD83C\uDDF3(?:\uD83C[\uDDE6\uDDE8\uDDEA-\uDDEC\uDDEE\uDDF1\uDDF4\uDDF5\uDDF7\uDDFA\uDDFF])|\uD83C\uDDE8(?:\uD83C[\uDDE6\uDDE8\uDDE9\uDDEB-\uDDEE\uDDF0-\uDDF5\uDDF7\uDDFA-\uDDFF])|\uD83C\uDDF1(?:\uD83C[\uDDE6-\uDDE8\uDDEE\uDDF0\uDDF7-\uDDFB\uDDFE])|\uD83C\uDDFF(?:\uD83C[\uDDE6\uDDF2\uDDFC])|\uD83C\uDDFC(?:\uD83C[\uDDEB\uDDF8])|\uD83C\uDDFA(?:\uD83C[\uDDE6\uDDEC\uDDF2\uDDF3\uDDF8\uDDFE\uDDFF])|\uD83C\uDDEE(?:\uD83C[\uDDE8-\uDDEA\uDDF1-\uDDF4\uDDF6-\uDDF9])|\uD83C\uDDEF(?:\uD83C[\uDDEA\uDDF2\uDDF4\uDDF5])|(?:\uD83C[\uDFC3\uDFC4\uDFCA]|\uD83D[\uDC6E\uDC71\uDC73\uDC77\uDC81\uDC82\uDC86\uDC87\uDE45-\uDE47\uDE4B\uDE4D\uDE4E\uDEA3\uDEB4-\uDEB6]|\uD83E[\uDD26\uDD37-\uDD39\uDD3D\uDD3E\uDDB8\uDDB9\uDDCD-\uDDCF\uDDD6-\uDDDD])(?:\uD83C[\uDFFB-\uDFFF])|(?:\u26F9|\uD83C[\uDFCB\uDFCC]|\uD83D\uDD75)(?:\uD83C[\uDFFB-\uDFFF])|(?:[\u261D\u270A-\u270D]|\uD83C[\uDF85\uDFC2\uDFC7]|\uD83D[\uDC42\uDC43\uDC46-\uDC50\uDC66\uDC67\uDC6B-\uDC6D\uDC70\uDC72\uDC74-\uDC76\uDC78\uDC7C\uDC83\uDC85\uDCAA\uDD74\uDD7A\uDD90\uDD95\uDD96\uDE4C\uDE4F\uDEC0\uDECC]|\uD83E[\uDD0F\uDD18-\uDD1C\uDD1E\uDD1F\uDD30-\uDD36\uDDB5\uDDB6\uDDBB\uDDD2-\uDDD5])(?:\uD83C[\uDFFB-\uDFFF])|(?:[\u231A\u231B\u23E9-\u23EC\u23F0\u23F3\u25FD\u25FE\u2614\u2615\u2648-\u2653\u267F\u2693\u26A1\u26AA\u26AB\u26BD\u26BE\u26C4\u26C5\u26CE\u26D4\u26EA\u26F2\u26F3\u26F5\u26FA\u26FD\u2705\u270A\u270B\u2728\u274C\u274E\u2753-\u2755\u2757\u2795-\u2797\u27B0\u27BF\u2B1B\u2B1C\u2B50\u2B55]|\uD83C[\uDC04\uDCCF\uDD8E\uDD91-\uDD9A\uDDE6-\uDDFF\uDE01\uDE1A\uDE2F\uDE32-\uDE36\uDE38-\uDE3A\uDE50\uDE51\uDF00-\uDF20\uDF2D-\uDF35\uDF37-\uDF7C\uDF7E-\uDF93\uDFA0-\uDFCA\uDFCF-\uDFD3\uDFE0-\uDFF0\uDFF4\uDFF8-\uDFFF]|\uD83D[\uDC00-\uDC3E\uDC40\uDC42-\uDCFC\uDCFF-\uDD3D\uDD4B-\uDD4E\uDD50-\uDD67\uDD7A\uDD95\uDD96\uDDA4\uDDFB-\uDE4F\uDE80-\uDEC5\uDECC\uDED0-\uDED2\uDED5\uDEEB\uDEEC\uDEF4-\uDEFA\uDFE0-\uDFEB]|\uD83E[\uDD0D-\uDD3A\uDD3C-\uDD45\uDD47-\uDD71\uDD73-\uDD76\uDD7A-\uDDA2\uDDA5-\uDDAA\uDDAE-\uDDCA\uDDCD-\uDDFF\uDE70-\uDE73\uDE78-\uDE7A\uDE80-\uDE82\uDE90-\uDE95])|(?:[#\*0-9\xA9\xAE\u203C\u2049\u2122\u2139\u2194-\u2199\u21A9\u21AA\u231A\u231B\u2328\u23CF\u23E9-\u23F3\u23F8-\u23FA\u24C2\u25AA\u25AB\u25B6\u25C0\u25FB-\u25FE\u2600-\u2604\u260E\u2611\u2614\u2615\u2618\u261D\u2620\u2622\u2623\u2626\u262A\u262E\u262F\u2638-\u263A\u2640\u2642\u2648-\u2653\u265F\u2660\u2663\u2665\u2666\u2668\u267B\u267E\u267F\u2692-\u2697\u2699\u269B\u269C\u26A0\u26A1\u26AA\u26AB\u26B0\u26B1\u26BD\u26BE\u26C4\u26C5\u26C8\u26CE\u26CF\u26D1\u26D3\u26D4\u26E9\u26EA\u26F0-\u26F5\u26F7-\u26FA\u26FD\u2702\u2705\u2708-\u270D\u270F\u2712\u2714\u2716\u271D\u2721\u2728\u2733\u2734\u2744\u2747\u274C\u274E\u2753-\u2755\u2757\u2763\u2764\u2795-\u2797\u27A1\u27B0\u27BF\u2934\u2935\u2B05-\u2B07\u2B1B\u2B1C\u2B50\u2B55\u3030\u303D\u3297\u3299]|\uD83C[\uDC04\uDCCF\uDD70\uDD71\uDD7E\uDD7F\uDD8E\uDD91-\uDD9A\uDDE6-\uDDFF\uDE01\uDE02\uDE1A\uDE2F\uDE32-\uDE3A\uDE50\uDE51\uDF00-\uDF21\uDF24-\uDF93\uDF96\uDF97\uDF99-\uDF9B\uDF9E-\uDFF0\uDFF3-\uDFF5\uDFF7-\uDFFF]|\uD83D[\uDC00-\uDCFD\uDCFF-\uDD3D\uDD49-\uDD4E\uDD50-\uDD67\uDD6F\uDD70\uDD73-\uDD7A\uDD87\uDD8A-\uDD8D\uDD90\uDD95\uDD96\uDDA4\uDDA5\uDDA8\uDDB1\uDDB2\uDDBC\uDDC2-\uDDC4\uDDD1-\uDDD3\uDDDC-\uDDDE\uDDE1\uDDE3\uDDE8\uDDEF\uDDF3\uDDFA-\uDE4F\uDE80-\uDEC5\uDECB-\uDED2\uDED5\uDEE0-\uDEE5\uDEE9\uDEEB\uDEEC\uDEF0\uDEF3-\uDEFA\uDFE0-\uDFEB]|\uD83E[\uDD0D-\uDD3A\uDD3C-\uDD45\uDD47-\uDD71\uDD73-\uDD76\uDD7A-\uDDA2\uDDA5-\uDDAA\uDDAE-\uDDCA\uDDCD-\uDDFF\uDE70-\uDE73\uDE78-\uDE7A\uDE80-\uDE82\uDE90-\uDE95])\uFE0F|(?:[\u261D\u26F9\u270A-\u270D]|\uD83C[\uDF85\uDFC2-\uDFC4\uDFC7\uDFCA-\uDFCC]|\uD83D[\uDC42\uDC43\uDC46-\uDC50\uDC66-\uDC78\uDC7C\uDC81-\uDC83\uDC85-\uDC87\uDC8F\uDC91\uDCAA\uDD74\uDD75\uDD7A\uDD90\uDD95\uDD96\uDE45-\uDE47\uDE4B-\uDE4F\uDEA3\uDEB4-\uDEB6\uDEC0\uDECC]|\uD83E[\uDD0F\uDD18-\uDD1F\uDD26\uDD30-\uDD39\uDD3C-\uDD3E\uDDB5\uDDB6\uDDB8\uDDB9\uDDBB\uDDCD-\uDDCF\uDDD1-\uDDDD])/g;
 		};
-	}));
-	Pe = /* @__PURE__ */ c$1(((e, t) => {
+	})), Pe = /* @__PURE__ */ c$1(((e, t) => {
 		var n = je(), r = Me(), i = Ne(), a = (e) => {
 			if (typeof e != "string" || e.length === 0 || (e = n(e), e.length === 0)) return 0;
 			e = e.replace(i(), "  ");
@@ -45224,8 +45017,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			return t;
 		};
 		t.exports = a, t.exports.default = a;
-	}));
-	Fe = /* @__PURE__ */ c$1(((e, t) => {
+	})), Fe = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Pe();
 		function r(e) {
 			return e ? /\u001b\[((?:\d*;){0,5}\d*)m/g : /\u001b\[(?:\d*;){0,5}\d*m/g;
@@ -45431,8 +45223,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			colorizeLines: x,
 			hyperlink: S
 		};
-	}));
-	Ie = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ie = /* @__PURE__ */ c$1(((e, t) => {
 		var n = {};
 		t.exports = n;
 		var r = {
@@ -45491,15 +45282,13 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			var t = r[e], i = n[e] = [];
 			i.open = "\x1B[" + t[0] + "m", i.close = "\x1B[" + t[1] + "m";
 		});
-	}));
-	Le = /* @__PURE__ */ c$1(((e, t) => {
+	})), Le = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = function(e, t) {
 			t ||= process.argv;
 			var n = t.indexOf("--"), r = /^-{1,2}/.test(e) ? "" : "--", i = t.indexOf(r + e);
 			return i !== -1 && (n === -1 || i < n);
 		};
-	}));
-	Re = /* @__PURE__ */ c$1(((t, n) => {
+	})), Re = /* @__PURE__ */ c$1(((t, n) => {
 		var r = p$1("os"), i = Le(), a = process.env, o = void 0;
 		i("no-color") || i("no-colors") || i("color=false") ? o = !1 : (i("color") || i("colors") || i("color=true") || i("color=always")) && (o = !0), "FORCE_COLOR" in a && (o = a.FORCE_COLOR.length === 0 || parseInt(a.FORCE_COLOR, 10) !== 0);
 		function s(e) {
@@ -45547,8 +45336,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			stdout: l(process.stdout),
 			stderr: l(process.stderr)
 		};
-	}));
-	ze = /* @__PURE__ */ c$1(((e, t) => {
+	})), ze = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = function(e, t) {
 			var n = "";
 			e ||= "Run the trap, drop the bass", e = e.split("");
@@ -45687,8 +45475,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				r[e] === void 0 ? n += e : n += r[e][i];
 			}), n;
 		};
-	}));
-	Be = /* @__PURE__ */ c$1(((e, t) => {
+	})), Be = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = function(e, t) {
 			e ||= "   he is here   ";
 			var n = {
@@ -45755,8 +45542,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			}
 			return o(e, t);
 		};
-	}));
-	Ve = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ve = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = function(e) {
 			return function(t, n, r) {
 				if (t === " ") return t;
@@ -45767,15 +45553,13 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				}
 			};
 		};
-	}));
-	He = /* @__PURE__ */ c$1(((e, t) => {
+	})), He = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = function(e) {
 			return function(t, n, r) {
 				return n % 2 == 0 ? t : e.inverse(t);
 			};
 		};
-	}));
-	Ue = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ue = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = function(e) {
 			var t = [
 				"red",
@@ -45788,8 +45572,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				return n === " " ? n : e[t[r++ % t.length]](n);
 			};
 		};
-	}));
-	We = /* @__PURE__ */ c$1(((e, t) => {
+	})), We = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = function(e) {
 			var t = [
 				"underline",
@@ -45814,8 +45597,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				return n === " " ? n : e[t[Math.round(Math.random() * (t.length - 2))]](n);
 			};
 		};
-	}));
-	Ge = /* @__PURE__ */ c$1(((t, n) => {
+	})), Ge = /* @__PURE__ */ c$1(((t, n) => {
 		var r = {};
 		n.exports = r, r.themes = {};
 		var i = p$1("util"), a = r.styles = Ie(), o = Object.defineProperties, s = /* @__PURE__ */ new RegExp(/[\r\n]+/g);
@@ -45895,11 +45677,9 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			};
 		})(g);
 		o(r, m());
-	}));
-	Ke = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ke = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = Ge();
-	}));
-	qe = /* @__PURE__ */ c$1(((e, t) => {
+	})), qe = /* @__PURE__ */ c$1(((e, t) => {
 		var { info: n, debug: r } = ke(), i = Fe(), a = class e {
 			constructor(e) {
 				this.setOptions(e), this.x = null, this.y = null;
@@ -46081,8 +45861,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			"middle"
 		];
 		t.exports = a, t.exports.ColSpanCell = o, t.exports.RowSpanCell = s;
-	}));
-	Je = /* @__PURE__ */ c$1(((e, t) => {
+	})), Je = /* @__PURE__ */ c$1(((e, t) => {
 		var { warn: n, debug: r } = ke(), i = qe(), { ColSpanCell: a, RowSpanCell: o } = i;
 		(function() {
 			function e(t, n) {
@@ -46230,8 +46009,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				for (let e = 0; e < i.length; e++) i[e] = Math.max(r, i[e] || 0);
 			};
 		}
-	}));
-	Ye = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ye = /* @__PURE__ */ c$1(((e, t) => {
 		var n = ke(), r = Fe(), i = Je(), a = class extends Array {
 			constructor(e) {
 				super();
@@ -46293,11 +46071,9 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			i.length && n.push(i);
 		}
 		t.exports = a;
-	}));
-	Xe = /* @__PURE__ */ c$1(((e, t) => {
+	})), Xe = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = Ye();
-	}));
-	Ze = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ze = /* @__PURE__ */ c$1(((e, t) => {
 		e = t.exports = n;
 		function n(e, t) {
 			if (this.stream = t.stream || process.stderr, typeof t == "number") {
@@ -46340,11 +46116,9 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 		}, n.prototype.terminate = function() {
 			this.clear ? this.stream.clearLine && (this.stream.clearLine(), this.stream.cursorTo(0)) : this.stream.write("\n");
 		};
-	}));
-	Qe = /* @__PURE__ */ c$1(((e, t) => {
+	})), Qe = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = Ze();
-	}));
-	$e = /* @__PURE__ */ c$1(((e, t) => {
+	})), $e = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = {
 			MAX_LENGTH: 256,
 			MAX_SAFE_COMPONENT_LENGTH: 16,
@@ -46364,11 +46138,9 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			FLAG_INCLUDE_PRERELEASE: 1,
 			FLAG_LOOSE: 2
 		};
-	}));
-	et = /* @__PURE__ */ c$1(((e, t) => {
+	})), et = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = typeof process == "object" && process.env && process.env.NODE_DEBUG && /\bsemver\b/i.test(process.env.NODE_DEBUG) ? (...e) => console.error("SEMVER", ...e) : () => {};
-	}));
-	tt = /* @__PURE__ */ c$1(((e, t) => {
+	})), tt = /* @__PURE__ */ c$1(((e, t) => {
 		var { MAX_SAFE_COMPONENT_LENGTH: n, MAX_SAFE_BUILD_LENGTH: r, MAX_LENGTH: i } = $e(), a = et();
 		e = t.exports = {};
 		var o = e.re = [], s = e.safeRe = [], c = e.src = [], l = e.safeSrc = [], u = e.t = {}, d = 0, f = "[a-zA-Z0-9-]", p = [
@@ -46383,12 +46155,10 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			a(e, i, t), u[e] = i, c[i] = t, l[i] = r, o[i] = new RegExp(t, n ? "g" : void 0), s[i] = new RegExp(r, n ? "g" : void 0);
 		};
 		h("NUMERICIDENTIFIER", "0|[1-9]\\d*"), h("NUMERICIDENTIFIERLOOSE", "\\d+"), h("NONNUMERICIDENTIFIER", `\\d*[a-zA-Z-]${f}*`), h("MAINVERSION", `(${c[u.NUMERICIDENTIFIER]})\\.(${c[u.NUMERICIDENTIFIER]})\\.(${c[u.NUMERICIDENTIFIER]})`), h("MAINVERSIONLOOSE", `(${c[u.NUMERICIDENTIFIERLOOSE]})\\.(${c[u.NUMERICIDENTIFIERLOOSE]})\\.(${c[u.NUMERICIDENTIFIERLOOSE]})`), h("PRERELEASEIDENTIFIER", `(?:${c[u.NONNUMERICIDENTIFIER]}|${c[u.NUMERICIDENTIFIER]})`), h("PRERELEASEIDENTIFIERLOOSE", `(?:${c[u.NONNUMERICIDENTIFIER]}|${c[u.NUMERICIDENTIFIERLOOSE]})`), h("PRERELEASE", `(?:-(${c[u.PRERELEASEIDENTIFIER]}(?:\\.${c[u.PRERELEASEIDENTIFIER]})*))`), h("PRERELEASELOOSE", `(?:-?(${c[u.PRERELEASEIDENTIFIERLOOSE]}(?:\\.${c[u.PRERELEASEIDENTIFIERLOOSE]})*))`), h("BUILDIDENTIFIER", `${f}+`), h("BUILD", `(?:\\+(${c[u.BUILDIDENTIFIER]}(?:\\.${c[u.BUILDIDENTIFIER]})*))`), h("FULLPLAIN", `v?${c[u.MAINVERSION]}${c[u.PRERELEASE]}?${c[u.BUILD]}?`), h("FULL", `^${c[u.FULLPLAIN]}$`), h("LOOSEPLAIN", `[v=\\s]*${c[u.MAINVERSIONLOOSE]}${c[u.PRERELEASELOOSE]}?${c[u.BUILD]}?`), h("LOOSE", `^${c[u.LOOSEPLAIN]}$`), h("GTLT", "((?:<|>)?=?)"), h("XRANGEIDENTIFIERLOOSE", `${c[u.NUMERICIDENTIFIERLOOSE]}|x|X|\\*`), h("XRANGEIDENTIFIER", `${c[u.NUMERICIDENTIFIER]}|x|X|\\*`), h("XRANGEPLAIN", `[v=\\s]*(${c[u.XRANGEIDENTIFIER]})(?:\\.(${c[u.XRANGEIDENTIFIER]})(?:\\.(${c[u.XRANGEIDENTIFIER]})(?:${c[u.PRERELEASE]})?${c[u.BUILD]}?)?)?`), h("XRANGEPLAINLOOSE", `[v=\\s]*(${c[u.XRANGEIDENTIFIERLOOSE]})(?:\\.(${c[u.XRANGEIDENTIFIERLOOSE]})(?:\\.(${c[u.XRANGEIDENTIFIERLOOSE]})(?:${c[u.PRERELEASELOOSE]})?${c[u.BUILD]}?)?)?`), h("XRANGE", `^${c[u.GTLT]}\\s*${c[u.XRANGEPLAIN]}$`), h("XRANGELOOSE", `^${c[u.GTLT]}\\s*${c[u.XRANGEPLAINLOOSE]}$`), h("COERCEPLAIN", `(^|[^\\d])(\\d{1,${n}})(?:\\.(\\d{1,${n}}))?(?:\\.(\\d{1,${n}}))?`), h("COERCE", `${c[u.COERCEPLAIN]}(?:$|[^\\d])`), h("COERCEFULL", c[u.COERCEPLAIN] + `(?:${c[u.PRERELEASE]})?(?:${c[u.BUILD]})?(?:$|[^\\d])`), h("COERCERTL", c[u.COERCE], !0), h("COERCERTLFULL", c[u.COERCEFULL], !0), h("LONETILDE", "(?:~>?)"), h("TILDETRIM", `(\\s*)${c[u.LONETILDE]}\\s+`, !0), e.tildeTrimReplace = "$1~", h("TILDE", `^${c[u.LONETILDE]}${c[u.XRANGEPLAIN]}$`), h("TILDELOOSE", `^${c[u.LONETILDE]}${c[u.XRANGEPLAINLOOSE]}$`), h("LONECARET", "(?:\\^)"), h("CARETTRIM", `(\\s*)${c[u.LONECARET]}\\s+`, !0), e.caretTrimReplace = "$1^", h("CARET", `^${c[u.LONECARET]}${c[u.XRANGEPLAIN]}$`), h("CARETLOOSE", `^${c[u.LONECARET]}${c[u.XRANGEPLAINLOOSE]}$`), h("COMPARATORLOOSE", `^${c[u.GTLT]}\\s*(${c[u.LOOSEPLAIN]})$|^$`), h("COMPARATOR", `^${c[u.GTLT]}\\s*(${c[u.FULLPLAIN]})$|^$`), h("COMPARATORTRIM", `(\\s*)${c[u.GTLT]}\\s*(${c[u.LOOSEPLAIN]}|${c[u.XRANGEPLAIN]})`, !0), e.comparatorTrimReplace = "$1$2$3", h("HYPHENRANGE", `^\\s*(${c[u.XRANGEPLAIN]})\\s+-\\s+(${c[u.XRANGEPLAIN]})\\s*$`), h("HYPHENRANGELOOSE", `^\\s*(${c[u.XRANGEPLAINLOOSE]})\\s+-\\s+(${c[u.XRANGEPLAINLOOSE]})\\s*$`), h("STAR", "(<|>)?=?\\s*\\*"), h("GTE0", "^\\s*>=\\s*0\\.0\\.0\\s*$"), h("GTE0PRE", "^\\s*>=\\s*0\\.0\\.0-0\\s*$");
-	}));
-	nt = /* @__PURE__ */ c$1(((e, t) => {
+	})), nt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Object.freeze({ loose: !0 }), r = Object.freeze({});
 		t.exports = (e) => e ? typeof e == "object" ? e : n : r;
-	}));
-	rt = /* @__PURE__ */ c$1(((e, t) => {
+	})), rt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = /^[0-9]+$/, r = (e, t) => {
 			if (typeof e == "number" && typeof t == "number") return e === t ? 0 : e < t ? -1 : 1;
 			let r = n.test(e), i = n.test(t);
@@ -46398,8 +46168,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			compareIdentifiers: r,
 			rcompareIdentifiers: (e, t) => r(t, e)
 		};
-	}));
-	it = /* @__PURE__ */ c$1(((e, t) => {
+	})), it = /* @__PURE__ */ c$1(((e, t) => {
 		var n = et(), { MAX_LENGTH: r, MAX_SAFE_INTEGER: i } = $e(), { safeRe: a, t: o } = tt(), s = nt(), { compareIdentifiers: c } = rt(), l = (e, t) => {
 			let n = t.split(".");
 			if (n.length > e.length) return !1;
@@ -46526,8 +46295,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				return this.raw = this.format(), this.build.length && (this.raw += `+${this.build.join(".")}`), this;
 			}
 		};
-	}));
-	at = /* @__PURE__ */ c$1(((e, t) => {
+	})), at = /* @__PURE__ */ c$1(((e, t) => {
 		var n = it();
 		t.exports = (e, t, r = !1) => {
 			if (e instanceof n) return e;
@@ -46538,22 +46306,19 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				throw e;
 			}
 		};
-	}));
-	ot = /* @__PURE__ */ c$1(((e, t) => {
+	})), ot = /* @__PURE__ */ c$1(((e, t) => {
 		var n = at();
 		t.exports = (e, t) => {
 			let r = n(e, t);
 			return r ? r.version : null;
 		};
-	}));
-	st = /* @__PURE__ */ c$1(((e, t) => {
+	})), st = /* @__PURE__ */ c$1(((e, t) => {
 		var n = at();
 		t.exports = (e, t) => {
 			let r = n(e.trim().replace(/^[=v]+/, ""), t);
 			return r ? r.version : null;
 		};
-	}));
-	ct = /* @__PURE__ */ c$1(((e, t) => {
+	})), ct = /* @__PURE__ */ c$1(((e, t) => {
 		var n = it();
 		t.exports = (e, t, r, i, a) => {
 			typeof r == "string" && (a = i, i = r, r = void 0);
@@ -46563,8 +46328,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				return null;
 			}
 		};
-	}));
-	lt = /* @__PURE__ */ c$1(((e, t) => {
+	})), lt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = at();
 		t.exports = (e, t) => {
 			let r = n(e, null, !0), i = n(t, null, !0), a = r.compare(i);
@@ -46577,78 +46341,61 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			let u = l ? "pre" : "";
 			return r.major === i.major ? r.minor === i.minor ? r.patch === i.patch ? "prerelease" : u + "patch" : u + "minor" : u + "major";
 		};
-	}));
-	ut = /* @__PURE__ */ c$1(((e, t) => {
+	})), ut = /* @__PURE__ */ c$1(((e, t) => {
 		var n = it();
 		t.exports = (e, t) => new n(e, t).major;
-	}));
-	dt = /* @__PURE__ */ c$1(((e, t) => {
+	})), dt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = it();
 		t.exports = (e, t) => new n(e, t).minor;
-	}));
-	ft = /* @__PURE__ */ c$1(((e, t) => {
+	})), ft = /* @__PURE__ */ c$1(((e, t) => {
 		var n = it();
 		t.exports = (e, t) => new n(e, t).patch;
-	}));
-	pt = /* @__PURE__ */ c$1(((e, t) => {
+	})), pt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = at();
 		t.exports = (e, t) => {
 			let r = n(e, t);
 			return r && r.prerelease.length ? r.prerelease : null;
 		};
-	}));
-	mt = /* @__PURE__ */ c$1(((e, t) => {
+	})), mt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = it();
 		t.exports = (e, t, r) => new n(e, r).compare(new n(t, r));
-	}));
-	ht = /* @__PURE__ */ c$1(((e, t) => {
+	})), ht = /* @__PURE__ */ c$1(((e, t) => {
 		var n = mt();
 		t.exports = (e, t, r) => n(t, e, r);
-	}));
-	gt = /* @__PURE__ */ c$1(((e, t) => {
+	})), gt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = mt();
 		t.exports = (e, t) => n(e, t, !0);
-	}));
-	_t = /* @__PURE__ */ c$1(((e, t) => {
+	})), _t = /* @__PURE__ */ c$1(((e, t) => {
 		var n = it();
 		t.exports = (e, t, r) => {
 			let i = new n(e, r), a = new n(t, r);
 			return i.compare(a) || i.compareBuild(a);
 		};
-	}));
-	vt = /* @__PURE__ */ c$1(((e, t) => {
+	})), vt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = _t();
 		t.exports = (e, t) => e.sort((e, r) => n(e, r, t));
-	}));
-	yt = /* @__PURE__ */ c$1(((e, t) => {
+	})), yt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = _t();
 		t.exports = (e, t) => e.sort((e, r) => n(r, e, t));
-	}));
-	bt = /* @__PURE__ */ c$1(((e, t) => {
+	})), bt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = mt();
 		t.exports = (e, t, r) => n(e, t, r) > 0;
-	}));
-	xt = /* @__PURE__ */ c$1(((e, t) => {
+	})), xt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = mt();
 		t.exports = (e, t, r) => n(e, t, r) < 0;
-	}));
-	St = /* @__PURE__ */ c$1(((e, t) => {
+	})), St = /* @__PURE__ */ c$1(((e, t) => {
 		var n = mt();
 		t.exports = (e, t, r) => n(e, t, r) === 0;
-	}));
-	Ct = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ct = /* @__PURE__ */ c$1(((e, t) => {
 		var n = mt();
 		t.exports = (e, t, r) => n(e, t, r) !== 0;
-	}));
-	wt = /* @__PURE__ */ c$1(((e, t) => {
+	})), wt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = mt();
 		t.exports = (e, t, r) => n(e, t, r) >= 0;
-	}));
-	Tt = /* @__PURE__ */ c$1(((e, t) => {
+	})), Tt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = mt();
 		t.exports = (e, t, r) => n(e, t, r) <= 0;
-	}));
-	Et = /* @__PURE__ */ c$1(((e, t) => {
+	})), Et = /* @__PURE__ */ c$1(((e, t) => {
 		var n = St(), r = Ct(), i = bt(), a = wt(), o = xt(), s = Tt();
 		t.exports = (e, t, c, l) => {
 			switch (t) {
@@ -46665,8 +46412,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				default: throw TypeError(`Invalid operator: ${t}`);
 			}
 		};
-	}));
-	Dt = /* @__PURE__ */ c$1(((e, t) => {
+	})), Dt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = it(), r = at(), { safeRe: i, t: a } = tt();
 		t.exports = (e, t) => {
 			if (e instanceof n) return e;
@@ -46682,8 +46428,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			if (o === null) return null;
 			return r(`${o[2]}.${o[3] || "0"}.${o[4] || "0"}${t.includePrerelease && o[5] ? `-${o[5]}` : ""}${t.includePrerelease && o[6] ? `+${o[6]}` : ""}`, t);
 		};
-	}));
-	Ot = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ot = /* @__PURE__ */ c$1(((e, t) => {
 		var n = at(), r = $e(), i = it(), a = (e, t, n) => {
 			if (!r.RELEASE_TYPES.includes(t)) return null;
 			let i = o(e, n);
@@ -46699,8 +46444,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			return e.format();
 		}, c = (e) => e.startsWith("pre");
 		t.exports = a;
-	}));
-	kt = /* @__PURE__ */ c$1(((e, t) => {
+	})), kt = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = class {
 			constructor() {
 				this.max = 1e3, this.map = /* @__PURE__ */ new Map();
@@ -46723,8 +46467,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				return this;
 			}
 		};
-	}));
-	At = /* @__PURE__ */ c$1(((e, t) => {
+	})), At = /* @__PURE__ */ c$1(((e, t) => {
 		var n = /\s+/g;
 		t.exports = class e {
 			constructor(t, r) {
@@ -46830,8 +46573,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			}
 			return !0;
 		};
-	}));
-	jt = /* @__PURE__ */ c$1(((e, t) => {
+	})), jt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Symbol("SemVer ANY");
 		t.exports = class e {
 			static get ANY() {
@@ -46867,8 +46609,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			}
 		};
 		var r = nt(), { safeRe: i, t: a } = tt(), o = Et(), s = et(), c = it(), l = At();
-	}));
-	Mt = /* @__PURE__ */ c$1(((e, t) => {
+	})), Mt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = At();
 		t.exports = (e, t, r) => {
 			try {
@@ -46878,12 +46619,10 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			}
 			return t.test(e);
 		};
-	}));
-	Nt = /* @__PURE__ */ c$1(((e, t) => {
+	})), Nt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = At();
 		t.exports = (e, t) => new n(e, t).set.map((e) => e.map((e) => e.value).join(" ").trim().split(" "));
-	}));
-	Pt = /* @__PURE__ */ c$1(((e, t) => {
+	})), Pt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = it(), r = At();
 		t.exports = (e, t, i) => {
 			let a = null, o = null, s = null;
@@ -46896,8 +46635,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				s.test(e) && (!a || o.compare(e) === -1) && (a = e, o = new n(a, i));
 			}), a;
 		};
-	}));
-	Ft = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ft = /* @__PURE__ */ c$1(((e, t) => {
 		var n = it(), r = At();
 		t.exports = (e, t, i) => {
 			let a = null, o = null, s = null;
@@ -46910,8 +46648,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				s.test(e) && (!a || o.compare(e) === 1) && (a = e, o = new n(a, i));
 			}), a;
 		};
-	}));
-	It = /* @__PURE__ */ c$1(((e, t) => {
+	})), It = /* @__PURE__ */ c$1(((e, t) => {
 		var n = it(), r = At(), i = bt();
 		t.exports = (e, t) => {
 			e = new r(e, t);
@@ -46937,8 +46674,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			}
 			return a && e.test(a) ? a : null;
 		};
-	}));
-	Lt = /* @__PURE__ */ c$1(((e, t) => {
+	})), Lt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = At();
 		t.exports = (e, t) => {
 			try {
@@ -46947,8 +46683,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				return null;
 			}
 		};
-	}));
-	Rt = /* @__PURE__ */ c$1(((e, t) => {
+	})), Rt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = it(), r = jt(), { ANY: i } = r, a = At(), o = Mt(), s = bt(), c = xt(), l = Tt(), u = wt();
 		t.exports = (e, t, d, f) => {
 			e = new n(e, f), t = new a(t, f);
@@ -46971,20 +46706,16 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			}
 			return !0;
 		};
-	}));
-	zt = /* @__PURE__ */ c$1(((e, t) => {
+	})), zt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Rt();
 		t.exports = (e, t, r) => n(e, t, ">", r);
-	}));
-	Bt = /* @__PURE__ */ c$1(((e, t) => {
+	})), Bt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Rt();
 		t.exports = (e, t, r) => n(e, t, "<", r);
-	}));
-	Vt = /* @__PURE__ */ c$1(((e, t) => {
+	})), Vt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = At();
 		t.exports = (e, t, r) => (e = new n(e, r), t = new n(t, r), e.intersects(t, r));
-	}));
-	Ht = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ht = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Mt(), r = mt();
 		t.exports = (e, t, i) => {
 			let a = [], o = null, s = null, c = e.sort((e, t) => r(e, t, i));
@@ -46995,8 +46726,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			let u = l.join(" || "), d = typeof t.raw == "string" ? t.raw : String(t);
 			return u.length < d.length ? u : t;
 		};
-	}));
-	Ut = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ut = /* @__PURE__ */ c$1(((e, t) => {
 		var n = At(), r = jt(), { ANY: i } = r, a = Mt(), o = mt(), s = (e, t, r = {}) => {
 			if (e === t) return !0;
 			e = new n(e, r), t = new n(t, r);
@@ -47055,8 +46785,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			return r < 0 ? e : r > 0 || t.operator === "<" && e.operator === "<=" ? t : e;
 		};
 		t.exports = s;
-	}));
-	Wt = /* @__PURE__ */ c$1(((e, t) => {
+	})), Wt = /* @__PURE__ */ c$1(((e, t) => {
 		var n = tt(), r = $e(), i = it(), a = rt();
 		t.exports = {
 			parse: at(),
@@ -47106,12 +46835,8 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			compareIdentifiers: a.compareIdentifiers,
 			rcompareIdentifiers: a.rcompareIdentifiers
 		};
-	}));
-	Gt = /* @__PURE__ */ d$2(Xe(), 1);
-	Kt = /* @__PURE__ */ d$2(Qe(), 1);
-	K = /* @__PURE__ */ d$2(Wt(), 1);
-	qt = (e, t) => q(e, (e, n) => t(e, n) ? { [e]: n } : null);
-	Jt = [
+	})), Gt = /* @__PURE__ */ d$2(Xe(), 1), Kt = /* @__PURE__ */ d$2(Qe(), 1), K = /* @__PURE__ */ d$2(Wt(), 1);
+	qt = (e, t) => q(e, (e, n) => t(e, n) ? { [e]: n } : null), Jt = [
 		{
 			amount: 60,
 			unit: "second"
@@ -47136,16 +46861,14 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			amount: 12,
 			unit: "month"
 		}
-	];
-	Xt = () => Yt ??= new Intl.RelativeTimeFormat("en", { numeric: "always" });
+	], Xt = () => Yt ??= new Intl.RelativeTimeFormat("en", { numeric: "always" });
 	Qt = async (e) => {
 		try {
 			return await node_fs_promises.default.stat(e), !0;
 		} catch {
 			return !1;
 		}
-	};
-	$t = (0, node_module.createRequire)(require("url").pathToFileURL(__filename).href);
+	}, $t = (0, node_module.createRequire)(require("url").pathToFileURL(__filename).href);
 	tn = /* @__PURE__ */ c$1(((t) => {
 		var n = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), r = n((t) => {
 			Object.defineProperty(t, "__esModule", { value: !0 }), t.tracing = t.metrics = void 0;
@@ -47794,8 +47517,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				}
 			}
 		};
-	}));
-	nn = /* @__PURE__ */ c$1(((e, t) => {
+	})), nn = /* @__PURE__ */ c$1(((e, t) => {
 		var n = (...e) => e.every((e) => e) ? e.join("") : "", r = (e) => e ? encodeURIComponent(e) : "", i = (e) => e.toLowerCase().replace(/^\W+/g, "").replace(/(?<!\W)\W+$/, "").replace(/\//g, "").replace(/\W+/g, "-"), a = {
 			sshtemplate: ({ domain: e, user: t, project: r, committish: i }) => `git@${e}:${t}/${r}.git${n("#", i)}`,
 			sshurltemplate: ({ domain: e, user: t, project: r, committish: i }) => `git+ssh://git@${e}/${t}/${r}.git${n("#", i)}`,
@@ -47941,8 +47663,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 		};
 		for (let [e, t] of Object.entries(o)) o[e] = Object.assign({}, a, t);
 		t.exports = o;
-	}));
-	rn = /* @__PURE__ */ c$1(((e, t) => {
+	})), rn = /* @__PURE__ */ c$1(((e, t) => {
 		var n = (e, t, n) => {
 			let r = e.indexOf(n);
 			return e.lastIndexOf(t, r > -1 ? r : 1e400);
@@ -47963,8 +47684,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			let n = t ? i(e, t) : e;
 			return r(n) || r(a(n));
 		};
-	}));
-	an = /* @__PURE__ */ c$1(((e, t) => {
+	})), an = /* @__PURE__ */ c$1(((e, t) => {
 		var n = rn(), r = (e) => {
 			let t = e.indexOf("#"), n = e.indexOf("/"), r = e.indexOf("/", n + 1), i = e.indexOf(":"), a = /\s/.exec(e), o = e.indexOf("@"), s = !a || t > -1 && a.index > t, c = o === -1 || t > -1 && o > t, l = i === -1 || t > -1 && i > t, u = r === -1 || t > -1 && r > t, d = n > 0, f = t > -1 ? e[t - 1] !== "/" : !e.endsWith("/"), p = !e.startsWith(".");
 			return s && d && f && p && c && l && u;
@@ -48005,8 +47725,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 				t
 			];
 		};
-	}));
-	on = /* @__PURE__ */ c$1(((e, t) => {
+	})), on = /* @__PURE__ */ c$1(((e, t) => {
 		var { LRUCache: n } = tn(), r = nn(), i = an(), a = rn(), o = new n({ max: 1e3 });
 		function s(e) {
 			try {
@@ -48156,8 +47875,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 		};
 		for (let [e, t] of Object.entries(r)) c.addHost(e, t);
 		t.exports = c;
-	}));
-	sn = /* @__PURE__ */ d$2(on(), 1);
+	})), sn = /* @__PURE__ */ d$2(on(), 1);
 	fn = /^(\d+(?:\.\d+)?)(d|h|m)$/;
 	mn = {
 		blue: !0,
@@ -48171,33 +47889,23 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 		reset: !0,
 		underline: !0,
 		yellow: !0
-	};
-	hn = (e) => q(mn, (t) => {
+	}, hn = (e) => q(mn, (t) => {
 		let n = t;
 		return { [t]: Object.assign((t) => e([n], t), {
 			bold: (t) => e([n, "bold"], t),
 			underline: (t) => e([n, "underline"], t)
 		}) };
-	});
-	gn = (e, t) => (0, node_util.styleText)(e, t, { validateStream: !1 });
-	_n = hn((e, t) => {
+	}), gn = (e, t) => (0, node_util.styleText)(e, t, { validateStream: !1 }), _n = hn((e, t) => {
 		let n = String(t);
 		return n === "" ? n : n.includes("\n") ? n.split(/(\r?\n)/).map((t) => t === "" || t === "\n" || t === "\r\n" ? t : gn(e, t)).join("") : gn(e, n);
-	});
-	vn = hn((e, t) => String(t));
-	bn = () => (0, node_util.styleText)("red", "x") !== "x";
-	xn = (e) => e === void 0 ? bn() ? _n : vn : e ? _n : vn;
-	Sn = (e) => {
+	}), vn = hn((e, t) => String(t)), bn = () => (0, node_util.styleText)("red", "x") !== "x", xn = (e) => e === void 0 ? bn() ? _n : vn : e ? _n : vn, Sn = (e) => {
 		yn = xn(e);
-	};
-	Cn = () => {
+	}, Cn = () => {
 		if (!yn) throw Error("Style has not been initialized yet.");
-	};
-	J = q(mn, (e) => {
+	}, J = q(mn, (e) => {
 		let t = (t) => (Cn(), yn[e](t));
 		return t.bold = (t) => (Cn(), yn[e].bold(t)), t.underline = (t) => (Cn(), yn[e].underline(t)), { [e]: t };
-	});
-	wn = /* @__PURE__ */ c$1(((t, n) => {
+	}), wn = /* @__PURE__ */ c$1(((t, n) => {
 		var r = p$1("url"), i = typeof URL > "u" ? r.URL || null : URL, a = i ? null : r.parse;
 		function o(e) {
 			try {
@@ -48241,8 +47949,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			}
 		}
 		n.exports = i ? o : a;
-	}));
-	Tn = /* @__PURE__ */ d$2((/* @__PURE__ */ c$1(((e, t) => {
+	})), Tn = /* @__PURE__ */ d$2((/* @__PURE__ */ c$1(((e, t) => {
 		var n = wn(), r = { __proto__: null };
 		function i(e) {
 			return /^[a-f0-9]{40}$/i.test(e);
@@ -48305,23 +48012,18 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 		"major",
 		"minor",
 		"patch"
-	];
-	kn = ["release", "build"];
-	An = [...On, ...kn];
-	jn = {
+	], kn = ["release", "build"], An = [...On, ...kn], jn = {
 		major: "",
 		minor: ".",
 		patch: ".",
 		release: "-",
 		build: "+"
-	};
-	Mn = [
+	}, Mn = [
 		"^",
 		"~",
 		".*",
 		".x"
-	];
-	Nn = RegExp(`^(${[
+	], Nn = RegExp(`^(${[
 		"^",
 		"~",
 		"^*",
@@ -48329,11 +48031,8 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 		"x",
 		"x.x",
 		"x.x.x"
-	].map(En).join("|")})$`);
-	Pn = /^npm:(.*)@(.*)/;
-	Hn = (e) => e.replace(/^[~^<>=]+/, "");
-	Un = 20;
-	Wn = (e) => {
+	].map(En).join("|")})$`), Pn = /^npm:(.*)@(.*)/;
+	Hn = (e) => e.replace(/^[~^<>=]+/, ""), Un = 20, Wn = (e) => {
 		let t = e.match(/\+(\S+)$/)?.[1];
 		return !t || t.length <= Un ? e : e.slice(0, e.length - t.length) + t.slice(0, Un) + "...";
 	};
@@ -48341,23 +48040,14 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 		let t = K.default.prerelease(e);
 		return t && t.slice(0, -1).join(".");
 	};
-	rr = (e) => /^[vV]?\d+$/.test(e);
-	ir = (e) => /^[vV]?\d+\.\d+$/.test(e);
-	ar = (e) => e.replace(/^[vV]/, "");
-	or = (e) => rr(e) ? e + ".0.0" : e;
-	sr = (e) => ir(e) ? e + ".0" : e;
-	cr = (e) => sr(or(ar(e)));
-	ur = (e, t) => `npm:${e}@${t}`;
-	dr = (e) => {
+	rr = (e) => /^[vV]?\d+$/.test(e), ir = (e) => /^[vV]?\d+\.\d+$/.test(e), ar = (e) => e.replace(/^[vV]/, ""), or = (e) => rr(e) ? e + ".0.0" : e, sr = (e) => ir(e) ? e + ".0" : e, cr = (e) => sr(or(ar(e)));
+	ur = (e, t) => `npm:${e}@${t}`, dr = (e) => {
 		let t = e && e.match && e.match(Pn);
 		return t && t.slice(1);
-	};
-	fr = (e) => e && !!e.match(Pn);
-	pr = (e, t) => {
+	}, fr = (e) => e && !!e.match(Pn), pr = (e, t) => {
 		let n = dr(e);
 		return n ? ur(n[0], t) : null;
-	};
-	mr = (e) => {
+	}, mr = (e) => {
 		if (!e) return !1;
 		let t = null;
 		try {
@@ -48366,8 +48056,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 		if (!t || !t.branch) return !1;
 		let n = decodeURIComponent(t.branch).replace(/^semver:/, "");
 		return !!K.default.validRange(n);
-	};
-	hr = (e) => {
+	}, hr = (e) => {
 		if (!e) return null;
 		let t = (0, Tn.default)(e);
 		if (!t || !t.branch) return null;
@@ -48377,15 +48066,12 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 	_r = (e, t) => {
 		let n = lr(e), r = n ? n + t : t;
 		return r = rr(e) ? r.slice(0, r.length - 4) : r, r = ir(e) ? r.slice(0, r.length - 2) : r, r;
-	};
-	vr = (e, t) => {
+	}, vr = (e, t) => {
 		let n = cr(t), r = (0, Tn.default)(e);
 		if (!r) return e;
 		let i = decodeURIComponent(r.branch).replace(/^semver:/, ""), a = gr(i, _r(i, n)), o = e.indexOf("#");
 		return o === -1 ? e.replace(i, a) : e.slice(0, o) + e.slice(o).replace(i, a);
-	};
-	yr = (e) => e[0] === "^" || e[0] === "~" ? e[0] : "";
-	br = {
+	}, yr = (e) => e[0] === "^" || e[0] === "~" ? e[0] : "", br = {
 		silent: 0,
 		error: 1,
 		minimal: 2,
@@ -48394,11 +48080,8 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 		verbose: 5,
 		silly: 6
 	};
-	Rr = ".ncu-cache.json";
-	zr = `~/${Rr}`;
-	Br = node_path.default.join(node_os.default.homedir(), Rr);
-	Wr = (e) => e.replaceAll("`", "").replaceAll(/\*\*(.+?)\*\*/g, "$1").replaceAll(/_(.+?)_/g, "$1");
-	Gr = (e, t = 92) => {
+	Rr = ".ncu-cache.json", zr = `~/${Rr}`, Br = node_path.default.join(node_os.default.homedir(), Rr);
+	Wr = (e) => e.replaceAll("`", "").replaceAll(/\*\*(.+?)\*\*/g, "$1").replaceAll(/_(.+?)_/g, "$1"), Gr = (e, t = 92) => {
 		let n = e.split("\n"), r = [];
 		for (let e of n) {
 			let n = 0;
@@ -48418,37 +48101,27 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			}
 		}
 		return r.join("\n").trim();
-	};
-	Kr = (e) => e.map(([e, t]) => [e, Gr(t)]);
-	qr = (e) => e.replace(/`(.+?)`/g, "<code>$1</code>");
-	Jr = (e) => "\n  <tr>" + e.map((e) => `<td>${qr(e)}</td>`).join("") + "</tr>";
-	Yr = ({ colAligns: e, markdown: t, rows: n }) => {
+	}, Kr = (e) => e.map(([e, t]) => [e, Gr(t)]), qr = (e) => e.replace(/`(.+?)`/g, "<code>$1</code>"), Jr = (e) => "\n  <tr>" + e.map((e) => `<td>${qr(e)}</td>`).join("") + "</tr>", Yr = ({ colAligns: e, markdown: t, rows: n }) => {
 		if (t) return `<table>${n.map(Jr).join("")}\n</table>`;
 		{
 			let t = n.map((e) => e.map((e) => Wr(e))), r = new Gt.default({ ...e ? { colAligns: e } : null });
 			return r.push(...Kr(t)), r.toString();
 		}
-	};
-	Xr = [
+	}, Xr = [
 		"latest",
 		"newest",
 		"greatest",
 		"minor",
 		"patch",
 		"semver"
-	];
-	Zr = (e, t) => e.split("\n").map((e) => e && `${"".padStart(t, " ")}${e}`).join("\n");
-	X = (e, { markdown: t, lang: n = "js" } = {}) => `${t ? "```" + n + "\n" : ""}${Zr(e, t ? 0 : 4)}${t ? "\n```" : ""}`;
-	Qr = (e, t, { markdown: n } = {}) => n ? `[${e}](#${t})` : `https://github.com/raineorshine/npm-check-updates#${t}`;
-	$r = (e) => (t) => {
+	], Zr = (e, t) => e.split("\n").map((e) => e && `${"".padStart(t, " ")}${e}`).join("\n"), X = (e, { markdown: t, lang: n = "js" } = {}) => `${t ? "```" + n + "\n" : ""}${Zr(e, t ? 0 : 4)}${t ? "\n```" : ""}`, Qr = (e, t, { markdown: n } = {}) => n ? `[${e}](#${t})` : `https://github.com/raineorshine/npm-check-updates#${t}`, $r = (e) => (t) => {
 		if (typeof t == "number") return t;
 		if (typeof t == "string") {
 			let e = parseInt(t, 10);
 			if (!isNaN(e)) return e;
 		}
 		throw Error(`${e} must be a number`);
-	};
-	ei = (e, { markdown: t } = {}) => {
+	}, ei = (e, { markdown: t } = {}) => {
 		let n = "", r = [];
 		if (e.cli !== !1 && r.push(`ncu --${e.long}${e.arg ? ` [${e.arg}]` : ""}${e.long === "doctor" ? " -u" : ""}`), e.type === "boolean" && r.push(`ncu --no-${e.long}`), e.short && r.push(`ncu -${e.short}${e.arg ? ` [${e.arg}]` : ""}${e.long === "doctor" ? "u" : ""}`), r.length > 0 && (n = `Usage:\n\n${X(r.join("\n"), {
 			markdown: t,
@@ -48458,8 +48131,7 @@ Filtered results for: ${this.inputValue ? this.inputValue : n.gray("Enter someth
 			n += `\n${(t ? r : Wr(r)).trim()}\n\n`;
 		} else e.description && (n += `\n${t ? e.description : Wr(e.description)}\n`);
 		return n.trim();
-	};
-	ti = ({ markdown: e }) => `Iteratively installs upgrades and runs your project's tests to identify breaking upgrades. Reverts broken upgrades and updates package.json with working upgrades.
+	}, ti = ({ markdown: e }) => `Iteratively installs upgrades and runs your project's tests to identify breaking upgrades. Reverts broken upgrades and updates package.json with working upgrades.
 
 ${J.yellow("Requires `-u` to execute")} (modifies your package file, lock file, and node_modules)
 
@@ -48486,8 +48158,7 @@ ${X("$ ncu --doctor -u\nRunning tests before upgrading\nnpm install\nnpm run tes
 		markdown: e,
 		lang: "console"
 	})}
-`;
-	ni = ({ markdown: e }) => `Filters results based on a user provided predicate function after fetching new versions.
+`, ni = ({ markdown: e }) => `Filters results based on a user provided predicate function after fetching new versions.
 
 \`filterResults\` runs _after_ new versions are fetched, in contrast to \`filter\`, \`reject\`, \`filterVersion\`, and \`rejectVersion\`, which run _before_. This allows you to exclude upgrades with \`filterResults\` based on how the version has changed (e.g. a major version change).
 
@@ -48505,8 +48176,7 @@ ${J.green("filterResults")}: (packageName, { current, currentVersionSemver, upgr
 
 For the SemVer type definition, see: https://git.coolaj86.com/coolaj86/semver-utils.js#semverutils-parse-semverstring
 
-`;
-	ri = ({ markdown: e }) => `Modify the output formatting or show additional information. Specify one or more comma-delimited values.\n\n${Zr(Yr({
+`, ri = ({ markdown: e }) => `Modify the output formatting or show additional information. Specify one or more comma-delimited values.\n\n${Zr(Yr({
 		colAligns: ["right", "left"],
 		markdown: e,
 		rows: [
@@ -48524,8 +48194,7 @@ For the SemVer type definition, see: https://git.coolaj86.com/coolaj86/semver-ut
 	}), e ? 0 : 4)}
 
 \`group\` is the only value included by default. Prefix it with "no-" to remove it instead of replacing the entire list, e.g. \`--format no-group\` to disable the default grouping.
-`;
-	ii = ({ markdown: e }) => `Control the auto-install behavior.\n\n${Zr(Yr({
+`, ii = ({ markdown: e }) => `Control the auto-install behavior.\n\n${Zr(Yr({
 		colAligns: ["right", "left"],
 		markdown: e,
 		rows: [
@@ -48534,8 +48203,7 @@ For the SemVer type definition, see: https://git.coolaj86.com/coolaj86/semver-ut
 			["prompt", "Shows a message after upgrading that recommends an install, but does not install. In interactive mode, prompts for install. (default)"]
 		]
 	}), e ? 0 : 4)}
-`;
-	ai = ({ markdown: e }) => `Control which upgrades are pre-selected in interactive mode. Only applies with \`--interactive\`.
+`, ai = ({ markdown: e }) => `Control which upgrades are pre-selected in interactive mode. Only applies with \`--interactive\`.
 
 ${Zr(Yr({
 		colAligns: ["right", "left"],
@@ -48552,8 +48220,7 @@ ${Zr(Yr({
 Specify \`auto\` explicitly to restore the default when another value is set in your ${Qr("config file", "config-file", { markdown: e })}.
 
 Major version zero upgrades (e.g. 0.1.0 → 0.2.0) are only pre-selected by \`all\`, since anything may change before 1.0.0. Custom groups returned by ${Qr("--groupFunction", "groupfunction", { markdown: e })} are likewise only pre-selected by \`all\`.
-`;
-	oi = ({ markdown: e }) => `Include only package names matching the given string, wildcard, glob, comma-or-space-delimited list, /regex/, or predicate function. Only included packages will be checked with \`--peer\`.
+`, oi = ({ markdown: e }) => `Include only package names matching the given string, wildcard, glob, comma-or-space-delimited list, /regex/, or predicate function. Only included packages will be checked with \`--peer\`.
 
 \`--filter\` runs _before_ new versions are fetched, in contrast to \`--filterResults\` which runs _after_.
 
@@ -48569,9 +48236,7 @@ ${J.green("filter")}: (name, semver) ${J.cyan("=>")} {
   ${J.red("return")} ${J.cyan("true")}
 }`, { markdown: e })}
 
-`;
-	si = () => "Include only versions matching the given string, wildcard, glob, comma-or-space-delimited list, or /regex/.\n\n`--filterVersion` runs _before_ new versions are fetched, in contrast to `--filterResults` which runs _after_.\n\nTo filter with a predicate function, use `filter` instead. It receives the package name and the parsed current version, so it can match on both name and version.\n";
-	ci = ({ markdown: e }) => `The inverse of \`--filter\`. Exclude package names matching the given string, wildcard, glob, comma-or-space-delimited list, /regex/, or predicate function. This will also exclude them from the \`--peer\` check.
+`, si = () => "Include only versions matching the given string, wildcard, glob, comma-or-space-delimited list, or /regex/.\n\n`--filterVersion` runs _before_ new versions are fetched, in contrast to `--filterResults` which runs _after_.\n\nTo filter with a predicate function, use `filter` instead. It receives the package name and the parsed current version, so it can match on both name and version.\n", ci = ({ markdown: e }) => `The inverse of \`--filter\`. Exclude package names matching the given string, wildcard, glob, comma-or-space-delimited list, /regex/, or predicate function. This will also exclude them from the \`--peer\` check.
 
 \`--reject\` runs _before_ new versions are fetched, in contrast to \`--filterResults\` which runs _after_.
 
@@ -48587,9 +48252,7 @@ ${J.green("reject")}: (name, semver) ${J.cyan("=>")} {
   ${J.red("return")} ${J.cyan("false")}
 }`, { markdown: e })}
 
-`;
-	li = () => "The inverse of `--filterVersion`. Exclude versions matching the given string, wildcard, glob, comma-or-space-delimited list, or /regex/.\n\n`--rejectVersion` runs _before_ new versions are fetched, in contrast to `--filterResults` which runs _after_.\n\nTo reject with a predicate function, use `reject` instead. It receives the package name and the parsed current version, so it can match on both name and version.\n\n";
-	ui = ({ markdown: e }) => `Customize how packages are divided into groups when using \`--format group\`.
+`, li = () => "The inverse of `--filterVersion`. Exclude versions matching the given string, wildcard, glob, comma-or-space-delimited list, or /regex/.\n\n`--rejectVersion` runs _before_ new versions are fetched, in contrast to `--filterResults` which runs _after_.\n\nTo reject with a predicate function, use `reject` instead. It receives the package name and the parsed current version, so it can match on both name and version.\n\n", ui = ({ markdown: e }) => `Customize how packages are divided into groups when using \`--format group\`.
 
 Only available in .ncurc.js or when importing npm-check-updates as a module, not on the command line. To convert a JSON config to a JS config, follow the instructions at ${Qr("Config Functions", "config-functions", { markdown: e })}.
 
@@ -48604,8 +48267,7 @@ ${J.green("groupFunction")}: (name, defaultGroup, currentSpec, upgradedSpec, upg
   ${J.red("return")} defaultGroup
 }`, { markdown: e })}
 
-`;
-	di = ({ markdown: e }) => `Determines the version to upgrade to. (default: "latest")
+`, di = ({ markdown: e }) => `Determines the version to upgrade to. (default: "latest")
 
 ${Zr(Yr({
 		colAligns: ["right", "left"],
@@ -48637,8 +48299,7 @@ ${J.green("target")}: (name, semver) ${J.cyan("=>")} {
   ${J.red("if")} (parseInt(semver[0]?.major) ${J.red("===")} ${J.yellow("'0'")}) ${J.red("return")} ${J.yellow("'minor'")}
   ${J.red("return")} ${J.yellow("'latest'")}
 }`, { markdown: e })}
-`;
-	fi = ({ markdown: e }) => `Specifies the package manager to use when looking up versions.\n\n${Zr(Yr({
+`, fi = ({ markdown: e }) => `Specifies the package manager to use when looking up versions.\n\n${Zr(Yr({
 		colAligns: ["right", "left"],
 		markdown: e,
 		rows: [
@@ -48648,8 +48309,7 @@ ${J.green("target")}: (name, semver) ${J.cyan("=>")} {
 			["bun", "System-installed bun. Automatically used if bun.lock or bun.lockb is present."]
 		]
 	}), e ? 0 : 4)}
-`;
-	pi = ({ markdown: e }) => `Specify whether \`--registry\` refers to a full npm registry or a simple JSON file.
+`, pi = ({ markdown: e }) => `Specify whether \`--registry\` refers to a full npm registry or a simple JSON file.
 
 ${Zr(Yr({
 		colAligns: ["right", "left"],
@@ -48678,8 +48338,7 @@ ${X("{\n  \"prettier\": \"2.7.1\",\n  \"typescript\": \"4.7.4\"\n}", {
 		markdown: e,
 		lang: "json"
 	})}
-`;
-	mi = ({ markdown: e }) => `Check peer dependencies of installed packages and filter updates to compatible versions.
+`, mi = ({ markdown: e }) => `Check peer dependencies of installed packages and filter updates to compatible versions.
 
 ${J.bold("Example")}:
 
@@ -48723,8 +48382,7 @@ ncu-test-return-version  1.0.0  →  ${J.red("2.0.0")}`, {
 		markdown: e,
 		lang: "text"
 	})}
-`;
-	hi = ({ markdown: e }) => `The cooldown option helps protect against supply chain attacks by requiring package versions to be published at least the given amount of time before considering them for upgrade.
+`, hi = ({ markdown: e }) => `The cooldown option helps protect against supply chain attacks by requiring package versions to be published at least the given amount of time before considering them for upgrade.
 
 The value can be a plain number (days) or a string with a unit suffix:
 
@@ -48827,9 +48485,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		markdown: e,
 		lang: "console"
 	})}
-`;
-	gi = ["group"];
-	_i = [
+`, gi = ["group"], _i = [
 		{
 			long: "cache",
 			description: `Cache versions to a local cache file. Default \`--cacheFile\` is \`${zr}\` and default \`--cacheExpiration\` is 10 minutes.`,
@@ -49251,32 +48907,26 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				throw Error("cooldown must be a number, string, or function");
 			}
 		}
-	];
-	vi = q(_i, (e) => ({
+	], vi = q(_i, (e) => ({
 		...e.short ? { [e.short]: e } : null,
 		...e.long ? { [e.long]: e } : null
-	}));
-	yi = Dn(_i, (e) => e.long);
+	})), yi = Dn(_i, (e) => e.long);
 	xi = {
 		npm: ["package-lock.json"],
 		yarn: ["yarn.lock"],
 		pnpm: ["pnpm-lock.yaml"],
 		deno: ["deno.json", "deno.jsonc"],
 		bun: ["bun.lock", "bun.lockb"]
-	};
-	Si = Object.values(xi).flat();
-	Ei = node_path.default.dirname((0, node_url.fileURLToPath)(require("url").pathToFileURL(__filename).href));
-	Di = () => {
+	}, Si = Object.values(xi).flat();
+	Ei = node_path.default.dirname((0, node_url.fileURLToPath)(require("url").pathToFileURL(__filename).href)), Di = () => {
 		let e = process.env.npm_config_user_agent ?? "", t = process.env.npm_execpath ?? "";
 		return e.startsWith("yarn/") || t.includes("yarn") || Ei.includes("/yarn/") || Ei.includes("\\Yarn\\") ? "yarn" : e.startsWith("pnpm/") || t.includes("pnpm") || Ei.includes("/pnpm/") || Ei.includes("\\pnpm\\") ? "pnpm" : e.startsWith("bun/") || typeof Bun < "u" || process.versions.bun || Ei.includes("/.bun/") || Ei.includes("\\.bun\\") ? "bun" : "npm";
-	};
-	Oi = async (e, t = node_fs_promises.default.readdir) => {
+	}, Oi = async (e, t = node_fs_promises.default.readdir) => {
 		if (e.packageManager) return e.packageManager;
 		if (e.global) return Di();
 		let n = (await Ti(e, t))?.filename;
 		return n && Ci(n) || "npm";
-	};
-	ki = (e, t = process.platform) => t === "win32" && e !== "bun" ? [`${e}.cmd`, e] : [e];
+	}, ki = (e, t = process.platform) => t === "win32" && e !== "bun" ? [`${e}.cmd`, e] : [e];
 	ji = class {
 		constructor() {
 			this.decoder = new TextDecoder("utf-8", { fatal: !0 }), this.pending = [], this.string = "", this.byteLength = 0;
@@ -49296,8 +48946,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		toString() {
 			return this.pending.length > 0 && (this.string += this.pending.join(""), this.pending = []), this.string;
 		}
-	};
-	Mi = class {
+	}, Mi = class {
 		constructor(e) {
 			this.decoder = new TextDecoder("utf-8", { fatal: !0 }), this.bufferOffset = 0, this.string = "", this.byteLength = 0, this.buffer = new Uint8Array(e);
 		}
@@ -49350,8 +48999,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		numberBufferSize: 0,
 		separator: void 0,
 		emitPartialTokens: !1
-	};
-	zi = class e extends Error {
+	}, zi = class e extends Error {
 		constructor(t) {
 			super(t), Object.setPrototypeOf(this, e.prototype);
 		}
@@ -49871,13 +49519,11 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		keepStack: !0,
 		separator: void 0,
 		emitPartialValues: !1
-	};
-	Ji = class e extends Error {
+	}, Ji = class e extends Error {
 		constructor(t) {
 			super(t), Object.setPrototypeOf(this, e.prototype);
 		}
-	};
-	Yi = class {
+	}, Yi = class {
 		constructor(e) {
 			if (this.state = 0, this.mode = void 0, this.key = void 0, this.value = void 0, this.stack = [], this.memberCount = 0, e = Object.assign(Object.assign({}, qi), e), e.paths) {
 				let t = {
@@ -50061,8 +49707,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			throw e;
 		}
 		onEnd() {}
-	};
-	Xi = class {
+	}, Xi = class {
 		constructor(e = {}) {
 			this.tokenizer = new Ui(e), this.tokenParser = new Yi(e), this.tokenizer.onToken = this.tokenParser.write.bind(this.tokenParser), this.tokenizer.onEnd = () => {
 				this.tokenParser.isEnded || this.tokenParser.end();
@@ -50099,32 +49744,21 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 	(function(e) {
 		e[e.OBJECT = 0] = "OBJECT", e[e.ARRAY = 1] = "ARRAY";
 	})(Zi ||= {});
-	Qi = /[\p{Lu}]/u;
-	$i = /[\p{Ll}]/u;
-	ea = /^[\p{Lu}](?![\p{Lu}])/u;
-	ta = /[_.\- ]+/;
-	na = /([\p{Alpha}\p{N}_]|$)/u;
-	ra = RegExp("^" + ta.source);
-	ia = new RegExp(ta.source + na.source, "gu");
-	aa = new RegExp(String.raw`\d+` + na.source, "gu");
-	oa = (e, t, n, r) => {
+	Qi = /[\p{Lu}]/u, $i = /[\p{Ll}]/u, ea = /^[\p{Lu}](?![\p{Lu}])/u, ta = /[_.\- ]+/, na = /([\p{Alpha}\p{N}_]|$)/u, ra = RegExp("^" + ta.source), ia = new RegExp(ta.source + na.source, "gu"), aa = new RegExp(String.raw`\d+` + na.source, "gu"), oa = (e, t, n, r) => {
 		let i = !1, a = !1, o = !1, s = !1;
 		for (let c = 0; c < e.length; c++) {
 			let l = e[c];
 			s = c > 2 ? e[c - 3] === "-" : !0, i && Qi.test(l) ? (e = e.slice(0, c) + "-" + e.slice(c), i = !1, o = a, a = !0, c++) : a && o && $i.test(l) && (!s || r) ? (e = e.slice(0, c - 1) + "-" + e.slice(c - 1), o = a, a = !1, i = !0) : (i = t(l) === l && n(l) !== l, o = a, a = n(l) === l && t(l) !== l);
 		}
 		return e;
-	};
-	sa = (e, t) => e.replace(ea, (e) => t(e));
-	ca = (e, t, n) => {
+	}, sa = (e, t) => e.replace(ea, (e) => t(e)), ca = (e, t, n) => {
 		let r = "", i = !1, a = !1, o = [...e];
 		for (let e = 0; e < o.length; e++) {
 			let s = o[e], c = Qi.test(s), l = e + 1 < o.length && Qi.test(o[e + 1]);
 			i && /[\p{Alpha}]/u.test(s) ? (r += s, i = !1, a = c) : n && c && (a || l) ? (r += s, a = !0) : /\d/.test(s) ? (r += s, i = !0, a = !1) : ta.test(s) ? (r += s, a = !1) : (r += t(s), i = !1, a = !1);
 		}
 		return r;
-	};
-	la = (e, t, { capitalizeAfterNumber: n }) => {
+	}, la = (e, t, { capitalizeAfterNumber: n }) => {
 		let r = n ? (e, n, r, i) => {
 			let a = i.charAt(r + e.length);
 			return ta.test(a) ? e : n ? e.slice(0, -n.length) + t(n) : e;
@@ -50185,15 +49819,13 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			variadic: c,
 			monadic: l
 		};
-	})))(), 1);
-	fa = class {
+	})))(), 1), fa = class {
 		value;
 		next;
 		constructor(e) {
 			this.value = e;
 		}
-	};
-	pa = class {
+	}, pa = class {
 		#e;
 		#t;
 		#n;
@@ -50229,9 +49861,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		constructor(e) {
 			super(), this.value = e;
 		}
-	};
-	ga = async (e, t) => t(await e);
-	_a = async (e) => {
+	}, ga = async (e, t) => t(await e), _a = async (e) => {
 		let t = await Promise.all(e);
 		if (t[1] === !0) throw new ha(t[0]);
 		return !1;
@@ -50240,8 +49870,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		directory: "isDirectory",
 		file: "isFile"
 	};
-	xa = (e, t) => e === "both" ? t.isFile() || t.isDirectory() : t[ya[e]]();
-	Sa = (e) => e instanceof URL ? (0, node_url.fileURLToPath)(e) : e;
+	xa = (e, t) => e === "both" ? t.isFile() || t.isDirectory() : t[ya[e]](), Sa = (e) => e instanceof URL ? (0, node_url.fileURLToPath)(e) : e;
 	(0, node_util.promisify)(node_child_process.execFile);
 	Ea = Symbol("findUpStop");
 	ja = /* @__PURE__ */ c$1(((e, t) => {
@@ -50335,8 +49964,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			safe: s,
 			unsafe: c
 		};
-	}));
-	Ma = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ma = /* @__PURE__ */ c$1(((e, t) => {
 		var n = "\\\\/", r = `[^${n}]`, i = 0, a = "\\.", o = "\\+", s = "\\?", c = "\\/", l = "(?=.)", u = "[^/]", d = `(?:${c}|$)`, f = `(?:^|${c})`, p = `${a}{1,2}${d}`, m = {
 			DOT_LITERAL: a,
 			PLUS_LITERAL: o,
@@ -50477,8 +50105,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return e === !0 ? h : m;
 			}
 		};
-	}));
-	Na = /* @__PURE__ */ c$1(((e) => {
+	})), Na = /* @__PURE__ */ c$1(((e) => {
 		var { REGEX_BACKSLASH: t, REGEX_REMOVE_BACKSLASH: n, REGEX_SPECIAL_CHARS: r, REGEX_SPECIAL_CHARS_GLOBAL: i } = Ma();
 		e.isObject = (e) => typeof e == "object" && !!e && !Array.isArray(e), e.hasRegexChars = (e) => r.test(e), e.isRegexChar = (t) => t.length === 1 && e.hasRegexChars(t), e.escapeRegex = (e) => e.replace(i, "\\$1"), e.toPosixSlashes = (e) => e.replace(t, "/"), e.isWindows = () => {
 			if (typeof navigator < "u" && navigator.platform) {
@@ -50499,8 +50126,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			let n = e.split(t ? /[\\/]/ : "/"), r = n[n.length - 1];
 			return r === "" ? n[n.length - 2] : r;
 		};
-	}));
-	Pa = /* @__PURE__ */ c$1(((e, t) => {
+	})), Pa = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Na(), { CHAR_ASTERISK: r, CHAR_AT: i, CHAR_BACKWARD_SLASH: a, CHAR_COMMA: o, CHAR_DOT: s, CHAR_EXCLAMATION_MARK: c, CHAR_FORWARD_SLASH: l, CHAR_LEFT_CURLY_BRACE: u, CHAR_LEFT_PARENTHESES: d, CHAR_LEFT_SQUARE_BRACKET: f, CHAR_PLUS: p, CHAR_QUESTION_MARK: m, CHAR_RIGHT_CURLY_BRACE: h, CHAR_RIGHT_PARENTHESES: g, CHAR_RIGHT_SQUARE_BRACKET: _ } = Ma(), v = (e) => e === l || e === a, y = (e) => {
 			e.isPrefix !== !0 && (e.depth = e.isGlobstar ? 1e400 : 1);
 		};
@@ -50650,8 +50276,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 			return oe;
 		};
-	}));
-	Fa = /* @__PURE__ */ c$1(((e, t) => {
+	})), Fa = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Ma(), r = Na(), { MAX_LENGTH: i, POSIX_REGEX_SOURCE: a, REGEX_NON_SPECIAL_CHARS: o, REGEX_SPECIAL_CHARS_BACKREF: s, REPLACEMENTS: c } = n, l = (e, t) => {
 			if (typeof t.expandRange == "function") return t.expandRange(...e, t);
 			e.sort();
@@ -51314,8 +50939,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}, T = w(r.removePrefix(e, x));
 			return T && a.strictSlashes !== !0 && (T += `${u}?`), T;
 		}, t.exports = b;
-	}));
-	Ia = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ia = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Pa(), r = Fa(), i = Na(), a = Ma(), o = (e) => e && typeof e == "object" && !Array.isArray(e), s = (e, t, n = !1) => {
 			if (Array.isArray(e)) {
 				let r = e.map((e) => s(e, t, n));
@@ -51396,8 +51020,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return /$^/;
 			}
 		}, s.constants = a, t.exports = s;
-	}));
-	La = /* @__PURE__ */ c$1(((e, t) => {
+	})), La = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Ia(), r = Na();
 		function i(e, t, i = !1) {
 			return t && (t.windows === null || t.windows === void 0) && (t = {
@@ -51406,9 +51029,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}), n(e, t, i);
 		}
 		Object.assign(i, n), t.exports = i;
-	}));
-	Ra = /* @__PURE__ */ d$2(ja(), 1);
-	za = /* @__PURE__ */ d$2(La(), 1);
+	})), Ra = /* @__PURE__ */ d$2(ja(), 1), za = /* @__PURE__ */ d$2(La(), 1);
 	Ua = (e, t) => e.replace(/\$\{(\w+)(?:(:)?-([^}]*))?\}/g, (e, n, r, i = "") => {
 		let a = t[n];
 		return r ? a || i : a ?? i;
@@ -51417,8 +51038,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		if (!t) return !0;
 		let n = e?.engines?.node;
 		return !n || K.default.satisfies(t, n);
-	};
-	qa = (e, t, n, r) => {
+	}, qa = (e, t, n, r) => {
 		if (!t) return !1;
 		if (!r || !n) return !0;
 		let i = new Date(n), a = typeof r == "function" ? r(e ?? "") ?? 0 : r, o = typeof a == "string" ? pn(a) ?? 0 : a;
@@ -51444,10 +51064,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		patch: () => jo,
 		semver: () => Mo,
 		spawn: () => yo
-	});
-	Xa = () => Promise.resolve().then(() => (init_lib_DQyQ2Yp2(), lib_DQyQ2Yp2_exports)).then((e) => /* @__PURE__ */ d$2(e.default, 1));
-	Qa = async () => (await (Za ??= Xa())).default;
-	$a = /* @__PURE__ */ new Set([
+	}), Xa = () => Promise.resolve().then(() => (init_lib_DQyQ2Yp2(), lib_DQyQ2Yp2_exports)).then((e) => /* @__PURE__ */ d$2(e.default, 1)), Qa = async () => (await (Za ??= Xa())).default, $a = /* @__PURE__ */ new Set([
 		"-",
 		"||",
 		"&&",
@@ -51455,12 +51072,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		"<=",
 		">",
 		">="
-	]);
-	eo = (e) => (0, Oe.parseRange)(e).some((e) => $a.has(e.operator || ""));
-	to = (e) => (0, Oe.parseRange)(e).some((e) => e.operator === "^" || e.operator === "~");
-	no = (e) => !!e && e.trim() === e && !!K.default.valid(e);
-	ro = (e) => e && (!K.default.validRange(e) || Bn(e));
-	io = async (e, t, n, r = {}, i) => {
+	]), eo = (e) => (0, Oe.parseRange)(e).some((e) => $a.has(e.operator || "")), to = (e) => (0, Oe.parseRange)(e).some((e) => e.operator === "^" || e.operator === "~"), no = (e) => !!e && e.trim() === e && !!K.default.valid(e), ro = (e) => e && (!K.default.validRange(e) || Bn(e)), io = async (e, t, n, r = {}, i) => {
 		let a = await Qa(), o = a.pickRegistry(e, r), s = {
 			"user-agent": r.userAgent || `npm-check-updates/${De.version} node/${process.version}`,
 			"ncu-version": De.version,
@@ -51504,8 +51116,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				fullMetadata: !0
 			}, i);
 		}
-	};
-	ao = async (e, t, n) => {
+	}, ao = async (e, t, n) => {
 		let r;
 		try {
 			r = await io(e, [], null, {
@@ -51521,8 +51132,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			"dist-tags": { [t]: r.version },
 			versions: { [r.version]: r }
 		} : null;
-	};
-	oo = ({ packageName: e, currentVersion: t, options: n, versions: r, time: i, filter: a = () => !0, compare: o = Zn }) => {
+	}, oo = ({ packageName: e, currentVersion: t, options: n, versions: r, time: i, filter: a = () => !0, compare: o = Zn }) => {
 		let s = Ja(n), c = K.default.validRange(t) ? K.default.minVersion(t)?.version : null;
 		if (!c) return {
 			targetVersion: null,
@@ -51549,8 +51159,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			targetVersion: d,
 			fallbackVersion: f
 		};
-	};
-	so = ({ packageName: e, currentVersion: t, options: n, time: r, targetVersion: i, fallbackVersion: a, targetBlockedByCooldown: o }) => {
+	}, so = ({ packageName: e, currentVersion: t, options: n, time: r, targetVersion: i, fallbackVersion: a, targetBlockedByCooldown: o }) => {
 		let s = {
 			version: i,
 			...i && r?.[i] ? { time: r[i] } : null
@@ -51573,8 +51182,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return { cooldownInfo: i };
 		}
 		return s;
-	};
-	co = (e, t) => {
+	}, co = (e, t) => {
 		let n = {
 			cafile: (e) => {
 				if (!e) return;
@@ -51661,9 +51269,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			let o = Ua(e, process.env), s = typeof t == "string" ? r[o.replace(/-/g, "").toLowerCase()] === "boolean" ? i(t) : r[o.replace(/-/g, "").toLowerCase()] === "number" ? a(t) : Ua(t, process.env) : t, { [o]: c } = n;
 			return typeof c == "string" ? { [c]: s } : typeof c == "function" ? { ...c(s.toString()) } : { [o.match(/^[a-z]/i) ? ua(o) : o]: s };
 		});
-	};
-	lo = {};
-	uo = (0, da.default)((e) => {
+	}, lo = {}, uo = (0, da.default)((e) => {
 		let t;
 		try {
 			let n = node_fs.default.readFileSync(e, "utf-8");
@@ -51673,16 +51279,14 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			throw e;
 		}
 		return co(t, e);
-	});
-	fo = (e) => {
+	}), fo = (e) => {
 		try {
 			return Ra.default.parse(node_fs.default.readFileSync(e, "utf-8"));
 		} catch (e) {
 			if (e.code === "ENOENT") return {};
 			throw e;
 		}
-	};
-	po = () => {
+	}, po = () => {
 		if (process.env.PREFIX) return process.env.PREFIX;
 		if (process.platform === "win32") return node_path.default.dirname(process.execPath);
 		let e = node_path.default.dirname(node_path.default.dirname(process.execPath));
@@ -51770,8 +51374,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				time: o?.time
 			}
 		};
-	};
-	So = async (e, t, n = {}, r, i, a) => {
+	}, So = async (e, t, n = {}, r, i, a) => {
 		let { packument: o, packageInfo: s } = await xo(e, t, n, r, i), c = oo(s);
 		if (a) {
 			let e = c.targetBlockedByCooldown ? c.fallbackVersion : c.targetVersion;
@@ -51784,8 +51387,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			...s,
 			...c
 		});
-	};
-	Co = async (e, t, n = {}, r) => {
+	}, Co = async (e, t, n = {}, r) => {
 		let i = go({
 			npmConfigUser: { ...lo.findNpmConfig() },
 			npmConfigLocal: r
@@ -51793,17 +51395,14 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		if (K.default.valid(t)) return (await io(e, ["peerDependencies"], null, i, t)).peerDependencies || {};
 		let a = await io(e, ["versions"], null, i), o = K.default.maxSatisfying(Object.keys(a.versions ?? {}), t);
 		return o && a.versions?.[o]?.peerDependencies || {};
-	};
-	wo = async (e, t = {}, n, r) => (await lo.fetchUpgradedPackumentMemo(e, ["dist-tags"], "", {
+	}, wo = async (e, t = {}, n, r) => (await lo.fetchUpgradedPackumentMemo(e, ["dist-tags"], "", {
 		...t,
 		distTag: void 0
-	}, 0, n, r))?.["dist-tags"] || {};
-	To = async (e, t, n = {}, r, i) => (await io(e, ["engines"], null, go({
+	}, 0, n, r))?.["dist-tags"] || {}, To = async (e, t, n = {}, r, i) => (await io(e, ["engines"], null, go({
 		npmConfigUser: { ...lo.findNpmConfig() },
 		npmConfigLocal: r,
 		npmConfigWorkspaceProject: i
-	}, n), t)).engines || {};
-	Eo = async (e = {}) => {
+	}, n), t)).engines || {}, Eo = async (e = {}) => {
 		let { stdout: t, stderr: n, command: r } = await yo(["ls", "--depth=0"], {
 			...e.global ? { global: !0 } : null,
 			...e.prefix ? { prefix: e.prefix } : null
@@ -51812,8 +51411,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			command: r,
 			stderr: n
 		}).dependencies, (e, t) => ({ [e]: t.version || t.required?.version }));
-	};
-	Do = async (e, t, n = {}, r, i) => {
+	}, Do = async (e, t, n = {}, r, i) => {
 		let a = ["dist-tags"];
 		n.cooldown && a.push("time");
 		let o = await lo.fetchUpgradedPackumentMemo(e, a, t, n, 0, r, i), s = o?.["dist-tags"]?.[n.distTag || "latest"];
@@ -51832,8 +51430,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			version: l.version,
 			...f
 		} }) : n.distTag && n.distTag !== "latest" ? {} : So(e, t, n, r, i, "distTag");
-	};
-	Oo = async (e, t, n = {}, r, i) => {
+	}, Oo = async (e, t, n = {}, r, i) => {
 		let a = await Do(e, t, {
 			...n,
 			distTag: "latest"
@@ -51846,8 +51443,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			};
 		}
 		return a;
-	};
-	ko = async (e, t, n = {}, r, i) => {
+	}, ko = async (e, t, n = {}, r, i) => {
 		let a = await lo.fetchUpgradedPackumentMemo(e, ["time", "versions"], t, n, 0, r, i), o = Object.values(a?.versions ?? {}), s = a?.time, c = !s || Object.keys(s).length === 0, l = {
 			packageName: e,
 			currentVersion: t,
@@ -51869,8 +51465,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			...l,
 			...u
 		});
-	};
-	Ao = async (e, t, n = {}, r, i) => {
+	}, Ao = async (e, t, n = {}, r, i) => {
 		let { packageInfo: a } = await xo(e, t, n, r, i), o = oo({
 			...a,
 			filter: er(t, "minor")
@@ -51879,8 +51474,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			...a,
 			...o
 		});
-	};
-	jo = async (e, t, n = {}, r, i) => {
+	}, jo = async (e, t, n = {}, r, i) => {
 		let { packageInfo: a } = await xo(e, t, n, r, i), o = oo({
 			...a,
 			filter: er(t, "patch")
@@ -51889,8 +51483,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			...a,
 			...o
 		});
-	};
-	Mo = async (e, t, n = {}, r, i) => {
+	}, Mo = async (e, t, n = {}, r, i) => {
 		if (eo(t) && !to(t)) return { version: null };
 		let { packageInfo: a } = await xo(e, t, n, r, i), o = oo({
 			...a,
@@ -51900,8 +51493,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			...a,
 			...o
 		});
-	};
-	No = async () => {
+	}, No = async () => {
 		let e = lo.findNpmConfig(), t = e?.minReleaseAge;
 		if (t == null) return null;
 		let n = typeof t == "string" ? pn(t) ?? parseInt(t, 10) : typeof t == "number" ? t : null;
@@ -51920,8 +51512,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return (n) => n === e || t(n);
 			}
 		};
-	};
-	Po = /* @__PURE__ */ l$2({
+	}, Po = /* @__PURE__ */ l$2({
 		default: () => Fo,
 		defaultPrefix: () => Io,
 		distTag: () => Do,
@@ -51943,8 +51534,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		"pm",
 		"-g",
 		"bin"
-	])).stdout) : void 0;
-	Lo = async (e = {}) => {
+	])).stdout) : void 0, Lo = async (e = {}) => {
 		let { stdout: t } = await Fo(["pm", "ls"], {
 			...e.global ? { global: !0 } : null,
 			...e.prefix ? { prefix: e.prefix } : null
@@ -51971,14 +51561,11 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		if (!a || !o) return !1;
 		let [s, c] = await Promise.all([Ro(`${e}@${a}`, void 0, r), Ro(`${e}@${o}`, void 0, r)]), l = s?._npmUser?.name, u = c?._npmUser?.name;
 		return !l || !u ? !1 : l !== u;
-	};
-	Bo = async (e, t, n = {}) => {
+	}, Bo = async (e, t, n = {}) => {
 		let r = await Ro(`${e}@${t}`, void 0, { cwd: n.cwd });
 		if (!r) throw Error(`Could not read the manifest of ${e}@${t} from bun`);
 		return r.peerDependencies || {};
-	};
-	Vo = async (e, t, n = {}) => (await Ro(`${e}@${t}`, void 0, n, { rejectOnError: !0 }))?.engines || {};
-	Ho = /* @__PURE__ */ l$2({
+	}, Vo = async (e, t, n = {}) => (await Ro(`${e}@${t}`, void 0, n, { rejectOnError: !0 }))?.engines || {}, Ho = /* @__PURE__ */ l$2({
 		greatest: () => qo,
 		greatestLevel: () => Jo,
 		latest: () => Ko,
@@ -51986,31 +51573,23 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		newest: () => Qo,
 		patch: () => Xo,
 		semver: () => Zo
-	});
-	Uo = (0, node_util.promisify)(node_child_process.default.execFile);
+	}), Uo = (0, node_util.promisify)(node_child_process.default.execFile);
 	Ko = async (e, t, n) => {
 		let r = await Go(e, t, n);
 		if (!r) return { version: null };
 		let i = n?.pre ? r : r.filter((e) => !nr(e)), a = i[i.length - 1];
 		return { version: a ? vr(t, a) : null };
-	};
-	qo = async (e, t, n) => {
+	}, qo = async (e, t, n) => {
 		let r = await Go(e, t, n);
 		if (!r) return { version: null };
 		let i = r[r.length - 1];
 		return { version: i ? vr(t, i) : null };
-	};
-	Jo = (e) => async (t, n, r = {}) => {
+	}, Jo = (e) => async (t, n, r = {}) => {
 		let i = decodeURIComponent((0, Tn.default)(n).branch).replace(/^semver:/, ""), a = await Go(t, n, r);
 		if (!a) return { version: null };
 		let o = $n(a.map((e) => e.replace(/^v/, "")), i, e);
 		return { version: o ? vr(n, o) : null };
-	};
-	Yo = Jo("minor");
-	Xo = Jo("patch");
-	Zo = async (e, t, n) => ({ version: null });
-	Qo = qo;
-	Q = /* @__PURE__ */ c$1(((e) => {
+	}, Yo = Jo("minor"), Xo = Jo("patch"), Zo = async (e, t, n) => ({ version: null }), Qo = qo, Q = /* @__PURE__ */ c$1(((e) => {
 		var t = Symbol.for("yaml.alias"), n = Symbol.for("yaml.document"), r = Symbol.for("yaml.map"), i = Symbol.for("yaml.pair"), a = Symbol.for("yaml.scalar"), o = Symbol.for("yaml.seq"), s = Symbol.for("yaml.node.type"), c = (e) => !!e && typeof e == "object" && e[s] === t, l = (e) => !!e && typeof e == "object" && e[s] === n, u = (e) => !!e && typeof e == "object" && e[s] === r, d = (e) => !!e && typeof e == "object" && e[s] === i, f = (e) => !!e && typeof e == "object" && e[s] === a, p = (e) => !!e && typeof e == "object" && e[s] === o;
 		function m(e) {
 			if (e && typeof e == "object") switch (e[s]) {
@@ -52029,8 +51608,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return !1;
 		}
 		e.ALIAS = t, e.DOC = n, e.MAP = r, e.NODE_TYPE = s, e.PAIR = i, e.SCALAR = a, e.SEQ = o, e.hasAnchor = (e) => (f(e) || m(e)) && !!e.anchor, e.isAlias = c, e.isCollection = m, e.isDocument = l, e.isMap = u, e.isNode = h, e.isPair = d, e.isScalar = f, e.isSeq = p;
-	}));
-	$o = /* @__PURE__ */ c$1(((e) => {
+	})), $o = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = Symbol("break visit"), r = Symbol("skip children"), i = Symbol("remove node");
 		function a(e, n) {
 			let r = l(n);
@@ -52124,8 +51702,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		}
 		e.visit = a, e.visitAsync = s;
-	}));
-	es = /* @__PURE__ */ c$1(((e) => {
+	})), es = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = $o(), r = {
 			"!": "%21",
 			",": "%2C",
@@ -52215,8 +51792,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			explicit: !1,
 			version: "1.2"
 		}, a.defaultTags = { "!!": "tag:yaml.org,2002:" }, e.Directives = a;
-	}));
-	ts = /* @__PURE__ */ c$1(((e) => {
+	})), ts = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = $o();
 		function r(e) {
 			if (/[\x00-\x19\s,[\]{}]/.test(e)) {
@@ -52259,8 +51835,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			};
 		}
 		e.anchorIsValid = r, e.anchorNames = i, e.createNodeAnchors = o, e.findNewAnchor = a;
-	}));
-	ns = /* @__PURE__ */ c$1(((e) => {
+	})), ns = /* @__PURE__ */ c$1(((e) => {
 		function t(e, n, r, i) {
 			if (i && typeof i == "object") {
 				if (Array.isArray(i)) for (let n = 0, r = i.length; n < r; ++n) {
@@ -52283,8 +51858,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return e.call(n, r, i);
 		}
 		e.applyReviver = t;
-	}));
-	rs = /* @__PURE__ */ c$1(((e) => {
+	})), rs = /* @__PURE__ */ c$1(((e) => {
 		var t = Q();
 		function n(e, r, i) {
 			if (Array.isArray(e)) return e.map((e, t) => n(e, String(t), i));
@@ -52304,8 +51878,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return typeof e == "bigint" && !i?.keep ? Number(e) : e;
 		}
 		e.toJS = n;
-	}));
-	is = /* @__PURE__ */ c$1(((e) => {
+	})), is = /* @__PURE__ */ c$1(((e) => {
 		var t = ns(), n = Q(), r = rs();
 		e.NodeBase = class {
 			constructor(e) {
@@ -52329,8 +51902,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return typeof s == "function" ? t.applyReviver(s, { "": l }, "", l) : l;
 			}
 		};
-	}));
-	as = /* @__PURE__ */ c$1(((e) => {
+	})), as = /* @__PURE__ */ c$1(((e) => {
 		var t = ts(), n = $o(), r = Q(), i = is(), a = rs(), o = class extends i.NodeBase {
 			constructor(e) {
 				super(r.ALIAS), this.source = e, Object.defineProperty(this, "tag", { set() {
@@ -52395,8 +51967,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return 1;
 		}
 		e.Alias = o;
-	}));
-	os$1 = /* @__PURE__ */ c$1(((e) => {
+	})), os$1 = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = is(), r = rs(), i = (e) => !e || typeof e != "function" && typeof e != "object", a = class extends n.NodeBase {
 			constructor(e) {
 				super(t.SCALAR), this.value = e;
@@ -52409,8 +51980,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		};
 		a.BLOCK_FOLDED = "BLOCK_FOLDED", a.BLOCK_LITERAL = "BLOCK_LITERAL", a.PLAIN = "PLAIN", a.QUOTE_DOUBLE = "QUOTE_DOUBLE", a.QUOTE_SINGLE = "QUOTE_SINGLE", e.Scalar = a, e.isScalarValue = i;
-	}));
-	ss = /* @__PURE__ */ c$1(((e) => {
+	})), ss = /* @__PURE__ */ c$1(((e) => {
 		var t = as(), n = Q(), r = os$1(), i = "tag:yaml.org,2002:";
 		function a(e, t, n) {
 			if (t) {
@@ -52449,8 +52019,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return o ? h.tag = o : m.default || (h.tag = m.tag), p && (p.node = h), h;
 		}
 		e.createNode = o;
-	}));
-	cs = /* @__PURE__ */ c$1(((e) => {
+	})), cs = /* @__PURE__ */ c$1(((e) => {
 		var t = ss(), n = Q(), r = is();
 		function i(e, n, r) {
 			let i = r;
@@ -52529,15 +52098,13 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				}
 			}
 		}, e.collectionFromPath = i, e.isEmptyPath = a;
-	}));
-	ls = /* @__PURE__ */ c$1(((e) => {
+	})), ls = /* @__PURE__ */ c$1(((e) => {
 		var t = (e) => e.replace(/^(?!$)(?: $)?/gm, "#");
 		function n(e, t) {
 			return /^\n+$/.test(e) ? e.substring(1) : t ? e.replace(/^(?! *$)/gm, t) : e;
 		}
 		e.indentComment = n, e.lineComment = (e, t, r) => e.endsWith("\n") ? n(r, t) : r.includes("\n") ? "\n" + n(r, t) : (e.endsWith(" ") ? "" : " ") + r, e.stringifyComment = t;
-	}));
-	us = /* @__PURE__ */ c$1(((e) => {
+	})), us = /* @__PURE__ */ c$1(((e) => {
 		var t = "flow", n = "block", r = "quoted";
 		function i(e, t, i = "flow", { indentAtStart: o, lineWidth: s = 80, minContentWidth: c = 20, onFold: l, onOverflow: u } = {}) {
 			if (!s || s < 0) return e;
@@ -52603,8 +52170,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return r;
 		}
 		e.FOLD_BLOCK = n, e.FOLD_FLOW = t, e.FOLD_QUOTED = r, e.foldFlowLines = i;
-	}));
-	ds = /* @__PURE__ */ c$1(((e) => {
+	})), ds = /* @__PURE__ */ c$1(((e) => {
 		var t = os$1(), n = us(), r = (e, t) => ({
 			indentAtStart: t ? e.indent.length : e.indentAtStart,
 			lineWidth: e.options.lineWidth,
@@ -52758,8 +52324,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return h;
 		}
 		e.stringifyString = f;
-	}));
-	fs$1 = /* @__PURE__ */ c$1(((e) => {
+	})), fs$1 = /* @__PURE__ */ c$1(((e) => {
 		var t = ts(), n = Q(), r = ls(), i = ds();
 		function a(e, t) {
 			let n = Object.assign({
@@ -52844,8 +52409,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return u ? n.isScalar(l) || d[0] === "{" || d[0] === "[" ? `${u} ${d}` : `${u}\n${t.indent}${d}` : d;
 		}
 		e.createStringifyContext = a, e.stringify = c;
-	}));
-	ps = /* @__PURE__ */ c$1(((e) => {
+	})), ps = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = os$1(), r = fs$1(), i = ls();
 		function a({ key: e, value: a }, o, s, c) {
 			let { allNullValues: l, doc: u, indent: d, indentStep: f, options: { commentString: p, indentSeq: m, simpleKeys: h } } = o, g = t.isNode(e) && e.comment || null;
@@ -52891,8 +52455,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return b += E + T, o.inFlow ? w && s && s() : C && !w ? b += i.lineComment(b, o.indent, p(C)) : y && c && c(), b;
 		}
 		e.stringifyPair = a;
-	}));
-	ms = /* @__PURE__ */ c$1(((t) => {
+	})), ms = /* @__PURE__ */ c$1(((t) => {
 		var n = p$1("process");
 		function r(e, ...t) {
 			e === "debug" && console.log(...t);
@@ -52901,8 +52464,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			(e === "debug" || e === "warn") && (typeof n.emitWarning == "function" ? n.emitWarning(t) : console.warn(t));
 		}
 		t.debug = r, t.warn = i;
-	}));
-	hs = /* @__PURE__ */ c$1(((e) => {
+	})), hs = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = os$1(), r = "<<", i = {
 			identify: (e) => e === r || typeof e == "symbol" && e.description === r,
 			default: "key",
@@ -52933,8 +52495,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return e && t.isAlias(n) ? n.resolve(e.doc, e) : n;
 		}
 		e.addMergeToJSMap = o, e.isMergeKey = a, e.merge = i;
-	}));
-	gs = /* @__PURE__ */ c$1(((e) => {
+	})), gs = /* @__PURE__ */ c$1(((e) => {
 		var t = ms(), n = hs(), r = fs$1(), i = Q(), a = rs();
 		function o(e, t, { key: r, value: o }) {
 			if (i.isNode(r) && r.addToJSMap) r.addToJSMap(e, t, o);
@@ -52973,8 +52534,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return JSON.stringify(n);
 		}
 		e.addPairToJSMap = o;
-	}));
-	_s = /* @__PURE__ */ c$1(((e) => {
+	})), _s = /* @__PURE__ */ c$1(((e) => {
 		var t = ss(), n = ps(), r = gs(), i = Q();
 		function a(e, n, r) {
 			return new o(t.createNode(e, void 0, r), t.createNode(n, void 0, r));
@@ -52996,8 +52556,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		};
 		e.Pair = o, e.createPair = a;
-	}));
-	vs = /* @__PURE__ */ c$1(((e) => {
+	})), vs = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = fs$1(), r = ls();
 		function i(e, t, n) {
 			return (t.inFlow ?? e.flow ? o : a)(e, t, n);
@@ -53070,8 +52629,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		}
 		e.stringifyCollection = i;
-	}));
-	ys = /* @__PURE__ */ c$1(((e) => {
+	})), ys = /* @__PURE__ */ c$1(((e) => {
 		var t = vs(), n = gs(), r = cs(), i = Q(), a = _s(), o = os$1();
 		function s(e, t) {
 			let n = i.isScalar(t) ? t.value : t;
@@ -53141,8 +52699,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				});
 			}
 		}, e.findPair = s;
-	}));
-	bs = /* @__PURE__ */ c$1(((e) => {
+	})), bs = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = ys();
 		e.map = {
 			collection: "map",
@@ -53154,8 +52711,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			},
 			createNode: (e, t, r) => n.YAMLMap.from(e, t, r)
 		};
-	}));
-	xs = /* @__PURE__ */ c$1(((e) => {
+	})), xs = /* @__PURE__ */ c$1(((e) => {
 		var t = ss(), n = vs(), r = cs(), i = Q(), a = os$1(), o = rs(), s = class extends r.Collection {
 			static get tagName() {
 				return "tag:yaml.org,2002:seq";
@@ -53225,8 +52781,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return t && typeof t == "string" && (t = Number(t)), typeof t == "number" && Number.isInteger(t) && t >= 0 ? t : null;
 		}
 		e.YAMLSeq = s;
-	}));
-	Ss = /* @__PURE__ */ c$1(((e) => {
+	})), Ss = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = xs();
 		e.seq = {
 			collection: "seq",
@@ -53238,8 +52793,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			},
 			createNode: (e, t, r) => n.YAMLSeq.from(e, t, r)
 		};
-	}));
-	Cs = /* @__PURE__ */ c$1(((e) => {
+	})), Cs = /* @__PURE__ */ c$1(((e) => {
 		var t = ds();
 		e.string = {
 			identify: (e) => typeof e == "string",
@@ -53250,8 +52804,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return n = Object.assign({ actualString: !0 }, n), t.stringifyString(e, n, r, i);
 			}
 		};
-	}));
-	ws = /* @__PURE__ */ c$1(((e) => {
+	})), ws = /* @__PURE__ */ c$1(((e) => {
 		var t = os$1(), n = {
 			identify: (e) => e == null,
 			createNode: () => new t.Scalar(null),
@@ -53262,8 +52815,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			stringify: ({ source: e }, t) => typeof e == "string" && n.test.test(e) ? e : t.options.nullStr
 		};
 		e.nullTag = n;
-	}));
-	Ts = /* @__PURE__ */ c$1(((e) => {
+	})), Ts = /* @__PURE__ */ c$1(((e) => {
 		var t = os$1(), n = {
 			identify: (e) => typeof e == "boolean",
 			default: !0,
@@ -53275,8 +52827,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		};
 		e.boolTag = n;
-	}));
-	Es = /* @__PURE__ */ c$1(((e) => {
+	})), Es = /* @__PURE__ */ c$1(((e) => {
 		function t({ format: e, minFractionDigits: t, tag: n, value: r }) {
 			if (typeof r == "bigint") return String(r);
 			let i = typeof r == "number" ? r : Number(r);
@@ -53291,8 +52842,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return a;
 		}
 		e.stringifyNumber = t;
-	}));
-	Ds = /* @__PURE__ */ c$1(((e) => {
+	})), Ds = /* @__PURE__ */ c$1(((e) => {
 		var t = os$1(), n = Es(), r = {
 			identify: (e) => typeof e == "number",
 			default: !0,
@@ -53323,8 +52873,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return isFinite(t) ? t.toExponential() : n.stringifyNumber(e);
 			}
 		}, e.floatNaN = r;
-	}));
-	Os = /* @__PURE__ */ c$1(((e) => {
+	})), Os = /* @__PURE__ */ c$1(((e) => {
 		var t = Es(), n = (e) => typeof e == "bigint" || Number.isInteger(e), r = (e, t, n, { intAsBigInt: r }) => r ? BigInt(e) : parseInt(e.substring(t), n);
 		function i(e, r, i) {
 			let { value: a } = e;
@@ -53354,8 +52903,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			resolve: (e, t, n) => r(e, 2, 8, n),
 			stringify: (e) => i(e, 8, "0o")
 		};
-	}));
-	ks = /* @__PURE__ */ c$1(((e) => {
+	})), ks = /* @__PURE__ */ c$1(((e) => {
 		var t = bs(), n = ws(), r = Ss(), i = Cs(), a = Ts(), o = Ds(), s = Os();
 		e.schema = [
 			t.map,
@@ -53370,8 +52918,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			o.floatExp,
 			o.float
 		];
-	}));
-	As = /* @__PURE__ */ c$1(((e) => {
+	})), As = /* @__PURE__ */ c$1(((e) => {
 		var t = os$1(), n = bs(), r = Ss();
 		function i(e) {
 			return typeof e == "bigint" || Number.isInteger(e);
@@ -53426,8 +52973,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return t(`Unresolved plain scalar ${JSON.stringify(e)}`), e;
 			}
 		});
-	}));
-	js = /* @__PURE__ */ c$1(((t) => {
+	})), js = /* @__PURE__ */ c$1(((t) => {
 		var n = p$1("buffer"), r = os$1(), i = ds();
 		t.binary = {
 			identify: (e) => e instanceof Uint8Array,
@@ -53463,8 +53009,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				}, o, s, c);
 			}
 		};
-	}));
-	Ms = /* @__PURE__ */ c$1(((e) => {
+	})), Ms = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = _s(), r = os$1(), i = xs();
 		function a(e, i) {
 			if (t.isSeq(e)) for (let a = 0; a < e.items.length; ++a) {
@@ -53512,8 +53057,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			createNode: o
 		};
 		e.createPairs = o, e.pairs = s, e.resolvePairs = a;
-	}));
-	Ns = /* @__PURE__ */ c$1(((e) => {
+	})), Ns = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = rs(), r = ys(), i = xs(), a = Ms(), o = class e extends i.YAMLSeq {
 			constructor() {
 				super(), this.add = r.YAMLMap.prototype.add.bind(this), this.delete = r.YAMLMap.prototype.delete.bind(this), this.get = r.YAMLMap.prototype.get.bind(this), this.has = r.YAMLMap.prototype.has.bind(this), this.set = r.YAMLMap.prototype.set.bind(this), this.tag = e.tag;
@@ -53549,8 +53093,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			createNode: (e, t, n) => o.from(e, t, n)
 		};
 		e.YAMLOMap = o, e.omap = s;
-	}));
-	Ps = /* @__PURE__ */ c$1(((e) => {
+	})), Ps = /* @__PURE__ */ c$1(((e) => {
 		var t = os$1();
 		function n({ value: e, source: t }, n) {
 			return t && (e ? r : i).test.test(t) ? t : e ? n.options.trueStr : n.options.falseStr;
@@ -53571,8 +53114,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			stringify: n
 		};
 		e.falseTag = i, e.trueTag = r;
-	}));
-	Fs = /* @__PURE__ */ c$1(((e) => {
+	})), Fs = /* @__PURE__ */ c$1(((e) => {
 		var t = os$1(), n = Es(), r = {
 			identify: (e) => typeof e == "number",
 			default: !0,
@@ -53607,8 +53149,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return isFinite(t) ? t.toExponential() : n.stringifyNumber(e);
 			}
 		}, e.floatNaN = r;
-	}));
-	Is = /* @__PURE__ */ c$1(((e) => {
+	})), Is = /* @__PURE__ */ c$1(((e) => {
 		var t = Es(), n = (e) => typeof e == "bigint" || Number.isInteger(e);
 		function r(e, t, n, { intAsBigInt: r }) {
 			let i = e[0];
@@ -53669,8 +53210,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			stringify: (e) => i(e, 16, "0x")
 		};
 		e.int = s, e.intBin = a, e.intHex = c, e.intOct = o;
-	}));
-	Ls = /* @__PURE__ */ c$1(((e) => {
+	})), Ls = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = _s(), r = ys(), i = class e extends r.YAMLMap {
 			constructor(t) {
 				super(t), this.tag = e.tag;
@@ -53719,8 +53259,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		};
 		e.YAMLSet = i, e.set = a;
-	}));
-	Rs = /* @__PURE__ */ c$1(((e) => {
+	})), Rs = /* @__PURE__ */ c$1(((e) => {
 		var t = Es();
 		function n(e, t) {
 			let n = e[0], r = n === "-" || n === "+" ? e.substring(1) : e, i = (e) => t ? BigInt(e) : Number(e), a = r.replace(/_/g, "").split(":").reduce((e, t) => e * i(60) + i(t), i(0));
@@ -53769,8 +53308,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			stringify: ({ value: e }) => e?.toISOString().replace(/(T00:00:00)?\.000Z$/, "") ?? ""
 		};
 		e.floatTime = a, e.intTime = i, e.timestamp = o;
-	}));
-	zs = /* @__PURE__ */ c$1(((e) => {
+	})), zs = /* @__PURE__ */ c$1(((e) => {
 		var t = bs(), n = ws(), r = Ss(), i = Cs(), a = js(), o = Ps(), s = Fs(), c = Is(), l = hs(), u = Ns(), d = Ms(), f = Ls(), p = Rs();
 		e.schema = [
 			t.map,
@@ -53795,8 +53333,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			p.floatTime,
 			p.timestamp
 		];
-	}));
-	Bs = /* @__PURE__ */ c$1(((e) => {
+	})), Bs = /* @__PURE__ */ c$1(((e) => {
 		var t = bs(), n = ws(), r = Ss(), i = Cs(), a = Ts(), o = Ds(), s = Os(), c = ks(), l = As(), u = js(), d = hs(), f = Ns(), p = Ms(), m = zs(), h = Ls(), g = Rs(), _ = /* @__PURE__ */ new Map([
 			["core", c.schema],
 			["failsafe", [
@@ -53826,13 +53363,6 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			seq: r.seq,
 			set: h.set,
 			timestamp: g.timestamp
-		}, y = {
-			"tag:yaml.org,2002:binary": u.binary,
-			"tag:yaml.org,2002:merge": d.merge,
-			"tag:yaml.org,2002:omap": f.omap,
-			"tag:yaml.org,2002:pairs": p.pairs,
-			"tag:yaml.org,2002:set": h.set,
-			"tag:yaml.org,2002:timestamp": g.timestamp
 		};
 		function b(e, t, n) {
 			let r = _.get(t);
@@ -53856,9 +53386,15 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return e.includes(n) || e.push(n), e;
 			}, []);
 		}
-		e.coreKnownTags = y, e.getTags = b;
-	}));
-	Vs = /* @__PURE__ */ c$1(((e) => {
+		e.coreKnownTags = {
+			"tag:yaml.org,2002:binary": u.binary,
+			"tag:yaml.org,2002:merge": d.merge,
+			"tag:yaml.org,2002:omap": f.omap,
+			"tag:yaml.org,2002:pairs": p.pairs,
+			"tag:yaml.org,2002:set": h.set,
+			"tag:yaml.org,2002:timestamp": g.timestamp
+		}, e.getTags = b;
+	})), Vs = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = bs(), r = Ss(), i = Cs(), a = Bs(), o = (e, t) => e.key < t.key ? -1 : +(e.key > t.key);
 		e.Schema = class e {
 			constructor({ compat: e, customTags: s, merge: c, resolveKnownTags: l, schema: u, sortMapEntries: d, toStringDefaults: f }) {
@@ -53869,8 +53405,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return t.tags = this.tags.slice(), t;
 			}
 		};
-	}));
-	Hs = /* @__PURE__ */ c$1(((e) => {
+	})), Hs = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = fs$1(), r = ls();
 		function i(e, i) {
 			let a = [], o = i.directives === !0;
@@ -53909,9 +53444,13 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return a.join("\n") + "\n";
 		}
 		e.stringifyDocument = i;
-	}));
-	Us = /* @__PURE__ */ c$1(((e) => {
-		var t = as(), n = cs(), r = Q(), i = _s(), a = rs(), o = Vs(), s = Hs(), c = ts(), l = ns(), u = ss(), d = es(), f = class e {
+	})), Us = /* @__PURE__ */ c$1(((e) => {
+		var t = as(), n = cs(), r = Q(), i = _s(), a = rs(), o = Vs(), s = Hs(), c = ts(), l = ns(), u = ss(), d = es();
+		function p(e) {
+			if (r.isCollection(e)) return !0;
+			throw Error("Expected a YAML collection as document contents");
+		}
+		e.Document = class e {
 			constructor(e, t, n) {
 				this.commentBefore = null, this.comment = null, this.errors = [], this.warnings = [], Object.defineProperty(this, r.NODE_TYPE, { value: r.DOC });
 				let i = null;
@@ -54051,13 +53590,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return s.stringifyDocument(this, e);
 			}
 		};
-		function p(e) {
-			if (r.isCollection(e)) return !0;
-			throw Error("Expected a YAML collection as document contents");
-		}
-		e.Document = f;
-	}));
-	Ws = /* @__PURE__ */ c$1(((e) => {
+	})), Ws = /* @__PURE__ */ c$1(((e) => {
 		var t = class extends Error {
 			constructor(e, t, n, r) {
 				super(), this.name = e, this.code = n, this.message = r, this.pos = t;
@@ -54092,8 +53625,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				n.message += `:\n\n${o}\n${s}\n`;
 			}
 		};
-	}));
-	Gs = /* @__PURE__ */ c$1(((e) => {
+	})), Gs = /* @__PURE__ */ c$1(((e) => {
 		function t(e, { flow: t, indicator: n, next: r, offset: i, onError: a, parentIndent: o, startOnNewline: s }) {
 			let c = !1, l = s, u = s, d = "", f = "", p = !1, m = !1, h = null, g = null, _ = null, v = null, y = null, b = null, x = null;
 			for (let i of e) switch (m &&= (i.type !== "space" && i.type !== "newline" && i.type !== "comma" && a(i.offset, "MISSING_CHAR", "Tags and anchors must be separated from the next token by white space"), !1), h &&= (l && i.type !== "comment" && i.type !== "newline" && a(h, "TAB_AS_INDENT", "Tabs are not allowed as indentation"), null), i.type) {
@@ -54139,8 +53671,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			};
 		}
 		e.resolveProps = t;
-	}));
-	Ks = /* @__PURE__ */ c$1(((e) => {
+	})), Ks = /* @__PURE__ */ c$1(((e) => {
 		function t(e) {
 			if (!e) return null;
 			switch (e.type) {
@@ -54166,8 +53697,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		}
 		e.containsNewline = t;
-	}));
-	qs = /* @__PURE__ */ c$1(((e) => {
+	})), qs = /* @__PURE__ */ c$1(((e) => {
 		var t = Ks();
 		function n(e, n, r) {
 			if (n?.type === "flow-collection") {
@@ -54176,8 +53706,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		}
 		e.flowIndentCheck = n;
-	}));
-	Js = /* @__PURE__ */ c$1(((e) => {
+	})), Js = /* @__PURE__ */ c$1(((e) => {
 		var t = Q();
 		function n(e, n, r) {
 			let { uniqueKeys: i } = e.options;
@@ -54186,8 +53715,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return n.some((e) => a(e.key, r));
 		}
 		e.mapIncludes = n;
-	}));
-	Ys = /* @__PURE__ */ c$1(((e) => {
+	})), Ys = /* @__PURE__ */ c$1(((e) => {
 		var t = _s(), n = ys(), r = Gs(), i = Ks(), a = qs(), o = Js(), s = "All mapping items must start at the same column";
 		function c({ composeNode: e, composeEmptyNode: c }, l, u, d, f) {
 			let p = new ((f?.nodeClass) ?? n.YAMLMap)(l.schema);
@@ -54239,8 +53767,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			], p;
 		}
 		e.resolveBlockMap = c;
-	}));
-	Xs = /* @__PURE__ */ c$1(((e) => {
+	})), Xs = /* @__PURE__ */ c$1(((e) => {
 		var t = xs(), n = Gs(), r = qs();
 		function i({ composeNode: e, composeEmptyNode: i }, a, o, s, c) {
 			let l = new ((c?.nodeClass) ?? t.YAMLSeq)(a.schema);
@@ -54272,8 +53799,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			], l;
 		}
 		e.resolveBlockSeq = i;
-	}));
-	Zs = /* @__PURE__ */ c$1(((e) => {
+	})), Zs = /* @__PURE__ */ c$1(((e) => {
 		function t(e, t, n, r) {
 			let i = "";
 			if (e) {
@@ -54304,8 +53830,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			};
 		}
 		e.resolveEnd = t;
-	}));
-	Qs = /* @__PURE__ */ c$1(((e) => {
+	})), Qs = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = _s(), r = ys(), i = xs(), a = Zs(), o = Gs(), s = Ks(), c = Js(), l = "Block collections are not allowed within flow collections", u = (e) => e && (e.type === "block-map" || e.type === "block-seq");
 		function d({ composeNode: e, composeEmptyNode: d }, f, p, m, h) {
 			let g = p.start.source === "{", _ = g ? "flow map" : "flow sequence", v = new ((h?.nodeClass) ?? (g ? r.YAMLMap : i.YAMLSeq))(f.schema);
@@ -54414,8 +53939,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return v;
 		}
 		e.resolveFlowCollection = d;
-	}));
-	$s = /* @__PURE__ */ c$1(((e) => {
+	})), $s = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = os$1(), r = ys(), i = xs(), a = Ys(), o = Xs(), s = Qs();
 		function c(e, t, n, r, i, c) {
 			let l = n.type === "block-map" ? a.resolveBlockMap(e, t, n, r, c) : n.type === "block-seq" ? o.resolveBlockSeq(e, t, n, r, c) : s.resolveFlowCollection(e, t, n, r, c), u = l.constructor;
@@ -54439,8 +53963,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return g.range = m.range, g.tag = d, p?.format && (g.format = p.format), g;
 		}
 		e.composeCollection = l;
-	}));
-	ec = /* @__PURE__ */ c$1(((e) => {
+	})), ec = /* @__PURE__ */ c$1(((e) => {
 		var t = os$1();
 		function n(e, n, a) {
 			let o = n.offset, s = r(n, e.options.strict, a);
@@ -54566,8 +54089,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return i;
 		}
 		e.resolveBlockScalar = n;
-	}));
-	tc = /* @__PURE__ */ c$1(((e) => {
+	})), tc = /* @__PURE__ */ c$1(((e) => {
 		var t = os$1(), n = Zs();
 		function r(e, r, o) {
 			let { offset: c, type: l, source: u, end: d } = e, f, p, m = (e, t, n) => o(c + e, t, n);
@@ -54711,8 +54233,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		}
 		e.resolveFlowScalar = r;
-	}));
-	nc = /* @__PURE__ */ c$1(((e) => {
+	})), nc = /* @__PURE__ */ c$1(((e) => {
 		var t = Q(), n = os$1(), r = ec(), i = tc();
 		function a(e, a, c, l) {
 			let { value: u, type: d, comment: f, range: p } = a.type === "block-scalar" ? r.resolveBlockScalar(e, a, l) : i.resolveFlowScalar(a, e.options.strict, l), m = c ? e.directives.tagName(c.source, (e) => l(c, "TAG_RESOLVE_FAILED", e)) : null, h;
@@ -54750,8 +54271,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return s;
 		}
 		e.composeScalar = a;
-	}));
-	rc = /* @__PURE__ */ c$1(((e) => {
+	})), rc = /* @__PURE__ */ c$1(((e) => {
 		function t(e, t, n) {
 			if (t) {
 				n ??= t.length;
@@ -54771,8 +54291,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return e;
 		}
 		e.emptyScalarPosition = t;
-	}));
-	ic = /* @__PURE__ */ c$1(((e) => {
+	})), ic = /* @__PURE__ */ c$1(((e) => {
 		var t = as(), n = Q(), r = $s(), i = nc(), a = Zs(), o = rc(), s = {
 			composeNode: c,
 			composeEmptyNode: l
@@ -54822,8 +54341,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			], l.comment && (s.comment = l.comment), s;
 		}
 		e.composeEmptyNode = l, e.composeNode = c;
-	}));
-	ac = /* @__PURE__ */ c$1(((e) => {
+	})), ac = /* @__PURE__ */ c$1(((e) => {
 		var t = Us(), n = ic(), r = Zs(), i = Gs();
 		function a(e, a, { offset: o, start: s, value: c, end: l }, u) {
 			let d = Object.assign({ _directives: a }, e), f = new t.Document(void 0, d), p = {
@@ -54849,8 +54367,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			], f;
 		}
 		e.composeDoc = a;
-	}));
-	oc = /* @__PURE__ */ c$1(((t) => {
+	})), oc = /* @__PURE__ */ c$1(((t) => {
 		var n = p$1("process"), r = es(), i = Us(), a = Ws(), o = Q(), s = ac(), c = Zs();
 		function l(e) {
 			if (typeof e == "number") return [e, e + 1];
@@ -54971,8 +54488,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				}
 			}
 		};
-	}));
-	sc = /* @__PURE__ */ c$1(((e) => {
+	})), sc = /* @__PURE__ */ c$1(((e) => {
 		var t = ec(), n = tc(), r = Ws(), i = ds();
 		function a(e, i = !0, a) {
 			if (e) {
@@ -55180,8 +54696,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		}
 		e.createScalarToken = o, e.resolveAsScalar = a, e.setScalarValue = s;
-	}));
-	cc = /* @__PURE__ */ c$1(((e) => {
+	})), cc = /* @__PURE__ */ c$1(((e) => {
 		var t = (e) => "type" in e ? n(e) : r(e);
 		function n(e) {
 			switch (e.type) {
@@ -55221,8 +54736,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return i && (a += n(i)), a;
 		}
 		e.stringify = t;
-	}));
-	lc = /* @__PURE__ */ c$1(((e) => {
+	})), lc = /* @__PURE__ */ c$1(((e) => {
 		var t = Symbol("break visit"), n = Symbol("skip children"), r = Symbol("remove item");
 		function i(e, t) {
 			"type" in e && e.type === "document" && (e = {
@@ -55261,8 +54775,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return typeof o == "function" ? o(n, e) : o;
 		}
 		e.visit = i;
-	}));
-	uc = /* @__PURE__ */ c$1(((e) => {
+	})), uc = /* @__PURE__ */ c$1(((e) => {
 		var t = sc(), n = cc(), r = lc(), i = "﻿", a = "", o = "", s = "", c = (e) => !!e && "items" in e, l = (e) => !!e && (e.type === "scalar" || e.type === "single-quoted-scalar" || e.type === "double-quoted-scalar" || e.type === "block-scalar");
 		/* istanbul ignore next */
 		function u(e) {
@@ -55310,8 +54823,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return null;
 		}
 		e.createScalarToken = t.createScalarToken, e.resolveAsScalar = t.resolveAsScalar, e.setScalarValue = t.setScalarValue, e.stringify = n.stringify, e.visit = r.visit, e.BOM = i, e.DOCUMENT = a, e.FLOW_END = o, e.SCALAR = s, e.isCollection = c, e.isScalar = l, e.prettyToken = u, e.tokenType = d;
-	}));
-	dc = /* @__PURE__ */ c$1(((e) => {
+	})), dc = /* @__PURE__ */ c$1(((e) => {
 		var t = uc();
 		function n(e) {
 			switch (e) {
@@ -55642,8 +55154,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return yield* this.pushToIndex(t, !1);
 			}
 		};
-	}));
-	fc = /* @__PURE__ */ c$1(((e) => {
+	})), fc = /* @__PURE__ */ c$1(((e) => {
 		e.LineCounter = class {
 			constructor() {
 				this.lineStarts = [], this.addNewLine = (e) => this.lineStarts.push(e), this.linePos = (e) => {
@@ -55668,8 +55179,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				};
 			}
 		};
-	}));
-	pc = /* @__PURE__ */ c$1(((t) => {
+	})), pc = /* @__PURE__ */ c$1(((t) => {
 		var n = p$1("process"), r = uc(), i = dc();
 		function a(e, t) {
 			for (let n = 0; n < e.length; ++n) if (e[n].type === t) return !0;
@@ -56344,8 +55854,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				}
 			}
 		};
-	}));
-	mc = /* @__PURE__ */ c$1(((e) => {
+	})), mc = /* @__PURE__ */ c$1(((e) => {
 		var t = oc(), n = Us(), r = Ws(), i = ms(), a = Q(), o = fc(), s = pc();
 		function c(e) {
 			let t = e.prettyErrors !== !1;
@@ -56392,12 +55901,10 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return a.isDocument(e) && !i ? e.toString(r) : new n.Document(e, i, r).toString(r);
 		}
 		e.parse = d, e.parseAllDocuments = l, e.parseDocument = u, e.stringify = f;
-	}));
-	hc = /* @__PURE__ */ c$1(((e) => {
+	})), hc = /* @__PURE__ */ c$1(((e) => {
 		var t = oc(), n = Us(), r = Vs(), i = Ws(), a = as(), o = Q(), s = _s(), c = os$1(), l = ys(), u = xs(), d = uc(), f = dc(), p = fc(), m = pc(), h = mc(), g = $o();
 		e.Composer = t.Composer, e.Document = n.Document, e.Schema = r.Schema, e.YAMLError = i.YAMLError, e.YAMLParseError = i.YAMLParseError, e.YAMLWarning = i.YAMLWarning, e.Alias = a.Alias, e.isAlias = o.isAlias, e.isCollection = o.isCollection, e.isDocument = o.isDocument, e.isMap = o.isMap, e.isNode = o.isNode, e.isPair = o.isPair, e.isScalar = o.isScalar, e.isSeq = o.isSeq, e.Pair = s.Pair, e.Scalar = c.Scalar, e.YAMLMap = l.YAMLMap, e.YAMLSeq = u.YAMLSeq, e.CST = d, e.Lexer = f.Lexer, e.LineCounter = p.LineCounter, e.Parser = m.Parser, e.parse = h.parse, e.parseAllDocuments = h.parseAllDocuments, e.parseDocument = h.parseDocument, e.stringify = h.stringify, e.visit = g.visit, e.visitAsync = g.visitAsync;
-	}));
-	gc = /* @__PURE__ */ l$2({
+	})), gc = /* @__PURE__ */ l$2({
 		default: () => Lc,
 		defaultPrefix: () => bo,
 		distTag: () => zc,
@@ -56416,13 +55923,10 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		semver: () => Gc,
 		spawn: () => Lc,
 		usesAddCommand: () => !0
-	});
-	_c = hc();
-	vc = (e) => {
+	}), _c = hc(), vc = (e) => {
 		let t = typeof e == "number" ? e : typeof e == "string" && e.trim() !== "" ? Number(e) : NaN;
 		return typeof t == "number" && !isNaN(t) && t >= 0 ? t : void 0;
-	};
-	yc = (e) => {
+	}, yc = (e) => {
 		if (Array.isArray(e)) return e.filter((e) => typeof e == "string");
 		if (typeof e == "string") {
 			let t = e.trim();
@@ -56433,20 +55937,17 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return t === "" ? [] : [t];
 		}
 		return [];
-	};
-	bc = (e) => ({
+	}, bc = (e) => ({
 		minimumReleaseAge: vc(e.minimumReleaseAge ?? e["minimum-release-age"]),
 		minimumReleaseAgeExclude: yc(e.minimumReleaseAgeExclude ?? e["minimum-release-age-exclude"])
-	});
-	xc = () => {
+	}), xc = () => {
 		if (process.env.XDG_CONFIG_HOME) return node_path.default.join(process.env.XDG_CONFIG_HOME, "pnpm");
 		if (process.platform === "win32") {
 			let e = process.env.LOCALAPPDATA || node_path.default.join(node_os.default.homedir(), "AppData", "Local");
 			return node_path.default.join(e, "pnpm", "config");
 		}
 		return process.platform === "darwin" ? node_path.default.join(node_os.default.homedir(), "Library", "Preferences", "pnpm") : node_path.default.join(node_os.default.homedir(), ".config", "pnpm");
-	};
-	Sc = (0, da.default)(async (e, t) => {
+	}, Sc = (0, da.default)(async (e, t) => {
 		let n;
 		try {
 			n = await node_fs_promises.default.readFile(e, "utf-8");
@@ -56458,20 +55959,17 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		} catch {
 			return null;
 		}
-	});
-	Cc = async (e, t) => {
+	}), Cc = async (e, t) => {
 		let n = await Sc(e, t);
 		return n ? bc(n) : null;
-	};
-	wc = async () => {
+	}, wc = async () => {
 		try {
 			let { stdout: e } = await Ai("pnpm", ["--version"]), t = Number.parseInt(e.trim(), 10);
 			return Number.isNaN(t) ? null : t;
 		} catch {
 			return null;
 		}
-	};
-	Tc = async (e = {}) => {
+	}, Tc = async (e = {}) => {
 		let { pnpmMajorVersion: t, cwd: n } = e, r = xc(), i = await ka("pnpm-workspace.yaml", { cwd: n }), a = node_path.default.join(r, "config.yaml"), s = node_path.default.join(r, "rc"), c = t;
 		if (c === void 0) {
 			let [e, t] = await Promise.all([Qt(a), Qt(s)]);
@@ -56482,9 +55980,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			minimumReleaseAge: d,
 			minimumReleaseAgeExclude: [...new Set(u.flatMap((e) => e?.minimumReleaseAgeExclude ?? []))]
 		};
-	};
-	Ec = /\$\{[^}]*\}/;
-	Dc = (e, t) => {
+	}, Ec = /\$\{[^}]*\}/, Dc = (e, t) => {
 		let n = e?.registries, r = typeof n == "object" && n && !Array.isArray(n) ? n : {};
 		return q({
 			default: e?.registry,
@@ -56494,8 +55990,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			let r = t ? Ua(n, process.env) : n;
 			return r.trim() === "" || Ec.test(r) ? null : { [e]: r };
 		});
-	};
-	Oc = async (e) => {
+	}, Oc = async (e) => {
 		let [t, n] = await Promise.all([e ? Sc(e, "yaml") : null, Sc(node_path.default.join(xc(), "config.yaml"), "yaml")]), { default: r, ...i } = {
 			...Dc(n, !0),
 			...Dc(t, !1)
@@ -56504,13 +55999,10 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			default: r,
 			scoped: i
 		};
-	};
-	kc = async (e = {}) => Oc(await ka("pnpm-workspace.yaml", { cwd: e.cwd }));
-	Ac = (e, t, n) => q(mo(e, {
+	}, kc = async (e = {}) => Oc(await ka("pnpm-workspace.yaml", { cwd: e.cwd })), Ac = (e, t, n) => q(mo(e, {
 		command: t,
 		stderr: n
-	})[0]?.dependencies || {}, (e, { version: t }) => ({ [e]: t }));
-	jc = async (e = {}) => {
+	})[0]?.dependencies || {}, (e, { version: t }) => ({ [e]: t })), jc = async (e = {}) => {
 		if (!e.global) return Eo(e);
 		let { stdout: t, stderr: n, command: r } = await Ai("pnpm", [
 			"ls",
@@ -56518,16 +56010,13 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			"--json"
 		]);
 		return Ac(t, r, n);
-	};
-	Mc = (0, da.default)(async (e) => {
+	}, Mc = (0, da.default)(async (e) => {
 		let t = node_path.default.join(e, ".npmrc"), n = await node_fs_promises.default.readFile(t, "utf-8").catch(() => null);
 		return n == null ? null : co(Ra.default.parse(n), e);
-	});
-	Nc = async (e, t) => {
+	}), Nc = async (e, t) => {
 		let n = await Mc(t);
 		return n == null ? {} : (Y(e, `\nUsing pnpm workspace config at ${node_path.default.join(t, ".npmrc")}:`, "verbose"), n);
-	};
-	Pc = (0, da.default)(async (e) => {
+	}, Pc = (0, da.default)(async (e) => {
 		let t = await ka("pnpm-workspace.yaml", { cwd: e.cwd }), n = t ? node_path.default.dirname(t) : void 0, [r, { default: i, scoped: a }] = await Promise.all([n ? Nc(e, n) : {}, Oc(t)]), s = {
 			...q(a, (e, t) => ({ [`${e}:registry`]: t })),
 			...i ? { registry: i } : null
@@ -56536,12 +56025,10 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			registries: s,
 			workspaceNpmrc: r
 		};
-	});
-	Fc = (e) => async (t, n, r = {}) => {
+	}), Fc = (e) => async (t, n, r = {}) => {
 		let { registries: i, workspaceNpmrc: a } = await Pc(r);
 		return e(t, n, r, i, a);
-	};
-	Ic = (e, t) => [
+	}, Ic = (e, t) => [
 		...t.global ? ["global"] : [],
 		...Array.isArray(e) ? e : [e],
 		...t.prefix ? [`--prefix=${t.prefix}`] : []
@@ -56549,24 +56036,12 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 	Rc = (e) => async (...t) => {
 		let n = t.slice(0, e.length), r = t[e.length] ?? {}, { registries: i, workspaceNpmrc: a } = await Pc(r);
 		return e(...n, r, i, a);
-	};
-	zc = Fc(Do);
-	Bc = Fc(So);
-	Vc = Fc(Oo);
-	Hc = Fc(Ao);
-	Uc = Fc(ko);
-	Wc = Fc(jo);
-	Gc = Fc(Mo);
-	Kc = Rc(wo);
-	qc = Rc(To);
-	Jc = Rc(_o);
-	Yc = {
+	}, zc = Fc(Do), Bc = Fc(So), Vc = Fc(Oo), Hc = Fc(Ao), Uc = Fc(ko), Wc = Fc(jo), Gc = Fc(Mo), Kc = Rc(wo), qc = Rc(To), Jc = Rc(_o), Yc = {
 		buildArgs: Ic,
 		getPnpmWorkspaceMinimumReleaseAge: Tc,
 		getPnpmWorkspaceRegistries: kc,
 		parseList: Ac
-	};
-	Xc = async (e) => {
+	}, Xc = async (e) => {
 		let t = await Tc({ cwd: e.cwd });
 		return t == null ? null : {
 			days: t.minimumReleaseAge / 1440,
@@ -56575,9 +56050,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			excludeLabel: "excluded pattern"
 		};
 	};
-	Zc = /* @__PURE__ */ l$2({ latest: () => el });
-	Qc = (e) => e && e.startsWith("http://") || e.startsWith("https://");
-	$c = (0, da.default)(async (e) => {
+	Zc = /* @__PURE__ */ l$2({ latest: () => el }), Qc = (e) => e && e.startsWith("http://") || e.startsWith("https://"), $c = (0, da.default)(async (e) => {
 		let t = e.registry, n;
 		if (Qc(t)) n = await (await fetch(t)).text();
 		else try {
@@ -56586,9 +56059,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			$(e, `\nThe specified static registry file does not exist: ${e.registry}`);
 		}
 		return JSON.parse(n);
-	});
-	el = async (e, t, n) => ({ version: (await $c(n || {}))[e] || null });
-	tl = /* @__PURE__ */ l$2({
+	}), el = async (e, t, n) => ({ version: (await $c(n || {}))[e] || null }), tl = /* @__PURE__ */ l$2({
 		default: () => ll,
 		defaultPrefix: () => ul,
 		distTag: () => pl,
@@ -56609,8 +56080,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		spawn: () => ll,
 		usesAddCommand: () => !0,
 		yarnApi: () => Tl
-	});
-	nl = (e) => (t, n) => {
+	}), nl = (e) => (t, n) => {
 		if (n.npmAuthToken) {
 			let r = n.npmRegistryServer ? Ua(n.npmRegistryServer, process.env) : e[`@${t}:registry`];
 			if (r) {
@@ -56619,8 +56089,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		}
 		return null;
-	};
-	rl = (e, t) => t.npmRegistryServer ? { [`@${e}:registry`]: Ua(t.npmRegistryServer, process.env) } : null;
+	}, rl = (e, t) => t.npmRegistryServer ? { [`@${e}:registry`]: Ua(t.npmRegistryServer, process.env) } : null;
 	al = (0, da.default)(async (e) => {
 		let t = await il(e), n = node_path.default.join(node_os.default.homedir(), ".yarnrc.yml"), r = typeof t == "string" && await Qt(t), i = await Qt(n), a = r ? await node_fs_promises.default.readFile(t, "utf-8") : "", l = i ? await node_fs_promises.default.readFile(n, "utf-8") : "", u = (0, _c.parse)(a), d = (0, _c.parse)(l), f = {
 			...q(d?.npmScopes || {}, rl),
@@ -56631,8 +56100,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			...q(d?.npmScopes || {}, nl(f)),
 			...q(u?.npmScopes || {}, nl(f))
 		}, r && (Y(e, `\nUsing local yarn config at ${t}:`, "verbose"), Y(e, u, "verbose")), i && (Y(e, `\nUsing user yarn config at ${n}:`, "verbose"), Y(e, d, "verbose")), Object.keys(f).length > 0 && (Y(e, "\nMerged yarn config in npm format:", "verbose"), Y(e, f, "verbose")), f;
-	});
-	ol = (0, da.default)(async (e) => {
+	}), ol = (0, da.default)(async (e) => {
 		let t = await il(e), n = node_path.default.join(node_os.default.homedir(), ".yarnrc.yml");
 		for (let e of [t, n]) {
 			if (!e || !await Qt(e)) continue;
@@ -56671,20 +56139,10 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			...t
 		});
 		return q(sl(n).dependencies, (e, t) => ({ [e]: t.version || t.required?.version }));
-	};
-	fl = (e) => async (t, n, r = {}) => e(t, n, r, await al(r));
-	pl = fl(Do);
-	ml = fl(So);
-	hl = fl(Oo);
-	gl = fl(Ao);
-	_l = fl(ko);
-	vl = fl(jo);
-	yl = fl(Mo);
-	bl = (0, da.default)(async (e) => {
+	}, fl = (e) => async (t, n, r = {}) => e(t, n, r, await al(r)), pl = fl(Do), ml = fl(So), hl = fl(Oo), gl = fl(Ao), _l = fl(ko), vl = fl(jo), yl = fl(Mo), bl = (0, da.default)(async (e) => {
 		let { stdout: t } = await Ai("yarn", ["--version"], { rejectOnError: !1 }, e);
 		return t;
-	});
-	xl = async (e, t, n = {}, r) => {
+	}), xl = async (e, t, n = {}, r) => {
 		let i = {
 			cwd: n.cwd,
 			...r
@@ -56721,16 +56179,11 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return t.peerDependencies || {};
 			}
 		}
-	};
-	Sl = async (e, t = {}) => wo(e, t, await al(t));
-	Cl = async (e, t, n = {}) => To(e, t, n, await al(n));
-	wl = async (e, t, n, r = {}) => _o(e, t, n, r, await al(r));
-	Tl = {
+	}, Sl = async (e, t = {}) => wo(e, t, await al(t)), Cl = async (e, t, n = {}) => To(e, t, n, await al(n)), wl = async (e, t, n, r = {}) => _o(e, t, n, r, await al(r)), Tl = {
 		getYarnMinimalAgeGate: ol,
 		parseJsonLines: sl,
 		extractFirstJsonLine: cl
-	};
-	El = async (e) => {
+	}, El = async (e) => {
 		let t = await ol(e);
 		return t == null ? null : {
 			days: t.npmMinimalAgeGate / 1440,
@@ -56738,16 +56191,14 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			source: "npmMinimalAgeGate from .yarnrc.yml",
 			excludeLabel: "pre-approved package"
 		};
-	};
-	Dl = {
+	}, Dl = {
 		npm: Ya,
 		pnpm: gc,
 		yarn: tl,
 		bun: Po,
 		gitTags: Ho,
 		staticRegistry: Zc
-	};
-	Ol = async (e, t) => {
+	}, Ol = async (e, t) => {
 		let n, r;
 		try {
 			r = await node_fs_promises.default.readFile(t, "utf-8"), n = JSON.parse(r);
@@ -56760,8 +56211,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			pkgFile: r,
 			filepath: t
 		};
-	};
-	Al = {
+	}, Al = {
 		lang: void 0,
 		message: void 0,
 		abortEarly: void 0,
@@ -56776,25 +56226,19 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 	ru = {
 		catalog: /* @__PURE__ */ Zl(/* @__PURE__ */ Ql(/* @__PURE__ */ $l(), /* @__PURE__ */ $l())),
 		catalogs: /* @__PURE__ */ Kl(/* @__PURE__ */ Zl(/* @__PURE__ */ Ql(/* @__PURE__ */ $l(), /* @__PURE__ */ Ql(/* @__PURE__ */ $l(), /* @__PURE__ */ $l()))), void 0)
-	};
-	iu = /* @__PURE__ */ Xl({
+	}, iu = /* @__PURE__ */ Xl({
 		...ru,
 		workspaces: /* @__PURE__ */ Kl(/* @__PURE__ */ Zl(/* @__PURE__ */ tu([/* @__PURE__ */ Jl(/* @__PURE__ */ $l()), /* @__PURE__ */ Yl(ru)])), void 0)
-	});
-	au = (e) => nu(iu, e);
-	ou = {
+	}), au = (e) => nu(iu, e), ou = {
 		pnpm: "pnpm-workspace.yaml",
 		yarn: ".yarnrc.yml"
-	};
-	su = (e) => e && ou[e] || null;
-	cu = (e) => Object.values(ou).includes(node_path.default.basename(e));
+	}, su = (e) => e && ou[e] || null, cu = (e) => Object.values(ou).includes(node_path.default.basename(e));
 	fu = {
 		dev: "devDependencies",
 		peer: "peerDependencies",
 		prod: "dependencies",
 		optional: "optionalDependencies"
-	};
-	pu = (e) => (e ? typeof e == "string" ? e.split(",") : e : vi.dep.default).map((e) => fu[e] || e);
+	}, pu = (e) => (e ? typeof e == "string" ? e.split(",") : e : vi.dep.default).map((e) => fu[e] || e);
 	(function(e) {
 		e[e.lineFeed = 10] = "lineFeed", e[e.carriageReturn = 13] = "carriageReturn", e[e.space = 32] = "space", e[e._0 = 48] = "_0", e[e._1 = 49] = "_1", e[e._2 = 50] = "_2", e[e._3 = 51] = "_3", e[e._4 = 52] = "_4", e[e._5 = 53] = "_5", e[e._6 = 54] = "_6", e[e._7 = 55] = "_7", e[e._8 = 56] = "_8", e[e._9 = 57] = "_9", e[e.a = 97] = "a", e[e.b = 98] = "b", e[e.c = 99] = "c", e[e.d = 100] = "d", e[e.e = 101] = "e", e[e.f = 102] = "f", e[e.g = 103] = "g", e[e.h = 104] = "h", e[e.i = 105] = "i", e[e.j = 106] = "j", e[e.k = 107] = "k", e[e.l = 108] = "l", e[e.m = 109] = "m", e[e.n = 110] = "n", e[e.o = 111] = "o", e[e.p = 112] = "p", e[e.q = 113] = "q", e[e.r = 114] = "r", e[e.s = 115] = "s", e[e.t = 116] = "t", e[e.u = 117] = "u", e[e.v = 118] = "v", e[e.w = 119] = "w", e[e.x = 120] = "x", e[e.y = 121] = "y", e[e.z = 122] = "z", e[e.A = 65] = "A", e[e.B = 66] = "B", e[e.C = 67] = "C", e[e.D = 68] = "D", e[e.E = 69] = "E", e[e.F = 70] = "F", e[e.G = 71] = "G", e[e.H = 72] = "H", e[e.I = 73] = "I", e[e.J = 74] = "J", e[e.K = 75] = "K", e[e.L = 76] = "L", e[e.M = 77] = "M", e[e.N = 78] = "N", e[e.O = 79] = "O", e[e.P = 80] = "P", e[e.Q = 81] = "Q", e[e.R = 82] = "R", e[e.S = 83] = "S", e[e.T = 84] = "T", e[e.U = 85] = "U", e[e.V = 86] = "V", e[e.W = 87] = "W", e[e.X = 88] = "X", e[e.Y = 89] = "Y", e[e.Z = 90] = "Z", e[e.asterisk = 42] = "asterisk", e[e.backslash = 92] = "backslash", e[e.closeBrace = 125] = "closeBrace", e[e.closeBracket = 93] = "closeBracket", e[e.colon = 58] = "colon", e[e.comma = 44] = "comma", e[e.dot = 46] = "dot", e[e.doubleQuote = 34] = "doubleQuote", e[e.minus = 45] = "minus", e[e.openBrace = 123] = "openBrace", e[e.openBracket = 91] = "openBracket", e[e.plus = 43] = "plus", e[e.slash = 47] = "slash", e[e.formFeed = 12] = "formFeed", e[e.tab = 9] = "tab";
 	})(xu ||= {}), Array(20).fill(0).map((e, t) => " ".repeat(t));
@@ -56809,16 +56253,12 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 	(function(e) {
 		e[e.OpenBraceToken = 1] = "OpenBraceToken", e[e.CloseBraceToken = 2] = "CloseBraceToken", e[e.OpenBracketToken = 3] = "OpenBracketToken", e[e.CloseBracketToken = 4] = "CloseBracketToken", e[e.CommaToken = 5] = "CommaToken", e[e.ColonToken = 6] = "ColonToken", e[e.NullKeyword = 7] = "NullKeyword", e[e.TrueKeyword = 8] = "TrueKeyword", e[e.FalseKeyword = 9] = "FalseKeyword", e[e.StringLiteral = 10] = "StringLiteral", e[e.NumericLiteral = 11] = "NumericLiteral", e[e.LineCommentTrivia = 12] = "LineCommentTrivia", e[e.BlockCommentTrivia = 13] = "BlockCommentTrivia", e[e.LineBreakTrivia = 14] = "LineBreakTrivia", e[e.Trivia = 15] = "Trivia", e[e.Unknown = 16] = "Unknown", e[e.EOF = 17] = "EOF";
 	})(Mu ||= {});
-	Nu = wu;
-	Pu = Tu;
-	Fu = Eu;
-	Iu = Ou;
+	Nu = wu, Pu = Tu, Fu = Eu, Iu = Ou;
 	(function(e) {
 		e[e.InvalidSymbol = 1] = "InvalidSymbol", e[e.InvalidNumberFormat = 2] = "InvalidNumberFormat", e[e.PropertyNameExpected = 3] = "PropertyNameExpected", e[e.ValueExpected = 4] = "ValueExpected", e[e.ColonExpected = 5] = "ColonExpected", e[e.CommaExpected = 6] = "CommaExpected", e[e.CloseBraceExpected = 7] = "CloseBraceExpected", e[e.CloseBracketExpected = 8] = "CloseBracketExpected", e[e.EndOfFileExpected = 9] = "EndOfFileExpected", e[e.InvalidCommentToken = 10] = "InvalidCommentToken", e[e.UnexpectedEndOfComment = 11] = "UnexpectedEndOfComment", e[e.UnexpectedEndOfString = 12] = "UnexpectedEndOfString", e[e.UnexpectedEndOfNumber = 13] = "UnexpectedEndOfNumber", e[e.InvalidUnicode = 14] = "InvalidUnicode", e[e.InvalidEscapeCharacter = 15] = "InvalidEscapeCharacter", e[e.InvalidCharacter = 16] = "InvalidCharacter";
 	})(Lu ||= {});
 	Hu = process.stdout.columns || 80;
-	rd = (e) => Dl[e ?? "npm"] ?? Dl.npm;
-	id = (e, t, n, { spawnOptions: r, spawnPleaseOptions: i } = {}) => {
+	rd = (e) => Dl[e ?? "npm"] ?? Dl.npm, id = (e, t, n, { spawnOptions: r, spawnPleaseOptions: i } = {}) => {
 		n && console.log(J.blue([t.packageManager, ...e].join(" ")));
 		let a = {
 			cwd: t.cwd || process.cwd(),
@@ -56834,8 +56274,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			...t.prefix ? { prefix: t.prefix } : null
 		};
 		return (rd(t.packageManager).spawn ?? yo)(e, o, i, a);
-	};
-	ad = async (e) => {
+	}, ad = async (e) => {
 		(e.packageData || e.packageFile) && (console.error("--packageData and --packageFile are not allowed with --doctor. You must execute \"ncu --doctor\" in a directory with a package file so it can install dependencies and test them."), process.exit(1));
 		let t;
 		try {
@@ -56844,8 +56283,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			console.error("Missing or invalid package.json"), process.exit(1);
 		}
 		return !e.doctorTest && !t.pkg.scripts?.test && (console.error("No npm \"test\" script defined. You must define a \"test\" script in the \"scripts\" section of your package.json to use --doctor."), process.exit(1)), t;
-	};
-	od = async (e, t) => {
+	}, od = async (e, t) => {
 		Sn(t.color);
 		let n = {
 			packageManager: t.packageManager,
@@ -56948,15 +56386,13 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return n;
 		}
 		e.splitWhen = n;
-	}));
-	ld = /* @__PURE__ */ c$1(((e) => {
+	})), ld = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.isEnoentCodeError = void 0;
 		function t(e) {
 			return e.code === "ENOENT";
 		}
 		e.isEnoentCodeError = t;
-	}));
-	ud = /* @__PURE__ */ c$1(((e) => {
+	})), ud = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.createDirentFromStats = void 0;
 		var t = class {
 			constructor(e, t) {
@@ -56967,8 +56403,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return new t(e, n);
 		}
 		e.createDirentFromStats = n;
-	}));
-	dd = /* @__PURE__ */ c$1(((t) => {
+	})), dd = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 }), t.convertPosixPathToPattern = t.convertWindowsPathToPattern = t.convertPathToPattern = t.escapePosixPath = t.escapeWindowsPath = t.escape = t.removeLeadingDotSegment = t.makeAbsolute = t.unixify = void 0;
 		var n = p$1("os"), r = p$1("path"), i = n.platform() === "win32", a = 2, o = /(\\?)([()*?[\]{|}]|^!|[!+@](?=\()|\\(?![!()*+?@[\]{|}]))/g, s = /(\\?)([()[\]{}]|^!|[!+@](?=\())/g, c = /^\\\\([.?])/, l = /\\(?![!()+@[\]{}])/g;
 		function u(e) {
@@ -57003,8 +56438,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return m(e);
 		}
 		t.convertPosixPathToPattern = g;
-	}));
-	fd = /* @__PURE__ */ c$1(((e, t) => {
+	})), fd = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = function(e) {
 			if (typeof e != "string" || e === "") return !1;
 			for (var t; t = /(\\).|([@?!+*]\(.*\))/g.exec(e);) {
@@ -57013,8 +56447,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 			return !1;
 		};
-	}));
-	pd = /* @__PURE__ */ c$1(((e, t) => {
+	})), pd = /* @__PURE__ */ c$1(((e, t) => {
 		var n = fd(), r = {
 			"{": "}",
 			"(": ")",
@@ -57058,8 +56491,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			var r = i;
 			return t && t.strict === !1 && (r = a), r(e);
 		};
-	}));
-	md = /* @__PURE__ */ c$1(((t, n) => {
+	})), md = /* @__PURE__ */ c$1(((t, n) => {
 		var r = pd(), i = p$1("path").posix.dirname, a = p$1("os").platform() === "win32", o = "/", s = /\\/g, c = /[\{\[].*[\}\]]$/, l = /(^|[^\\])([\{\[]|\([^\)]+$)/, u = /\\([\!\*\?\|\[\]\(\)\{\}])/g;
 		n.exports = function(e, t) {
 			Object.assign({ flipBackslashes: !0 }, t).flipBackslashes && a && e.indexOf(o) < 0 && (e = e.replace(s, o)), c.test(e) && (e += o), e += "a";
@@ -57068,8 +56500,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			while (r(e) || l.test(e));
 			return e.replace(u, "$1");
 		};
-	}));
-	hd = /* @__PURE__ */ c$1(((e) => {
+	})), hd = /* @__PURE__ */ c$1(((e) => {
 		e.isInteger = (e) => typeof e == "number" ? Number.isInteger(e) : typeof e == "string" && e.trim() !== "" && Number.isInteger(Number(e)), e.find = (e, t) => e.nodes.find((e) => e.type === t), e.exceedsLimit = (t, n, r = 1, i) => i === !1 || !e.isInteger(t) || !e.isInteger(n) ? !1 : (Number(n) - Number(t)) / Number(r) >= i, e.escapeNode = (e, t = 0, n) => {
 			let r = e.nodes[t];
 			r && (n && r.type === n || r.type === "open" || r.type === "close") && r.escaped !== !0 && (r.value = "\\" + r.value, r.escaped = !0);
@@ -57087,8 +56518,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			};
 			return n(e), t;
 		};
-	}));
-	gd = /* @__PURE__ */ c$1(((e, t) => {
+	})), gd = /* @__PURE__ */ c$1(((e, t) => {
 		var n = hd();
 		t.exports = (e, t = {}) => {
 			let r = (e, i = {}) => {
@@ -57100,13 +56530,11 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			};
 			return r(e);
 		};
-	}));
-	_d = /* @__PURE__ */ c$1(((e, t) => {
+	})), _d = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = function(e) {
 			return typeof e == "number" ? e - e === 0 : typeof e == "string" && e.trim() !== "" ? Number.isFinite ? Number.isFinite(+e) : isFinite(+e) : !1;
 		};
-	}));
-	vd = /* @__PURE__ */ c$1(((e, t) => {
+	})), vd = /* @__PURE__ */ c$1(((e, t) => {
 		var n = _d(), r = (e, t, a) => {
 			if (n(e) === !1) throw TypeError("toRegexRange: expected the first argument to be a number");
 			if (t === void 0 || e === t) return String(e);
@@ -57216,8 +56644,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		}
 		r.cache = {}, r.clearCache = () => r.cache = {}, t.exports = r;
-	}));
-	yd = /* @__PURE__ */ c$1(((t, n) => {
+	})), yd = /* @__PURE__ */ c$1(((t, n) => {
 		var r = p$1("util"), i = vd(), a = (e) => typeof e == "object" && !!e && !Array.isArray(e), o = (e) => (t) => e === !0 ? Number(t) : String(t), s = (e) => typeof e == "number" || typeof e == "string" && e !== "", c = (e) => Number.isInteger(+e), l = (e) => {
 			let t = `${e}`, n = -1;
 			if (t[0] === "-" && (t = t.slice(1)), t === "0") return !1;
@@ -57295,8 +56722,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return i.capture === !0 && (i.wrap = !0), n = n || i.step || 1, c(n) ? c(e) && c(t) ? y(e, t, n, i) : b(e, t, Math.max(Math.abs(n), 1), i) : n != null && !a(n) ? v(n, i) : x(e, t, 1, n);
 		};
 		n.exports = x;
-	}));
-	bd = /* @__PURE__ */ c$1(((e, t) => {
+	})), bd = /* @__PURE__ */ c$1(((e, t) => {
 		var n = yd(), r = hd();
 		t.exports = (e, t = {}) => {
 			let i = (e, a = {}) => {
@@ -57321,8 +56747,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			};
 			return i(e);
 		};
-	}));
-	xd = /* @__PURE__ */ c$1(((e, t) => {
+	})), xd = /* @__PURE__ */ c$1(((e, t) => {
 		var n = yd(), r = gd(), i = hd(), a = (e = "", t = "", n = !1) => {
 			let r = [];
 			if (e = [].concat(e), t = [].concat(t), !t.length) return e;
@@ -57373,8 +56798,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			};
 			return i.flatten(s(e));
 		};
-	}));
-	Sd = /* @__PURE__ */ c$1(((e, t) => {
+	})), Sd = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = {
 			MAX_LENGTH: 1e4,
 			CHAR_0: "0",
@@ -57422,8 +56846,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			CHAR_VERTICAL_LINE: "|",
 			CHAR_ZERO_WIDTH_NOBREAK_SPACE: "﻿"
 		};
-	}));
-	Cd = /* @__PURE__ */ c$1(((e, t) => {
+	})), Cd = /* @__PURE__ */ c$1(((e, t) => {
 		var n = gd(), { MAX_LENGTH: r, CHAR_BACKSLASH: i, CHAR_BACKTICK: a, CHAR_COMMA: o, CHAR_DOT: s, CHAR_LEFT_PARENTHESES: c, CHAR_RIGHT_PARENTHESES: l, CHAR_LEFT_CURLY_BRACE: u, CHAR_RIGHT_CURLY_BRACE: d, CHAR_LEFT_SQUARE_BRACKET: f, CHAR_RIGHT_SQUARE_BRACKET: p, CHAR_DOUBLE_QUOTE: m, CHAR_SINGLE_QUOTE: h, CHAR_NO_BREAK_SPACE: g, CHAR_ZERO_WIDTH_NOBREAK_SPACE: _ } = Sd();
 		t.exports = (e, t = {}) => {
 			if (typeof e != "string") throw TypeError("Expected a string");
@@ -57608,8 +57031,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			while (x.length > 0);
 			return A({ type: "eos" }), b;
 		};
-	}));
-	wd = /* @__PURE__ */ c$1(((e, t) => {
+	})), wd = /* @__PURE__ */ c$1(((e, t) => {
 		var n = gd(), r = bd(), i = xd(), a = Cd(), o = (e, t = {}) => {
 			let n = [];
 			if (Array.isArray(e)) for (let r of e) {
@@ -57624,8 +57046,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			let n = i(e, t);
 			return t.noempty === !0 && (n = n.filter(Boolean)), t.nodupes === !0 && (n = [...new Set(n)]), n;
 		}, o.create = (e, t = {}) => e === "" || e.length < 3 ? [e] : t.expand === !0 ? o.expand(e, t) : o.compile(e, t), t.exports = o;
-	}));
-	Td = /* @__PURE__ */ c$1(((t, n) => {
+	})), Td = /* @__PURE__ */ c$1(((t, n) => {
 		var r = p$1("path"), i = "\\\\/", a = `[^${i}]`, o = 0, s = "\\.", c = "\\+", l = "\\?", u = "\\/", d = "(?=.)", f = "[^/]", p = `(?:${u}|$)`, m = `(?:^|${u})`, h = `${s}{1,2}${p}`, g = {
 			DOT_LITERAL: s,
 			PLUS_LITERAL: c,
@@ -57765,8 +57186,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return e === !0 ? _ : g;
 			}
 		};
-	}));
-	Ed = /* @__PURE__ */ c$1(((t) => {
+	})), Ed = /* @__PURE__ */ c$1(((t) => {
 		var n = p$1("path"), r = process.platform === "win32", { REGEX_BACKSLASH: i, REGEX_REMOVE_BACKSLASH: a, REGEX_SPECIAL_CHARS: o, REGEX_SPECIAL_CHARS_GLOBAL: s } = Td();
 		t.isObject = (e) => typeof e == "object" && !!e && !Array.isArray(e), t.hasRegexChars = (e) => o.test(e), t.isRegexChar = (e) => e.length === 1 && t.hasRegexChars(e), t.escapeRegex = (e) => e.replace(s, "\\$1"), t.toPosixSlashes = (e) => e.replace(i, "/"), t.removeBackslashes = (e) => e.replace(a, (e) => e === "\\" ? "" : e), t.supportsLookbehinds = () => {
 			let e = process.version.slice(1).split(".").map(Number);
@@ -57781,8 +57201,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			let r = `${n.contains ? "" : "^"}(?:${e})${n.contains ? "" : "$"}`;
 			return t.negated === !0 && (r = `(?:^(?!${r}).*$)`), r;
 		};
-	}));
-	Dd = /* @__PURE__ */ c$1(((e, t) => {
+	})), Dd = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Ed(), { CHAR_ASTERISK: r, CHAR_AT: i, CHAR_BACKWARD_SLASH: a, CHAR_COMMA: o, CHAR_DOT: s, CHAR_EXCLAMATION_MARK: c, CHAR_FORWARD_SLASH: l, CHAR_LEFT_CURLY_BRACE: u, CHAR_LEFT_PARENTHESES: d, CHAR_LEFT_SQUARE_BRACKET: f, CHAR_PLUS: p, CHAR_QUESTION_MARK: m, CHAR_RIGHT_CURLY_BRACE: h, CHAR_RIGHT_PARENTHESES: g, CHAR_RIGHT_SQUARE_BRACKET: _ } = Td(), v = (e) => e === l || e === a, y = (e) => {
 			e.isPrefix !== !0 && (e.depth = e.isGlobstar ? 1e400 : 1);
 		};
@@ -57932,8 +57351,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 			return oe;
 		};
-	}));
-	Od = /* @__PURE__ */ c$1(((e, t) => {
+	})), Od = /* @__PURE__ */ c$1(((e, t) => {
 		var n = Td(), r = Ed(), { MAX_LENGTH: i, POSIX_REGEX_SOURCE: a, REGEX_NON_SPECIAL_CHARS: o, REGEX_SPECIAL_CHARS_BACKREF: s, REPLACEMENTS: c } = n, l = (e, t) => {
 			if (typeof t.expandRange == "function") return t.expandRange(...e, t);
 			e.sort();
@@ -58588,8 +58006,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}, E = T(r.removePrefix(e, S));
 			return E && a.strictSlashes !== !0 && (E += `${d}?`), E;
 		}, t.exports = y;
-	}));
-	kd = /* @__PURE__ */ c$1(((t, n) => {
+	})), kd = /* @__PURE__ */ c$1(((t, n) => {
 		var r = p$1("path"), i = Dd(), a = Od(), o = Ed(), s = Td(), c = (e) => e && typeof e == "object" && !Array.isArray(e), l = (e, t, n = !1) => {
 			if (Array.isArray(e)) {
 				let r = e.map((e) => l(e, t, n));
@@ -58670,11 +58087,9 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return /$^/;
 			}
 		}, l.constants = s, n.exports = l;
-	}));
-	Ad = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ad = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = kd();
-	}));
-	jd = /* @__PURE__ */ c$1(((t, n) => {
+	})), jd = /* @__PURE__ */ c$1(((t, n) => {
 		var r = p$1("util"), i = wd(), a = Ad(), o = Ed(), s = (e) => e === "" || e === "./", c = (e) => {
 			let t = e.indexOf("{");
 			return t > -1 && e.indexOf("}", t) > -1;
@@ -58764,8 +58179,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				expand: !0
 			});
 		}, l.hasBraces = c, n.exports = l;
-	}));
-	Md = /* @__PURE__ */ c$1(((t) => {
+	})), Md = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 }), t.isAbsolute = t.partitionAbsoluteAndRelative = t.removeDuplicateSlashes = t.matchAny = t.convertPatternsToRe = t.makeRe = t.getPatternParts = t.expandBraceExpansion = t.expandPatternsWithBraceExpansion = t.isAffectDepthOfReadingPattern = t.endsWithSlashGlobStar = t.hasGlobStar = t.getBaseDirectory = t.isPatternRelatedToParentDirectory = t.getPatternsOutsideCurrentDirectory = t.getPatternsInsideCurrentDirectory = t.getPositivePatterns = t.getNegativePatterns = t.isPositivePattern = t.isNegativePattern = t.convertToNegativePattern = t.convertToPositivePattern = t.isDynamicPattern = t.isStaticPattern = void 0;
 		var n = p$1("path"), r = md(), i = jd(), a = "**", o = "\\", s = /[*?]|^!/, c = /\[[^[]*]/, l = /(?:^|[^!*+?@])\([^(]*\|[^|]*\)/, u = /[!*+?@]\([^(]*\)/, d = /,|\.\./, f = /(?!^)\/{2,}/g;
 		function p(e, t = {}) {
@@ -58881,8 +58295,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return n.isAbsolute(e);
 		}
 		t.isAbsolute = P;
-	}));
-	Nd = /* @__PURE__ */ c$1(((t, n) => {
+	})), Nd = /* @__PURE__ */ c$1(((t, n) => {
 		var r = p$1("stream").PassThrough, i = Array.prototype.slice;
 		n.exports = a;
 		function a() {
@@ -58936,8 +58349,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 			return e;
 		}
-	}));
-	Pd = /* @__PURE__ */ c$1(((e) => {
+	})), Pd = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.merge = void 0;
 		var t = Nd();
 		function n(e) {
@@ -58950,8 +58362,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		function r(e) {
 			e.forEach((e) => e.emit("close"));
 		}
-	}));
-	Fd = /* @__PURE__ */ c$1(((e) => {
+	})), Fd = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.isEmpty = e.isString = void 0;
 		function t(e) {
 			return typeof e == "string";
@@ -58961,11 +58372,9 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return e === "";
 		}
 		e.isEmpty = n;
-	}));
-	Id = /* @__PURE__ */ c$1(((e) => {
+	})), Id = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.string = e.stream = e.pattern = e.path = e.fs = e.errno = e.array = void 0, e.array = cd(), e.errno = ld(), e.fs = ud(), e.path = dd(), e.pattern = Md(), e.stream = Pd(), e.string = Fd();
-	}));
-	Ld = /* @__PURE__ */ c$1(((e) => {
+	})), Ld = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.convertPatternGroupToTask = e.convertPatternGroupsToTasks = e.groupPatternsByBaseDirectory = e.getNegativePatternsAsPositive = e.getPositivePatterns = e.convertPatternsToTasks = e.generate = void 0;
 		var t = Id();
 		function n(e, n) {
@@ -59011,8 +58420,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			};
 		}
 		e.convertPatternGroupToTask = l;
-	}));
-	Rd = /* @__PURE__ */ c$1(((e) => {
+	})), Rd = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.read = void 0;
 		function t(e, t, i) {
 			t.fs.lstat(e, (a, o) => {
@@ -59044,8 +58452,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		function r(e, t) {
 			e(null, t);
 		}
-	}));
-	zd = /* @__PURE__ */ c$1(((e) => {
+	})), zd = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.read = void 0;
 		function t(e, t) {
 			let n = t.fs.lstatSync(e);
@@ -59059,8 +58466,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		}
 		e.read = t;
-	}));
-	Bd = /* @__PURE__ */ c$1(((t) => {
+	})), Bd = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 }), t.createFileSystemAdapter = t.FILE_SYSTEM_ADAPTER = void 0;
 		var n = p$1("fs");
 		t.FILE_SYSTEM_ADAPTER = {
@@ -59073,8 +58479,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return e === void 0 ? t.FILE_SYSTEM_ADAPTER : Object.assign(Object.assign({}, t.FILE_SYSTEM_ADAPTER), e);
 		}
 		t.createFileSystemAdapter = r;
-	}));
-	Vd = /* @__PURE__ */ c$1(((e) => {
+	})), Vd = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = Bd();
 		e.default = class {
@@ -59085,8 +58490,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return e ?? t;
 			}
 		};
-	}));
-	Hd = /* @__PURE__ */ c$1(((e) => {
+	})), Hd = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.statSync = e.stat = e.Settings = void 0;
 		var t = Rd(), n = zd(), r = Vd();
 		e.Settings = r.default;
@@ -59106,14 +58510,12 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		function o(e = {}) {
 			return e instanceof r.default ? e : new r.default(e);
 		}
-	}));
-	Ud = /* @__PURE__ */ c$1(((e, t) => {
+	})), Ud = /* @__PURE__ */ c$1(((e, t) => {
 		var n;
 		t.exports = typeof queueMicrotask == "function" ? queueMicrotask.bind(typeof window < "u" ? window : global) : (e) => (n ||= Promise.resolve()).then(e).catch((e) => setTimeout(() => {
 			throw e;
 		}, 0));
-	}));
-	Wd = /* @__PURE__ */ c$1(((e, t) => {
+	})), Wd = /* @__PURE__ */ c$1(((e, t) => {
 		t.exports = r;
 		var n = Ud();
 		function r(e, t) {
@@ -59138,15 +58540,13 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				});
 			}) : s(null), o = !1;
 		}
-	}));
-	Gd = /* @__PURE__ */ c$1(((e) => {
+	})), Gd = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.IS_SUPPORT_READDIR_WITH_FILE_TYPES = void 0;
 		var t = process.versions.node.split(".");
 		if (t[0] === void 0 || t[1] === void 0) throw Error(`Unexpected behavior. The 'process.versions.node' variable has invalid value: ${process.versions.node}`);
 		var n = Number.parseInt(t[0], 10), r = Number.parseInt(t[1], 10), i = 10;
 		e.IS_SUPPORT_READDIR_WITH_FILE_TYPES = n > i || n === i && r >= 10;
-	}));
-	Kd = /* @__PURE__ */ c$1(((e) => {
+	})), Kd = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.createDirentFromStats = void 0;
 		var t = class {
 			constructor(e, t) {
@@ -59157,18 +58557,15 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return new t(e, n);
 		}
 		e.createDirentFromStats = n;
-	}));
-	qd = /* @__PURE__ */ c$1(((e) => {
+	})), qd = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.fs = void 0, e.fs = Kd();
-	}));
-	Jd = /* @__PURE__ */ c$1(((e) => {
+	})), Jd = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.joinPathSegments = void 0;
 		function t(e, t, n) {
 			return e.endsWith(n) ? e + t : e + n + t;
 		}
 		e.joinPathSegments = t;
-	}));
-	Yd = /* @__PURE__ */ c$1(((e) => {
+	})), Yd = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.readdir = e.readdirWithFileTypes = e.read = void 0;
 		var t = Hd(), n = Wd(), r = Gd(), i = qd(), a = Jd();
 		function o(e, t, n) {
@@ -59261,8 +58658,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		function d(e, t) {
 			e(null, t);
 		}
-	}));
-	Xd = /* @__PURE__ */ c$1(((e) => {
+	})), Xd = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.readdir = e.readdirWithFileTypes = e.read = void 0;
 		var t = Hd(), n = Gd(), r = qd(), i = Jd();
 		function a(e, t) {
@@ -59297,8 +58693,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			});
 		}
 		e.readdir = s;
-	}));
-	Zd = /* @__PURE__ */ c$1(((t) => {
+	})), Zd = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 }), t.createFileSystemAdapter = t.FILE_SYSTEM_ADAPTER = void 0;
 		var n = p$1("fs");
 		t.FILE_SYSTEM_ADAPTER = {
@@ -59313,8 +58708,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return e === void 0 ? t.FILE_SYSTEM_ADAPTER : Object.assign(Object.assign({}, t.FILE_SYSTEM_ADAPTER), e);
 		}
 		t.createFileSystemAdapter = r;
-	}));
-	Qd = /* @__PURE__ */ c$1(((t) => {
+	})), Qd = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 });
 		var n = p$1("path"), r = Hd(), i = Zd();
 		t.default = class {
@@ -59329,8 +58723,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return e ?? t;
 			}
 		};
-	}));
-	$d = /* @__PURE__ */ c$1(((e) => {
+	})), $d = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.Settings = e.scandirSync = e.scandir = void 0;
 		var t = Yd(), n = Xd(), r = Qd();
 		e.Settings = r.default;
@@ -59350,8 +58743,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		function o(e = {}) {
 			return e instanceof r.default ? e : new r.default(e);
 		}
-	}));
-	ef = /* @__PURE__ */ c$1(((e, t) => {
+	})), ef = /* @__PURE__ */ c$1(((e, t) => {
 		function n(e) {
 			var t = new e(), n = t;
 			function r() {
@@ -59367,8 +58759,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			};
 		}
 		t.exports = n;
-	}));
-	tf = /* @__PURE__ */ c$1(((e, t) => {
+	})), tf = /* @__PURE__ */ c$1(((e, t) => {
 		var n = ef();
 		function r(e, t, r) {
 			if (typeof e == "function" && (r = t, t = e, e = null), !(r >= 1)) throw Error("fastqueue concurrency must be equal to or greater than 1");
@@ -59512,8 +58903,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			}
 		}
 		t.exports = r, t.exports.promise = o;
-	}));
-	nf = /* @__PURE__ */ c$1(((e) => {
+	})), nf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.joinPathSegments = e.replacePathSegmentSeparator = e.isAppliedFilter = e.isFatalError = void 0;
 		function t(e, t) {
 			return e.errorFilter === null || !e.errorFilter(t);
@@ -59531,8 +58921,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return e === "" ? t : e.endsWith(n) ? e + t : e + n + t;
 		}
 		e.joinPathSegments = i;
-	}));
-	rf = /* @__PURE__ */ c$1(((e) => {
+	})), rf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = nf();
 		e.default = class {
@@ -59540,8 +58929,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				this._root = e, this._settings = n, this._root = t.replacePathSegmentSeparator(e, n.pathSegmentSeparator);
 			}
 		};
-	}));
-	af = /* @__PURE__ */ c$1(((t) => {
+	})), af = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 });
 		var n = p$1("events"), r = $d(), i = tf(), a = nf(), o = rf();
 		t.default = class extends o.default {
@@ -59602,8 +58990,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				this._emitter.emit("entry", e);
 			}
 		};
-	}));
-	of = /* @__PURE__ */ c$1(((e) => {
+	})), of = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = af();
 		e.default = class {
@@ -59626,8 +59013,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		function r(e, t) {
 			e(null, t);
 		}
-	}));
-	sf = /* @__PURE__ */ c$1(((t) => {
+	})), sf = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 });
 		var n = p$1("stream"), r = af();
 		t.default = class {
@@ -59650,8 +59036,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				}), this._reader.read(), this._stream;
 			}
 		};
-	}));
-	cf = /* @__PURE__ */ c$1(((e) => {
+	})), cf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = $d(), n = nf(), r = rf();
 		e.default = class extends r.default {
@@ -59689,8 +59074,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				this._storage.push(e);
 			}
 		};
-	}));
-	lf = /* @__PURE__ */ c$1(((e) => {
+	})), lf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = cf();
 		e.default = class {
@@ -59701,8 +59085,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return this._reader.read();
 			}
 		};
-	}));
-	uf = /* @__PURE__ */ c$1(((t) => {
+	})), uf = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 });
 		var n = p$1("path"), r = $d();
 		t.default = class {
@@ -59719,8 +59102,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return e ?? t;
 			}
 		};
-	}));
-	df = /* @__PURE__ */ c$1(((e) => {
+	})), df = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 }), e.Settings = e.walkStream = e.walkSync = e.walk = void 0;
 		var t = of(), n = sf(), r = lf(), i = uf();
 		e.Settings = i.default;
@@ -59745,8 +59127,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		function c(e = {}) {
 			return e instanceof i.default ? e : new i.default(e);
 		}
-	}));
-	ff = /* @__PURE__ */ c$1(((t) => {
+	})), ff = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 });
 		var n = p$1("path"), r = Hd(), i = Id();
 		t.default = class {
@@ -59772,8 +59153,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return !i.errno.isEnoentCodeError(e) && !this._settings.suppressErrors;
 			}
 		};
-	}));
-	pf = /* @__PURE__ */ c$1(((t) => {
+	})), pf = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 });
 		var n = p$1("stream"), r = Hd(), i = df(), a = ff();
 		t.default = class extends a.default {
@@ -59803,8 +59183,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				});
 			}
 		};
-	}));
-	mf = /* @__PURE__ */ c$1(((e) => {
+	})), mf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = df(), n = ff(), r = pf();
 		e.default = class extends n.default {
@@ -59825,8 +59204,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				});
 			}
 		};
-	}));
-	hf = /* @__PURE__ */ c$1(((e) => {
+	})), hf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = Id();
 		e.default = class {
@@ -59858,8 +59236,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return t.array.splitWhen(e, (e) => e.dynamic && t.pattern.hasGlobStar(e.pattern));
 			}
 		};
-	}));
-	gf = /* @__PURE__ */ c$1(((e) => {
+	})), gf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = hf();
 		e.default = class extends t.default {
@@ -59875,8 +59252,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return !1;
 			}
 		};
-	}));
-	_f = /* @__PURE__ */ c$1(((e) => {
+	})), _f = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = Id(), n = gf();
 		e.default = class {
@@ -59916,8 +59292,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return !t.pattern.matchAny(e, n);
 			}
 		};
-	}));
-	vf = /* @__PURE__ */ c$1(((e) => {
+	})), vf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = Id();
 		e.default = class {
@@ -59966,8 +59341,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return !i && r ? t.pattern.matchAny(e + "/", n) : i;
 			}
 		};
-	}));
-	yf = /* @__PURE__ */ c$1(((e) => {
+	})), yf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = Id();
 		e.default = class {
@@ -59981,8 +59355,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return t.errno.isEnoentCodeError(e) || this._settings.suppressErrors;
 			}
 		};
-	}));
-	bf = /* @__PURE__ */ c$1(((e) => {
+	})), bf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = Id();
 		e.default = class {
@@ -59997,8 +59370,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return this._settings.absolute && (n = t.path.makeAbsolute(this._settings.cwd, n), n = t.path.unixify(n)), this._settings.markDirectories && e.dirent.isDirectory() && (n += "/"), this._settings.objectMode ? Object.assign(Object.assign({}, e), { path: n }) : n;
 			}
 		};
-	}));
-	xf = /* @__PURE__ */ c$1(((t) => {
+	})), xf = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 });
 		var n = p$1("path"), r = _f(), i = vf(), a = yf(), o = bf();
 		t.default = class {
@@ -60037,8 +59409,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				};
 			}
 		};
-	}));
-	Sf = /* @__PURE__ */ c$1(((e) => {
+	})), Sf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = mf(), n = xf();
 		e.default = class extends n.default {
@@ -60053,8 +59424,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return t.dynamic ? this._reader.dynamic(e, n) : this._reader.static(t.patterns, n);
 			}
 		};
-	}));
-	Cf = /* @__PURE__ */ c$1(((t) => {
+	})), Cf = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 });
 		var n = p$1("stream"), r = pf(), i = xf();
 		t.default = class extends i.default {
@@ -60072,8 +59442,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return t.dynamic ? this._reader.dynamic(e, n) : this._reader.static(t.patterns, n);
 			}
 		};
-	}));
-	wf = /* @__PURE__ */ c$1(((e) => {
+	})), wf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = Hd(), n = df(), r = ff();
 		e.default = class extends r.default {
@@ -60104,8 +59473,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return this._statSync(e, this._fsStatSettings);
 			}
 		};
-	}));
-	Tf = /* @__PURE__ */ c$1(((e) => {
+	})), Tf = /* @__PURE__ */ c$1(((e) => {
 		Object.defineProperty(e, "__esModule", { value: !0 });
 		var t = wf(), n = xf();
 		e.default = class extends n.default {
@@ -60120,8 +59488,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return t.dynamic ? this._reader.dynamic(e, n) : this._reader.static(t.patterns, n);
 			}
 		};
-	}));
-	Ef = /* @__PURE__ */ c$1(((t) => {
+	})), Ef = /* @__PURE__ */ c$1(((t) => {
 		Object.defineProperty(t, "__esModule", { value: !0 }), t.DEFAULT_FILE_SYSTEM_ADAPTER = void 0;
 		var n = p$1("fs"), r = p$1("os"), i = Math.max(r.cpus().length, 1);
 		t.DEFAULT_FILE_SYSTEM_ADAPTER = {
@@ -60142,8 +59509,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				return Object.assign(Object.assign({}, t.DEFAULT_FILE_SYSTEM_ADAPTER), e);
 			}
 		};
-	}));
-	Df = /* @__PURE__ */ d$2((/* @__PURE__ */ c$1(((e, t) => {
+	})), Df = /* @__PURE__ */ d$2((/* @__PURE__ */ c$1(((e, t) => {
 		var n = Ld(), r = Sf(), i = Cf(), a = Tf(), o = Ef(), s = Id();
 		async function c(e, t) {
 			u(e);
@@ -60211,9 +59577,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			if (![].concat(e).every((e) => s.string.isString(e) && !s.string.isEmpty(e))) throw TypeError("Patterns must be a string (non empty) or an array of strings");
 		}
 		t.exports = c;
-	})))(), 1);
-	Of = { ignore: ["**/node_modules/**", "**/.pnpm-store/**"] };
-	kf = async (e, t) => {
+	})))(), 1), Of = { ignore: ["**/node_modules/**", "**/.pnpm-store/**"] }, kf = async (e, t) => {
 		let n;
 		try {
 			n = await node_fs_promises.default.readFile(node_path.default.join(node_path.default.dirname(e), t), "utf-8");
@@ -60221,11 +59585,9 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			return null;
 		}
 		return (0, _c.parse)(n);
-	};
-	Af = (e, t) => {
+	}, Af = (e, t) => {
 		t.catalog && Object.assign(e, t.catalog), t.catalogs && Object.assign(e, ...Object.values(t.catalogs));
-	};
-	jf = async (e, t) => {
+	}, jf = async (e, t) => {
 		let n = {}, r = su(e.packageManager);
 		if (r) {
 			let e = await kf(t, r);
@@ -60484,8 +59846,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 				}
 			};
 		};
-	})))();
-	If = (e, t) => {
+	})))(), If = (e, t) => {
 		try {
 			return (0, _c.parse)(t);
 		} catch (t) {
@@ -60500,8 +59861,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		"patch",
 		"semver"
 	];
-	Uf = (e, t = Math.round(e * 10) / 10) => `${t} day${t === 1 ? "" : "s"}`;
-	Wf = (e, t, { source: n, excludeLabel: r, createMatcher: i = (e) => (0, za.default)(e) }) => {
+	Uf = (e, t = Math.round(e * 10) / 10) => `${t} day${t === 1 ? "" : "s"}`, Wf = (e, t, { source: n, excludeLabel: r, createMatcher: i = (e) => (0, za.default)(e) }) => {
 		if (t.length === 0) return [e, `Using ${n}: ${Uf(e)}`];
 		let a = t.map(i);
 		return [(t) => a.some((e) => e(t)) ? null : e, `Using ${n}: ${Uf(e)} (${t.length} ${r}${t.length === 1 ? "" : "s"})`];
@@ -60517,8 +59877,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			numCooldown: Object.keys(n).length
 		};
 	};
-	$f = (e) => /^@[^/]*\./.test(e) ? `"${e}"` : e;
-	ep = /* @__PURE__ */ l$2({
+	$f = (e) => /^@[^/]*\./.test(e) ? `"${e}"` : e, ep = /* @__PURE__ */ l$2({
 		default: () => tp,
 		pMapSkip: () => np
 	});
@@ -60526,10 +59885,7 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		np = Symbol("skip");
 	}));
 	rp();
-	ip = /^[a-z][a-z0-9._-]*$/i;
-	ap = (e) => e.split("||").map((e) => e.trim());
-	op = (e) => K.default.validRange(e) ? [] : ap(e).filter((e) => ip.test(e) && !K.default.validRange(e));
-	sp = (e, t) => {
+	ip = /^[a-z][a-z0-9._-]*$/i, ap = (e) => e.split("||").map((e) => e.trim()), op = (e) => K.default.validRange(e) ? [] : ap(e).filter((e) => ip.test(e) && !K.default.validRange(e)), sp = (e, t) => {
 		let n = ap(e).map((e) => Object.hasOwn(t, e) ? t[e] : e).join(" || ");
 		return K.default.validRange(n) ? n : e;
 	};
@@ -60547,31 +59903,25 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			filteredUpgradedDependencies: i,
 			upgradedPeerDependencies: o
 		};
-	};
-	pp = (e, t) => q({
+	}, pp = (e, t) => q({
 		...e,
 		...t
 	}, (t, n) => ({ [t]: !n.version && !n.error && e[t]?.version ? e[t] : n }));
-	gp = (e, t) => K.default.validRange(e) && K.default.validRange(t) && K.default.gt(K.default.minVersion(e), K.default.minVersion(t));
-	_p = (e) => {
+	gp = (e, t) => K.default.validRange(e) && K.default.validRange(t) && K.default.gt(K.default.minVersion(e), K.default.minVersion(t)), _p = (e) => {
 		if (!e.packageManager) return {};
 		let [t, n] = e.packageManager.split("@");
 		return n ? { [t]: n } : {};
-	};
-	vp = (e) => q(lu(e), ({ entry: e }) => ({ [e.name]: e.version }));
+	}, vp = (e) => q(lu(e), ({ entry: e }) => ({ [e.name]: e.version }));
 	rp();
 	xp = (e, t) => !e || K.default.satisfies(t, e);
 	wp = {
 		none: [],
 		patch: ["patch"],
 		minor: ["patch", "minor"]
-	};
-	Tp = (e) => {
+	}, Tp = (e) => {
 		let t = e.interactiveSelect ?? "auto";
 		return t === "auto" ? e.format?.includes("group") ? "minor" : "all" : t;
-	};
-	Ep = (e, t) => t === "all" || wp[t].includes(e);
-	Dp = (e, t, n) => n === "all" || n !== "none" && Ep(Kn(e, t), n);
+	}, Ep = (e, t) => t === "all" || wp[t].includes(e), Dp = (e, t, n) => n === "all" || n !== "none" && Ep(Kn(e, t), n);
 	rp();
 	Op = "\n  ↑/↓: Select a package\n  Space: Toggle selection\n  a: Toggle all\n  Esc/q: Quit\n  Enter: Upgrade";
 	jp = async (e, t, n, r, i, a) => {
@@ -60615,13 +59965,10 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 		}
 		return q(o, (e) => ({ [e]: t[e] }));
 	};
-	Np = !1;
-	Pp = null;
-	Fp = !1;
+	Np = !1, Pp = null, Fp = !1;
 	Lp = (e) => {
 		e.global && (process.env.VOLTA_HOME || process.env.PATH?.includes("\\Volta")) && (Y(e, "It appears you are using Volta. `npm-check-updates --global` cannot be used with Volta because Volta has its own system for managing global packages which circumvents npm.\n\nIf you are still receiving this message after uninstalling Volta, ensure your PATH does not contain an entry for Volta and your shell profile does not define VOLTA_HOME. You may need to reboot for changes to your shell profile to take effect.", "error"), process.exit(1));
-	};
-	Rp = async (e, t) => {
+	}, Rp = async (e, t) => {
 		let n = {
 			...e,
 			cwd: e.cwd || node_path.default.resolve(t, ".."),
@@ -60631,12 +59978,10 @@ ${X("$ ncu --format cooldown --cooldown 7\nSkipped due to 7-day cooldown\n @type
 			...n,
 			packageManager: void 0
 		}) : e.packageManager && e.packageManager !== "npm" ? e.packageManager : await Oi(n);
-	};
-	zp = (e, t, n) => {
+	}, zp = (e, t, n) => {
 		let r = !n.deep && !n.workspaces && !n.workspace ? { [e[0]]: t } : t;
 		return Object.values(r).some((e) => Object.keys(e).length > 0);
-	};
-	Bp = async (e, t, n) => {
+	}, Bp = async (e, t, n) => {
 		if (n.install === "never") {
 			Y(n, "");
 			return;

@@ -4,13 +4,13 @@ catalog:
   '@actions/core': ^3.0.1
   '@actions/github': ^9.1.1
   '@lightwing/eslint-config': ^1.0.160
-  '@types/node': ^26.6.11
+  '@types/node': ^26.6.12
   '@typescript/native': npm:typescript@7.1.2
-  eslint: ^10.16.0
-  lint-staged: ^17.6.3
+  eslint: ^10.17.0
+  lint-staged: ^17.7.1
   npm-check-updates: ^23.1.1
   simple-git-hooks: ^2.14.0
-  tsdown: ^0.23.8
+  tsdown: ^0.23.12
   typescript: npm:@typescript/typescript6@6.0.2
   vitest: ^5.1.2
   yaml: ^2.9.1
